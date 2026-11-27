@@ -1,0 +1,9 @@
+The MIT license in LICENSE covers the code written for this project.
+
+Third-party work used here keeps its own license and terms:
+- MaleCNS v1.0 connectome data (data/malecns_v1)
+- FlyBody and FlyGym
+- MuJoCo
+- Pugliese et al. reference code and runs (third_party/, reference/)
+
+Please cite the original authors when you use those parts.
