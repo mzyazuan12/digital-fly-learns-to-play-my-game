@@ -141,6 +141,10 @@ class FlyGymBody:
         if hasattr(command, "left"):
             self.last_command = np.array([command.left, command.right], dtype=np.float64)
             self.last_mode = command.mode
+            if command.mode == "reverse":
+                # MotorCommand carries unsigned amplitudes plus a mode. The turning
+                # controller reads direction from the sign (negative = step backward).
+                self.last_command = -np.abs(self.last_command)
             self.inner.last_groom_hz = float(getattr(command, "groom_hz", 0.0) or 0.0)
             self.inner.last_flight_hz = float(getattr(command, "flight_hz", 0.0) or 0.0)
         else:

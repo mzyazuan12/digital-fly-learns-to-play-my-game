@@ -47,6 +47,7 @@ from pathlib import Path
 
 import numpy as np
 
+from flybrain import kernels
 from flybrain.loader import Connectome
 from flybrain.neuron_model import NeuronKind, NeuronModelTable, ParameterProvenance, assign_neuron_models
 from flybrain.neurons import LIFParams, SHIU_LIF_SANITY_MODEL, shiu_coupling
@@ -72,6 +73,8 @@ class MixedDynamicsNetwork:
         models: NeuronModelTable | None = None,
     ):
         self.connectome = connectome
+        # Compiled delivery gives the same state as the NumPy loops, only faster.
+        self.use_kernels = kernels.AVAILABLE
         self.params = params or LIFParams()
         self.rng = np.random.default_rng(seed)
         self.models = models or assign_neuron_models(connectome)
@@ -348,6 +351,10 @@ class MixedDynamicsNetwork:
         ptr = self.ptr
         refractory = self.refractory
         silent = self.silent
+        if self.use_kernels:
+            cells = np.asarray(presynaptic, dtype=np.int64)
+            kernels.deliver_spikes(cells, ptr, post, weight, (refractory != 0) | silent, silent, g)
+            return
         for i in presynaptic:
             if silent[i]:
                 continue
@@ -393,6 +400,9 @@ class MixedDynamicsNetwork:
         weight = self.weight
         ptr = self.ptr
         silent = self.silent
+        if self.use_kernels:
+            kernels.deliver_graded(cells.astype(np.int64), analog, ptr, post, weight, silent, g)
+            return
         for i, amp in zip(cells.tolist(), analog.tolist()):
             if silent[i]:
                 continue
