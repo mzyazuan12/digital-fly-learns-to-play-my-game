@@ -62,6 +62,10 @@ All numbers are in `data/mouth_taste.json`; the script is `experiment/mouth_tast
 
 ## Why (post hoc, not in the protocol)
 
+**Correction, later the same day:** point 3 below is only half of it. The noise starts the background
+firing, but the senses start it too, and it sustains itself either way. See
+[the runaway firing](background_firing_protocol.md).
+
 1. **Not a particular sense.** With the living flies' own senses but a freshly reset brain, MN9
    fires at 31 and 38 Hz. With any one sense switched off it still fires, at 19 to 43 Hz.
 2. **It is when the sugar arrives.** MN9, seeds 1–3, sugar cells as 100 Hz Poisson trains and

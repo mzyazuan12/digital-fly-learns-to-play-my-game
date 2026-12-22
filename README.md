@@ -112,7 +112,10 @@ Limiting how far inhibition can push a cell did not change that, and neither did
 [tuning the synapses on the sugar reflex](docs/brain_tuning_protocol.md). No timer
 hides it. You can hold a sugar drop to its mouth: its taste cells fire, but the
 model's background activity [drowns the reflex](docs/mouth_taste_protocol.md) before it
-reaches the mouth's motor neuron. Looming cells do fire the escape neuron. It runs at about 8–12% of
+reaches the mouth's motor neuron. Once its senses are on, about 10,000 cells keep each
+other firing; [four fixes were tested](docs/background_firing_protocol.md) and none passed.
+If it falls over it cannot right itself, and it cannot fly: both need its own nerve cord to
+move its muscles, and neither will be scripted. Looming cells do fire the escape neuron. It runs at about 8–12% of
 real time on an M1 Pro.
 
 How this compares with other groups: [docs/prior-work.md](docs/prior-work.md).

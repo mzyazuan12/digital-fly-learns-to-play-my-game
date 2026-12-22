@@ -103,7 +103,17 @@ without the limit, is silent with it.
   neuron MN9 in a brain that has just started or has no noise, and not in a running one
   ([mouth taste](docs/mouth_taste_protocol.md)).
 
-Neither is fixed.
+- **Runaway firing.** The noise only starts it. With the senses on, about 10,000 cells fire at
+  around 100 Hz and go on after the senses are off, also without noise and without graded cells.
+  Two loops keep it going: the antennal lobe with the Kenyon cells, and the compass of the central
+  complex with octopamine cells.
+- **Slow transmitters act as fast ones.** Dopamine, octopamine and serotonin work mainly through slow
+  receptors. Here each of their synapses excites within 2 ms.
+
+None of these is fixed. Four fixes and five synaptic strengths were
+[tested against rules written first](docs/background_firing_protocol.md) and none passed. Synapses
+that tire as measured at one fly synapse end the runaway firing but also the sugar reflex.
+`MixedDynamicsNetwork.set_fatigue` and `set_slow_transmitters` stay available, off by default.
 
 ### A tuning that did not hold
 

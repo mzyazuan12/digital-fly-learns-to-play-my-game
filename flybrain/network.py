@@ -532,6 +532,8 @@ class MixedDynamicsNetwork:
         depression (f, tau ms): each spike leaves f of the cell's synaptic strength, which recovers with tau.
         adaptation (mV, tau ms): each spike holds the cell that much lower, fading with tau.
         rested: cells that neither depress nor adapt.
+
+        Off in the fly's home (docs/background_firing_protocol.md), so it is not saved with an individual.
         """
         if depression is not None and not (0.0 < depression[0] <= 1.0 and depression[1] > 0):
             raise ValueError("depression is (fraction left in (0, 1], recovery time in ms)")

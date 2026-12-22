@@ -110,3 +110,29 @@ same number cannot be right for both. So B is kept exactly as it is and the stre
   with seeds 4–6). If it fails, the search stops and the home stays as it is.
 - If it is confirmed it goes into the home, and L1 and L2 are run once as written above.
 - Walking is still not looked at before that.
+
+# Results, round 2 (22 December 2026)
+
+**No strength passed, so the search stops here and the fly's home was not changed.** The tests in
+living flies (L1, L2) were not run: they were only for a candidate that passed. Rates for seeds 1–3.
+
+| mV per synapse | Cells still firing after resting senses | Sugar, MN9 | No sugar, MN9 | Looming, DNp01 | Failed |
+|---|---:|---|---|---:|---|
+| 0.39 | 375 | 1.7, 0, 0 Hz | 1.7, 1.7, 1.7 Hz | 42 Hz | S4, S5 |
+| 0.55 | 3,870 | 0, 0, 0 Hz | 0, 5, 5 Hz | 33 Hz | S1, S4, S5 |
+| 0.78 | 3,516 | 5, 3.3, 0 Hz | 3.3, 8.3, 13.3 Hz | 49 Hz | S1, S4, S5 |
+| 1.10 | 5,985 | 5, 3.3, 6.7 Hz | 10, 21.7, 18.3 Hz | 43 Hz | S1, S4, S5 |
+| 1.56 | 12,344 | 8.3, 20, 15 Hz | 21.7, 23.3, 30 Hz | 44 Hz | S1, S2, S4 |
+
+With stronger synapses MN9 fires without sugar as much as with it, and the storm returns.
+
+## What this shows
+
+- One measured synapse cannot stand for all of them. Its tiring calms the brain, but it also wipes
+  out the sugar reflex, and no single strength brings the reflex back.
+- The published model passes the sugar test because it is asked in a silent brain. Asked in a
+  brain that also sees, smells and feels its legs, it does not.
+- Two wrong assumptions are now clear, though fixing them is not enough: the noise, and treating
+  dopamine, octopamine and serotonin as fast excitation.
+- What stays active under milder tiring (C) is mostly the antennal lobe: all 30 lLN1_bc cells, other
+  local neurons and projection neurons (post hoc). That loop is the next thing to look at.

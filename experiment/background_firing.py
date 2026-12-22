@@ -5,7 +5,6 @@
   .venv/bin/python -m experiment.background_firing choose     the candidates of the protocol, in order
   .venv/bin/python -m experiment.background_firing refit      round 2: the strength of synapses that tire
   .venv/bin/python -m experiment.background_firing left       post hoc: which cells still fire after the senses end
-  .venv/bin/python -m experiment.background_firing body B     the chosen candidate in two newborns
 
 Two parts of this model are not in the published one (Shiu et al. 2024): membrane noise in every
 cell, and nerve-cord cells that release from the first millivolt above rest. `diagnose` runs all four
