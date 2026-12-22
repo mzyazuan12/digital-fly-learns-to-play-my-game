@@ -27,7 +27,8 @@ FIRST = 5  # windows ignored after waking: birth scatter and landing
 
 
 def live(job) -> dict:
-    seed, e_inh = job
+    seed, e_inh, *gain = job  # optional third entry: synaptic gain, mV per synapse
+    from flybrain.neurons import WSYN_MV
     from organism.fly import VirtualFly
     from sim3d.home import HomeRuntime
 
@@ -35,7 +36,7 @@ def live(job) -> dict:
         d = Path(tmp) / f"fly_{seed}"
         VirtualFly.birth(d.name, seed=seed, connectome="malecns", directory=d)
         gc.collect()  # the newborn's own copy of the graph
-        rt = HomeRuntime(d, e_inh=e_inh)
+        rt = HomeRuntime(d, e_inh=e_inh, contact_gain=gain[0] if gain else WSYN_MV)
         rt.thread.start()
         rows, seen = [], 0
         ends = np.cumsum([n for _, n in PHASES]) + FIRST

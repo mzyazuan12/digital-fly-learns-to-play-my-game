@@ -39,7 +39,7 @@ labeled **ASSUMED**.
 | `tau_g` | 5 ms | synaptic current |
 | `t_ref` | 2.2 ms | refractory |
 | `delay` | 1.8 ms | axonal delay |
-| `contact_gain` | 0.275 mV / contact | synaptic scale |
+| `contact_gain` | 0.275 mV / contact (home: 0.5194) | synaptic scale |
 | default `dt` | 0.1 ms | milestone-1 kernel |
 | organism `dt` | 1.0 ms | closed-loop speed, same topology |
 
@@ -99,8 +99,16 @@ without the limit, is silent with it.
   membrane noise into output that then sustains itself. Without the noise, or
   without graded cells, the brain is silent (`data/what_drives_stop_neurons.json`).
 
-Neither is fixed. The remedy is to calibrate the balance on a measured reflex, not
-on whether the fly walks.
+Neither is fixed. These numbers are for the published gain of 0.275.
+
+### Synaptic gain tuned on the sugar reflex
+
+The home uses 0.5194 mV per synapse. It was fitted under rules written first
+([protocol and results](docs/brain_tuning_protocol.md)): sugar cells at 100 Hz drive the
+mouth motor neuron MN9 to about 80% of its maximum. Water then also drives MN9 and
+bitter blocks it, which was not used in the fit. The value is loosely constrained
+(roughly 0.4 or more). The walking neurons stay silent, and about 15,500 cells now
+keep firing with no input.
 
 ## Synapse sign (policy, not receptors)
 
@@ -221,7 +229,7 @@ odor or contact is **ASSUMED**. The annotated R1–R6 are uneven (1,112 left,
 2,265 right) and are used as they are. Any stimulus above zero starts at the
 firing threshold, so weak light, odor or touch makes its cells fire slowly. (Before
 22 December 2026 they stayed silent below half to two-thirds strength.)
-"Activate its walking neurons" injects 200 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
+"Activate its walking neurons" injects 400 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
 **ENGINEERED**, and stands in for optogenetics.
 
 ## Neuromodulation

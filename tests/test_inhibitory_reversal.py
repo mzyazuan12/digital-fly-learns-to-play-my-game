@@ -72,3 +72,12 @@ def test_individual_keeps_its_physiology(tmp_path):
     load_living_state(again, tmp_path / "s.npz")
     assert again.net.params.e_inh == E_INH_MV
     assert np.array_equal(fly.net.step(30), again.net.step(30)) and np.array_equal(fly.net.v, again.net.v)
+
+
+def test_changing_the_gain_keeps_what_was_learned():
+    net = _net(E_INH_MV)
+    net.plastic_component[0] = 0.5
+    net._rebuild_weights()
+    before = net.weight.copy()
+    net.set_contact_gain(2 * net.params.contact_gain)
+    assert np.allclose(net.weight, 2 * before) and net.plastic_component[0] == 0.5

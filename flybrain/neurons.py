@@ -87,6 +87,9 @@ MALECNS_DNG100_L = 10045
 # against a resting potential of -63 mV (Ryglewski et al. 2017, PMC5614441): 11 mV below rest.
 # That distance is applied to this model's -52 mV rest. One cell type, used for all: ASSUMED.
 E_INH_MV = V_REST_MV - 11.0
+# WSYN_MV was fitted on FlyWire. This is the same kind of fit on MaleCNS: sugar cells at 100 Hz
+# drive MN9 to about 80% of its maximum (docs/brain_tuning_protocol.md, data/brain_tuning.json).
+WSYN_MALECNS_MV = 0.5194
 
 # Debug guardrail for SHIU_LIF_SANITY_MODEL. Not a measured Drosophila bound.
 PHYSIOLOGICAL_V_LOWER_MV = -100.0

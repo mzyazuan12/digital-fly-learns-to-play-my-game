@@ -31,7 +31,7 @@ from urllib.parse import urlparse
 
 import numpy as np
 
-from flybrain.neurons import E_INH_MV
+from flybrain.neurons import E_INH_MV, WSYN_MALECNS_MV
 from organism.body import Pose
 from organism.living_state import load_living_state, save_living_state
 from organism.senses import LEGS, HomeSensation, IdentifiedSenses
@@ -43,9 +43,9 @@ WINDOW_TICKS = 40  # 1 ms neural ticks
 CHUNKS = 20  # body states published per window
 AUTOSAVE_S = 15.0
 # Stand-in for optogenetic activation of DNp09. ENGINEERED. It competes with the inhibition
-# those cells receive: 40 mV does nothing and 100 mV drives only the right cell
-# (data/inhibition_limit.json).
-STIM_CURRENT = 200.0
+# those cells receive: with the tuned synapses 200 mV does nothing, 300 mV drives only the
+# right cell and 400 mV drives both.
+STIM_CURRENT = 400.0
 STIM_TYPE = "DNp09"
 WALK_TYPES = ("DNp09", "DNg100", "DNg97")
 READOUTS = {
@@ -68,7 +68,8 @@ class _Senses:
 
 
 class HomeRuntime:
-    def __init__(self, directory: Path = INDIVIDUAL, connectome: str = "malecns", log=print, e_inh: float | None = E_INH_MV):
+    def __init__(self, directory: Path = INDIVIDUAL, connectome: str = "malecns", log=print, e_inh: float | None = E_INH_MV,
+                 contact_gain: float = WSYN_MALECNS_MV):
         from organism.fly import VirtualFly
 
         self.dir, self.log = Path(directory), log
@@ -82,11 +83,17 @@ class HomeRuntime:
         self.fly = VirtualFly.load(self.dir)
         self.state_file = self.dir / "living_state.npz"
         place = load_living_state(self.fly, self.state_file) if self.state_file.exists() else {}
-        # Inhibition that levels off (ASSUMPTIONS.md). Flies born before it existed gain it here, on record.
-        before = place.get("e_inh_mV", self.fly.net.params.e_inh)
-        self.fly.net.set_inhibitory_reversal(e_inh)
-        if before != e_inh:
-            self.fly.log_life("physiology_changed", {"e_inh_mV": {"from": before, "to": e_inh}, "age_ms": self.fly.net.sim_ms})
+        # Inhibition that levels off, and synapses tuned on the sugar reflex (ASSUMPTIONS.md).
+        # Flies born before these existed gain them here, on record.
+        net = self.fly.net
+        before = {"e_inh_mV": place.get("e_inh_mV", net.params.e_inh), "contact_gain_mV": place.get("contact_gain_mV", net.params.contact_gain)}
+        now = {"e_inh_mV": e_inh, "contact_gain_mV": contact_gain}
+        net.set_inhibitory_reversal(e_inh)
+        if net.params.contact_gain != contact_gain:
+            net.set_contact_gain(contact_gain)
+        changed = {k: {"from": before[k], "to": now[k]} for k in now if before[k] != now[k]}
+        if changed:
+            self.fly.log_life("physiology_changed", {**changed, "age_ms": net.sim_ms})
         self.world = home()
         self.world.food_xy = tuple(place.get("food_xy", self.world.food_xy))
         self.world.daylight = float(place.get("daylight", 1.0))
@@ -195,7 +202,7 @@ class HomeRuntime:
         p = self.fly.body.pose
         save_living_state(self.fly, self.state_file, {
             "pose": [p.x_mm, p.y_mm, p.heading_rad], "food_xy": list(self.world.food_xy), "daylight": self.world.daylight,
-            "e_inh_mV": self.fly.net.params.e_inh})
+            "e_inh_mV": self.fly.net.params.e_inh, "contact_gain_mV": self.fly.net.params.contact_gain})
         self._t_saved, self._saved_window = time.monotonic(), self.window
         self._save_request.clear()
 

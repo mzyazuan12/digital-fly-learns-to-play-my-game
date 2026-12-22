@@ -102,8 +102,10 @@ the light, touch the fly, or activate its DNp09 walking neurons.
 - **Off:** learning. Food is not a reward here yet.
 
 Left alone it stands still, because the model over-inhibits its walking neurons.
-Limiting how far inhibition can push a cell did not change that (see
-`ASSUMPTIONS.md`). No timer hides it. It runs at about 8–12% of
+Limiting how far inhibition can push a cell did not change that, and neither did
+[tuning the synapses on the sugar reflex](docs/brain_tuning_protocol.md). No timer
+hides it. Some reflexes do work in the brain: sugar and water on the mouth drive its
+motor neuron, bitter blocks it, and looming cells fire the escape neuron. It runs at about 8–12% of
 real time on an M1 Pro.
 
 How this compares with other groups: [docs/prior-work.md](docs/prior-work.md).

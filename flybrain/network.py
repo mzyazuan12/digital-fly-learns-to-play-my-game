@@ -486,6 +486,11 @@ class MixedDynamicsNetwork:
             self.g_spike_inh.fill(0)
             self.g_graded_inh.fill(0)
 
+    def set_contact_gain(self, mv_per_synapse: float) -> None:
+        """Change the strength of every synapse in a living network. Learned changes are kept."""
+        self.params = replace(self.params, contact_gain=float(mv_per_synapse))
+        self._rebuild_weights()
+
     def save(self, path: Path) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

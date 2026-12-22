@@ -56,3 +56,56 @@ At W*, three seeds:
 
 The tuned value goes into the fly's home only if C1, C2, H1 and H2 pass. Otherwise the
 result is reported and the home stays as it is.
+
+---
+
+# Results (22 December 2026)
+
+All numbers are in `data/brain_tuning.json`; the script is `experiment/brain_tuning.py`.
+
+## Tuning: W* = 0.5194 mV per synapse
+
+Two grid values passed C1 and C2: 0.39 (ratio 0.703) and, from the finer values,
+0.5194 (ratio 0.892). The second is closer to 0.80, but only just (0.092 against 0.097).
+r stayed at 1.
+
+**The fit is weak.** Neighbouring values gave ratios between 0.5 and 1.0 with no trend
+(two seeds each), so the data support "roughly 0.4 or more", not 0.5194 exactly. At 0.20
+and below, sugar barely reaches MN9.
+
+## Held-out checks: all pass
+
+Mean over three seeds, stimulus cells at 100 Hz. The column for the published value was
+added for comparison and is not part of the protocol:
+
+| Stimulus | Read-out | Published 0.275 | Tuned 0.5194 |
+|---|---|---:|---:|
+| nothing | MN9 | 0 Hz | 0 Hz |
+| sugar | MN9 | 7.8 Hz (one seed 0) | 22.2 Hz (every seed) |
+| water | MN9 | 0 Hz | 12.8 Hz |
+| bitter | MN9 | 0 Hz | 0 Hz |
+| sugar + bitter | MN9 | 0 Hz | 0 Hz |
+| looming (LC4, LPLC2) | DNp01 | 269 Hz | 241 Hz |
+| LC10a | DNp01 | 0 Hz | 0 Hz |
+
+H1 (water) passes only with the tuned value. H2 (bitter) and H3 (looming) pass with both, so
+they support the wiring rather than the tuning.
+
+## Walking test: negative
+
+- **Brain:** DNp09, DNg100 and DNg97 stay at 0 Hz in all three seeds.
+- **Body:** neither newborn walks by itself (paths of 0.00 and 0.05 mm while alone; the
+  rule asked for 1 mm). The few windows labelled "walk" or "reverse" have no spikes in
+  those cells on average: the label follows a smoothed signal that takes up to a second to fade.
+- The walking cells are now harder to drive: DNp09 needs 300–400 mV instead of 100–200.
+
+## Side effects
+
+- About 15,500 cells stay active with no input, against about 2,900 at 0.275.
+- Taste on the legs, the only taste the home provides, does not reach MN9 (three seeds).
+  The tuned reflex starts from taste cells on the mouth.
+
+## Decision
+
+C1, C2, H1 and H2 pass, so W* is used in the fly's home, as written above. It was not
+rejected for making walking harder, because walking may not choose the value.
