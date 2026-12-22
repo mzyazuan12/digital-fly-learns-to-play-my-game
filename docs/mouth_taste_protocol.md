@@ -39,3 +39,9 @@ resting senses on, seeds 1–3; the value closest to 100 Hz is used.
 
 Whatever the result, the strength is not changed afterwards to get a response, and the
 result is reported here.
+
+## Amendment 1 (22 December 2026, before MN9 was looked at)
+
+The grid was too low: sugar cells fired at 12, 21, 30, 40, 49 and 59 Hz, so even 30 mV is
+far from 100 Hz. Only the sugar cells' rate had been measured. The grid is extended
+once with 36, 42, 48, 54 and 60 mV; the rule stays the same (closest to 100 Hz).
