@@ -1,0 +1,885 @@
+{
+ "protocol": "docs/background_firing_protocol.md",
+ "diagnose": {
+  "as in the home": {
+   "1": {
+    "silence": [
+     {
+      "brain cells firing": 2333,
+      "cord cells firing": 252,
+      "graded cells releasing": 3038,
+      "mean Hz of firing cells": 37.1,
+      "cells above 100 Hz": 243
+     },
+     {
+      "brain cells firing": 2205,
+      "cord cells firing": 191,
+      "graded cells releasing": 3002,
+      "mean Hz of firing cells": 50.4,
+      "cells above 100 Hz": 332
+     },
+     {
+      "brain cells firing": 2184,
+      "cord cells firing": 185,
+      "graded cells releasing": 2996,
+      "mean Hz of firing cells": 53.1,
+      "cells above 100 Hz": 342
+     },
+     {
+      "brain cells firing": 2226,
+      "cord cells firing": 175,
+      "graded cells releasing": 2923,
+      "mean Hz of firing cells": 51.8,
+      "cells above 100 Hz": 335
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 10036,
+      "cord cells firing": 205,
+      "graded cells releasing": 3081,
+      "mean Hz of firing cells": 64.7,
+      "cells above 100 Hz": 2270
+     },
+     {
+      "brain cells firing": 9457,
+      "cord cells firing": 171,
+      "graded cells releasing": 3147,
+      "mean Hz of firing cells": 101.5,
+      "cells above 100 Hz": 4765
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 9681,
+      "cord cells firing": 182,
+      "graded cells releasing": 3044,
+      "mean Hz of firing cells": 99.5,
+      "cells above 100 Hz": 4774
+     },
+     {
+      "brain cells firing": 9657,
+      "cord cells firing": 166,
+      "graded cells releasing": 3016,
+      "mean Hz of firing cells": 100.4,
+      "cells above 100 Hz": 4795
+     },
+     {
+      "brain cells firing": 9612,
+      "cord cells firing": 158,
+      "graded cells releasing": 3044,
+      "mean Hz of firing cells": 100.5,
+      "cells above 100 Hz": 4784
+     }
+    ]
+   },
+   "2": {
+    "silence": [
+     {
+      "brain cells firing": 6998,
+      "cord cells firing": 257,
+      "graded cells releasing": 2982,
+      "mean Hz of firing cells": 18.8,
+      "cells above 100 Hz": 218
+     },
+     {
+      "brain cells firing": 10545,
+      "cord cells firing": 172,
+      "graded cells releasing": 2988,
+      "mean Hz of firing cells": 100.8,
+      "cells above 100 Hz": 5127
+     },
+     {
+      "brain cells firing": 10069,
+      "cord cells firing": 165,
+      "graded cells releasing": 2984,
+      "mean Hz of firing cells": 112.2,
+      "cells above 100 Hz": 5748
+     },
+     {
+      "brain cells firing": 10007,
+      "cord cells firing": 218,
+      "graded cells releasing": 3093,
+      "mean Hz of firing cells": 111.2,
+      "cells above 100 Hz": 5705
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 10120,
+      "cord cells firing": 221,
+      "graded cells releasing": 3252,
+      "mean Hz of firing cells": 111.3,
+      "cells above 100 Hz": 5750
+     },
+     {
+      "brain cells firing": 10033,
+      "cord cells firing": 196,
+      "graded cells releasing": 3244,
+      "mean Hz of firing cells": 112.5,
+      "cells above 100 Hz": 5761
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10018,
+      "cord cells firing": 208,
+      "graded cells releasing": 3127,
+      "mean Hz of firing cells": 112.2,
+      "cells above 100 Hz": 5745
+     },
+     {
+      "brain cells firing": 10220,
+      "cord cells firing": 183,
+      "graded cells releasing": 3120,
+      "mean Hz of firing cells": 110.0,
+      "cells above 100 Hz": 5759
+     },
+     {
+      "brain cells firing": 9989,
+      "cord cells firing": 194,
+      "graded cells releasing": 3107,
+      "mean Hz of firing cells": 113.0,
+      "cells above 100 Hz": 5755
+     }
+    ]
+   }
+  },
+  "no noise": {
+   "1": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 11140,
+      "cord cells firing": 310,
+      "graded cells releasing": 2608,
+      "mean Hz of firing cells": 77.3,
+      "cells above 100 Hz": 4021
+     },
+     {
+      "brain cells firing": 10384,
+      "cord cells firing": 219,
+      "graded cells releasing": 3311,
+      "mean Hz of firing cells": 112.6,
+      "cells above 100 Hz": 5924
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10267,
+      "cord cells firing": 202,
+      "graded cells releasing": 3104,
+      "mean Hz of firing cells": 113.4,
+      "cells above 100 Hz": 5909
+     },
+     {
+      "brain cells firing": 10074,
+      "cord cells firing": 197,
+      "graded cells releasing": 3102,
+      "mean Hz of firing cells": 115.9,
+      "cells above 100 Hz": 5906
+     },
+     {
+      "brain cells firing": 10070,
+      "cord cells firing": 196,
+      "graded cells releasing": 3098,
+      "mean Hz of firing cells": 115.4,
+      "cells above 100 Hz": 5893
+     }
+    ]
+   },
+   "2": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 11140,
+      "cord cells firing": 310,
+      "graded cells releasing": 2608,
+      "mean Hz of firing cells": 77.3,
+      "cells above 100 Hz": 4021
+     },
+     {
+      "brain cells firing": 10384,
+      "cord cells firing": 219,
+      "graded cells releasing": 3311,
+      "mean Hz of firing cells": 112.6,
+      "cells above 100 Hz": 5924
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10267,
+      "cord cells firing": 202,
+      "graded cells releasing": 3104,
+      "mean Hz of firing cells": 113.4,
+      "cells above 100 Hz": 5909
+     },
+     {
+      "brain cells firing": 10074,
+      "cord cells firing": 197,
+      "graded cells releasing": 3102,
+      "mean Hz of firing cells": 115.9,
+      "cells above 100 Hz": 5906
+     },
+     {
+      "brain cells firing": 10070,
+      "cord cells firing": 196,
+      "graded cells releasing": 3098,
+      "mean Hz of firing cells": 115.4,
+      "cells above 100 Hz": 5893
+     }
+    ]
+   }
+  },
+  "all cells spike": {
+   "1": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 11232,
+      "cord cells firing": 2236,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 55.5,
+      "cells above 100 Hz": 2713
+     },
+     {
+      "brain cells firing": 10085,
+      "cord cells firing": 1312,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 86.9,
+      "cells above 100 Hz": 4636
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10097,
+      "cord cells firing": 1177,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 87.5,
+      "cells above 100 Hz": 4624
+     },
+     {
+      "brain cells firing": 10327,
+      "cord cells firing": 1255,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 85.9,
+      "cells above 100 Hz": 4654
+     },
+     {
+      "brain cells firing": 10094,
+      "cord cells firing": 1238,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 90.1,
+      "cells above 100 Hz": 4867
+     }
+    ]
+   },
+   "2": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 10991,
+      "cord cells firing": 2219,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 55.6,
+      "cells above 100 Hz": 2627
+     },
+     {
+      "brain cells firing": 10141,
+      "cord cells firing": 1372,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 86.7,
+      "cells above 100 Hz": 4641
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10079,
+      "cord cells firing": 1219,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 87.3,
+      "cells above 100 Hz": 4619
+     },
+     {
+      "brain cells firing": 10101,
+      "cord cells firing": 1211,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 87.7,
+      "cells above 100 Hz": 4623
+     },
+     {
+      "brain cells firing": 10126,
+      "cord cells firing": 1250,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 86.8,
+      "cells above 100 Hz": 4605
+     }
+    ]
+   }
+  },
+  "published model": {
+   "1": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 12088,
+      "cord cells firing": 2299,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 64.1,
+      "cells above 100 Hz": 3986
+     },
+     {
+      "brain cells firing": 11109,
+      "cord cells firing": 1576,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 97.8,
+      "cells above 100 Hz": 5894
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10794,
+      "cord cells firing": 1269,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 100.7,
+      "cells above 100 Hz": 5852
+     },
+     {
+      "brain cells firing": 10734,
+      "cord cells firing": 1264,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 101.0,
+      "cells above 100 Hz": 5841
+     },
+     {
+      "brain cells firing": 10743,
+      "cord cells firing": 1236,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 100.6,
+      "cells above 100 Hz": 5834
+     }
+    ]
+   },
+   "2": {
+    "silence": [
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     },
+     {
+      "brain cells firing": 0,
+      "cord cells firing": 0,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 0.0,
+      "cells above 100 Hz": 0
+     }
+    ],
+    "resting senses": [
+     {
+      "brain cells firing": 12088,
+      "cord cells firing": 2299,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 64.1,
+      "cells above 100 Hz": 3986
+     },
+     {
+      "brain cells firing": 11109,
+      "cord cells firing": 1576,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 97.8,
+      "cells above 100 Hz": 5894
+     }
+    ],
+    "silence again": [
+     {
+      "brain cells firing": 10794,
+      "cord cells firing": 1269,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 100.7,
+      "cells above 100 Hz": 5852
+     },
+     {
+      "brain cells firing": 10734,
+      "cord cells firing": 1264,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 101.0,
+      "cells above 100 Hz": 5841
+     },
+     {
+      "brain cells firing": 10743,
+      "cord cells firing": 1236,
+      "graded cells releasing": 0,
+      "mean Hz of firing cells": 100.6,
+      "cells above 100 Hz": 5834
+     }
+    ]
+   }
+  }
+ },
+ "where": {
+  "light": {
+   "cells_during": [
+    3377,
+    3374,
+    3374
+   ],
+   "still_firing": 0,
+   "mean_hz": 0.0,
+   "by_region": {},
+   "share_of_region": {
+    "ol_intrinsic": 0.0,
+    "visual_projection": 0.0,
+    "cb_intrinsic": 0.0,
+    "descending_neuron": 0.0,
+    "ascending_neuron": 0.0
+   },
+   "top_excitation": []
+  },
+  "smell": {
+   "cells_during": [
+    10846,
+    10842,
+    10947
+   ],
+   "still_firing": 11192,
+   "mean_hz": 108.2,
+   "by_region": {
+    "cb_intrinsic": 9674,
+    "ol_intrinsic": 565,
+    "descending_neuron": 193,
+    "cb_sensory": 187,
+    "vnc_motor": 164,
+    "ascending_neuron": 131
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.006,
+    "visual_projection": 0.009,
+    "cb_intrinsic": 0.301,
+    "descending_neuron": 0.147,
+    "ascending_neuron": 0.071
+   },
+   "top_excitation": [
+    "KCg-m",
+    "lLN1_bc",
+    "KCab-s",
+    "KCab-m",
+    "KCa'b'-ap2",
+    "lLN2F_a",
+    "KCa'b'-ap1",
+    "KCab-c",
+    "lLN2X12",
+    "KCa'b'-m",
+    "KCg-d",
+    "DP1m_adPN"
+   ]
+  },
+  "touch": {
+   "cells_during": [
+    3317,
+    2936,
+    3464
+   ],
+   "still_firing": 2480,
+   "mean_hz": 55.4,
+   "by_region": {
+    "cb_intrinsic": 1833,
+    "vnc_motor": 176,
+    "ascending_neuron": 118,
+    "ol_intrinsic": 109,
+    "descending_neuron": 92,
+    "visual_centrifugal": 65
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.001,
+    "visual_projection": 0.003,
+    "cb_intrinsic": 0.057,
+    "descending_neuron": 0.07,
+    "ascending_neuron": 0.064
+   },
+   "top_excitation": [
+    "PEN_a(PEN1)",
+    "OA-VUMa1",
+    "PEN_b(PEN2)",
+    "EPG",
+    "GLNO",
+    "OA-AL2i1",
+    "ANXXX068",
+    "FB4Y",
+    "FR1",
+    "DNg33",
+    "MeVC1",
+    "AN19A018"
+   ]
+  },
+  "stretch": {
+   "cells_during": [
+    1484,
+    2825,
+    2475
+   ],
+   "still_firing": 2418,
+   "mean_hz": 56.9,
+   "by_region": {
+    "cb_intrinsic": 1799,
+    "vnc_motor": 182,
+    "ascending_neuron": 118,
+    "descending_neuron": 100,
+    "ol_intrinsic": 77,
+    "visual_centrifugal": 55
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.001,
+    "visual_projection": 0.002,
+    "cb_intrinsic": 0.056,
+    "descending_neuron": 0.076,
+    "ascending_neuron": 0.064
+   },
+   "top_excitation": [
+    "PEN_a(PEN1)",
+    "OA-VUMa1",
+    "PEN_b(PEN2)",
+    "EPG",
+    "GLNO",
+    "ANXXX068",
+    "FB4Y",
+    "DNg33",
+    "FR1",
+    "OA-AL2i1",
+    "AN19A018",
+    "DNge172"
+   ]
+  },
+  "feet on food": {
+   "cells_during": [
+    3328,
+    7342,
+    10734
+   ],
+   "still_firing": 9841,
+   "mean_hz": 101.0,
+   "by_region": {
+    "cb_intrinsic": 8705,
+    "ol_intrinsic": 295,
+    "vnc_motor": 171,
+    "cb_sensory": 144,
+    "descending_neuron": 141,
+    "ascending_neuron": 121
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.003,
+    "visual_projection": 0.007,
+    "cb_intrinsic": 0.271,
+    "descending_neuron": 0.107,
+    "ascending_neuron": 0.066
+   },
+   "top_excitation": [
+    "KCg-m",
+    "lLN1_bc",
+    "KCab-s",
+    "KCab-m",
+    "lLN2F_a",
+    "lLN2X12",
+    "KCg-d",
+    "KCab-c",
+    "v2LN30",
+    "DP1m_adPN",
+    "lLN2T_a",
+    "DPM"
+   ]
+  },
+  "sugar on mouth": {
+   "cells_during": [
+    3427,
+    2892,
+    2774
+   ],
+   "still_firing": 2753,
+   "mean_hz": 53.6,
+   "by_region": {
+    "cb_intrinsic": 2078,
+    "vnc_motor": 186,
+    "ascending_neuron": 111,
+    "ol_intrinsic": 97,
+    "descending_neuron": 96,
+    "visual_centrifugal": 75
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.001,
+    "visual_projection": 0.003,
+    "cb_intrinsic": 0.065,
+    "descending_neuron": 0.073,
+    "ascending_neuron": 0.06
+   },
+   "top_excitation": [
+    "PEN_a(PEN1)",
+    "OA-VUMa1",
+    "PEN_b(PEN2)",
+    "EPG",
+    "GLNO",
+    "DNg33",
+    "ANXXX068",
+    "OA-AL2i1",
+    "FB4Y",
+    "FR1",
+    "AN19A018",
+    "OA-VPM3"
+   ]
+  },
+  "light without ol_intrinsic": {
+   "cells_during": [
+    3377,
+    3374,
+    3374
+   ],
+   "still_firing": 0,
+   "mean_hz": 0.0,
+   "by_region": {},
+   "share_of_region": {
+    "ol_intrinsic": 0.0,
+    "visual_projection": 0.0,
+    "cb_intrinsic": 0.0,
+    "descending_neuron": 0.0,
+    "ascending_neuron": 0.0
+   },
+   "top_excitation": []
+  },
+  "smell without ol_intrinsic": {
+   "cells_during": [
+    10307,
+    10408,
+    10502
+   ],
+   "still_firing": 10829,
+   "mean_hz": 111.5,
+   "by_region": {
+    "cb_intrinsic": 9765,
+    "descending_neuron": 200,
+    "cb_sensory": 188,
+    "vnc_motor": 172,
+    "visual_projection": 168,
+    "ascending_neuron": 133
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.0,
+    "visual_projection": 0.018,
+    "cb_intrinsic": 0.304,
+    "descending_neuron": 0.152,
+    "ascending_neuron": 0.072
+   },
+   "top_excitation": [
+    "KCg-m",
+    "lLN1_bc",
+    "KCab-s",
+    "KCab-m",
+    "KCa'b'-ap2",
+    "lLN2F_a",
+    "KCa'b'-ap1",
+    "KCab-c",
+    "lLN2X12",
+    "KCa'b'-m",
+    "KCg-d",
+    "DP1m_adPN"
+   ]
+  },
+  "touch without ol_intrinsic": {
+   "cells_during": [
+    3300,
+    2994,
+    3224
+   ],
+   "still_firing": 2310,
+   "mean_hz": 57.2,
+   "by_region": {
+    "cb_intrinsic": 1750,
+    "vnc_motor": 184,
+    "ascending_neuron": 125,
+    "descending_neuron": 96,
+    "visual_centrifugal": 61,
+    "visual_projection": 30
+   },
+   "share_of_region": {
+    "ol_intrinsic": 0.0,
+    "visual_projection": 0.003,
+    "cb_intrinsic": 0.054,
+    "descending_neuron": 0.073,
+    "ascending_neuron": 0.068
+   },
+   "top_excitation": [
+    "PEN_a(PEN1)",
+    "PEN_b(PEN2)",
+    "OA-VUMa1",
+    "EPG",
+    "GLNO",
+    "MeVC1",
+    "ANXXX068",
+    "FB4Y",
+    "FR1",
+    "DNg33",
+    "AN19A018",
+    "OA-AL2i1"
+   ]
+  }
+ }
+}

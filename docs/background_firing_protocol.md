@@ -1,0 +1,78 @@
+# Protocol: stop the runaway firing in the fly's brain
+
+Written on 22 December 2026, before any candidate below was run.
+Script: `experiment/background_firing.py`. Data: `data/background_firing.json`.
+
+## What was found first
+
+The [mouth taste](mouth_taste_protocol.md) results blamed the model's membrane noise. That is only
+half of it. These runs did not look at the mouth or walking neurons.
+
+1. **The noise starts the firing. It is not what keeps it going.** Without noise the brain is silent
+   until its senses switch on. Then about 10,000 cells fire at around 100 Hz and go on firing after
+   the senses are off again. The same happens with the equations of the published model (no noise, no
+   graded cells) on this connectome.
+2. **There are two loops.** Food smell, or food under the feet, sets off the antennal lobe and the
+   Kenyon cells (9,800–11,200 cells). Touch, joint senses or sugar on the mouth set off the compass
+   of the central complex and octopamine cells (2,400–2,800 cells). Light alone does not persist.
+
+Others report the same: a [preprint](https://github.com/david44hello/paper_connectome-gain-stability)
+traces runaway activity in the FlyWire brain to 30 lLN1_bc cells of the antennal lobe, and
+[flybrain](https://github.com/dnz-c/flybrain) calls the unmodified model's response to smell
+seizure-like. Neither is peer reviewed.
+
+## What the model leaves out
+
+- **Slow transmitters are treated as fast ones.** Dopamine, octopamine and serotonin act mainly
+  through G protein-coupled receptors, which are slow. Here every one of their synapses excites
+  its target within 2 ms, like acetylcholine.
+- **Synapses never tire.** At the fly's receptor-to-projection-neuron synapse each spike leaves
+  0.77 of the strength, which recovers with a time constant of 1006 ms (fast component;
+  [Nagel, Hong and Wilson 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4289142)).
+
+## Candidates
+
+Every candidate has no membrane noise: the amplitude was assumed and the published model has none.
+The gain stays at the published 0.275 mV per synapse.
+
+| | Slow transmitters | Synapses tire | Cells tire |
+|---|---|---|---|
+| **A** | no fast effect | no | no |
+| **B** | no fast effect | × 0.77 per spike, 1006 ms, all spiking cells (measured at one synapse, assumed for the rest) | no |
+| **C** | no fast effect | × 0.75 per spike, 50 ms, all but sensory cells (flybrain's values, source not stated there) | no |
+| **D** | no fast effect | as C | + 2 mV per spike, 100 ms, all but sensory cells (flybrain's values) |
+
+"Slow transmitters" are cells labelled dopamine, octopamine or serotonin, and cells whose type name
+starts with `OA-`. Cells with an unclear transmitter are left as they are.
+
+## Rule
+
+The candidates are tried in the order A, B, C, D. **The first one that passes every check goes into
+the fly's home.** If none passes, the home stays as it is. No number is adjusted afterwards.
+
+Runs start from rest with the model's usual scatter of ±1.5 mV. "Cells" means cells that are not sensory.
+
+- **S1 It calms down.** 300–500 ms after 800 ms of resting senses end, fewer than 500 cells fire.
+  The same after 300 ms of full food smell, of food under all feet, and of sugar on the mouth.
+  (The limit is not zero because a real fly's compass stays active in the dark.)
+- **S2 It is not a storm.** During resting senses fewer than 1% of cells fire above 100 Hz and
+  fewer than 20% of Kenyon cells fire. In real flies about 5–10% answer a given odour.
+- **S3 It is not dead.** Full food smell drives the DM1 projection neurons above 5 Hz.
+- **S4 Sugar.** In a brain that has run for 800 ms with resting senses, sugar on the mouth at the
+  home's own strength drives MN9 above 1 Hz in each of three seeds, and MN9 stays below 1 Hz without it.
+- **S5 Bitter.** Bitter cells (LB1a–d, 100 Hz) lower the sugar response.
+- **S6 Looming.** LC4 and LPLC2 at 100 Hz drive DNp01 above 1 Hz, and LC10a at 100 Hz drives it less.
+
+S1–S3 use seed 1. S4–S6 use seeds 1–3, measured 100–400 ms after the stimulus begins.
+
+**Walking plays no part in the choice** and is printed only for the candidate that was chosen.
+
+## Test in living flies
+
+Only for the chosen candidate, once, with newborns 11 and 12 in the home:
+
+- **L1 Sugar:** the rule of the mouth taste protocol. MN9 above 1 Hz with the drop, below 1 Hz
+  before and after it.
+- **L2 Walking:** 2.4 s alone, with nothing driven. "Walks by itself" means a path of at least 1 mm.
+
+Both results are reported whatever they are.
