@@ -1,0 +1,336 @@
+{
+ "window_ms": 40,
+ "phases": [
+  [
+   "alone",
+   40
+  ],
+  [
+   "food near",
+   25
+  ],
+  [
+   "touched",
+   15
+  ],
+  [
+   "light off",
+   15
+  ]
+ ],
+ "runs": [
+  {
+   "seed": 11,
+   "e_inh_mV": null,
+   "phases": {
+    "alone": {
+     "windows": 40,
+     "modes": {
+      "rest": 40
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 18642,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 5.0,
+      "turn right": 0.6,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "food near": {
+     "windows": 25,
+     "modes": {
+      "rest": 25
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 18591,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 13.0,
+      "turn right": 3.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "touched": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 19029,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 8.3,
+      "turn right": 3.3,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "light off": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 16893,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 15.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    }
+   }
+  },
+  {
+   "seed": 11,
+   "e_inh_mV": -63.0,
+   "phases": {
+    "alone": {
+     "windows": 40,
+     "modes": {
+      "rest": 40
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 13584,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "food near": {
+     "windows": 25,
+     "modes": {
+      "rest": 25
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 13786,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "touched": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 14084,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "light off": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 12022,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "e_inh_mV": null,
+   "phases": {
+    "alone": {
+     "windows": 40,
+     "modes": {
+      "rest": 33,
+      "reverse": 7
+     },
+     "path_mm": 0.02,
+     "net_mm": 0.02,
+     "turned_deg": -0.7,
+     "neurons_active": 18515,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 23.1,
+      "turn right": 0.6,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "food near": {
+     "windows": 25,
+     "modes": {
+      "rest": 25
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 18654,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 34.0,
+      "turn right": 4.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "touched": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 19037,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 35.0,
+      "turn right": 3.3,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "light off": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 17055,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 20.0,
+      "turn right": 6.7,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "e_inh_mV": -63.0,
+   "phases": {
+    "alone": {
+     "windows": 40,
+     "modes": {
+      "rest": 40
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 14208,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "food near": {
+     "windows": 25,
+     "modes": {
+      "rest": 25
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 14335,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "touched": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 14510,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    },
+    "light off": {
+     "windows": 15,
+     "modes": {
+      "rest": 15
+     },
+     "path_mm": 0.0,
+     "net_mm": 0.0,
+     "turned_deg": 0.0,
+     "neurons_active": 12539,
+     "hz": {
+      "walk": 0.0,
+      "back up": 0.0,
+      "turn left": 0.0,
+      "turn right": 0.0,
+      "escape": 0.0,
+      "extend mouth": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

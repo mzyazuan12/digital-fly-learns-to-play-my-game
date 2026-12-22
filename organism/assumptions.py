@@ -48,6 +48,11 @@ ASSUMPTIONS: tuple[Assumption, ...] = (
         biological=True,
     ),
     Assumption(
+        id="inhibitory_reversal",
+        statement="When LIFParams.e_inh is set (the fly's home uses -63 mV), inhibition is a conductance towards e_inh. The distance from rest, 11 mV, is measured in one cell type (MN5, Ryglewski et al. 2017) and applied to all cells. Off by default.",
+        used_by="flybrain.network.MixedDynamicsNetwork._integrate_with_reversal",
+    ),
+    Assumption(
         id="nt_sign",
         statement="Acetylcholine excitatory; GABA/glutamate/histamine inhibitory; modulators default +.",
         used_by="flybrain.neurons.nt_sign",

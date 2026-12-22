@@ -82,6 +82,9 @@ def test_senses_use_labelled_disjoint_cells():
     net = Net()
     s.apply(net, HomeSensation(taste=(1, 0, 0, 0, 0, 0)))
     assert set(net.driven) == {f"sense.taste.{LEGS[0]}"}
+    # A weak smell reaches threshold instead of being lost; full strength is the stated gain.
+    s.apply(net, HomeSensation(smell=(0.1, 1.0)))
+    assert 7.0 < net.driven["sense.smell.l"] < net.driven["sense.smell.r"] == s.gains.smell
 
 
 @pytest.mark.physics

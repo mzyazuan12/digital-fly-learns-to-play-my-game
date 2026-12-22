@@ -63,19 +63,44 @@ membrane_model:     ASSUMED/LITERATURE_DERIVED
 motor_interface:    ENGINEERED_NEURAL_MOTOR_INTERFACE
 ```
 
-### Known fault: inhibition has no floor
+### Inhibition levels off (`LIFParams.e_inh`)
 
-Synapses add current, so inhibition can push a cell arbitrarily far below
-rest. Real chloride inhibition stops near its reversal potential, roughly
-10–20 mV below rest. Under resting senses the model's summed synaptic current
-amounts to −73 and −145 mV on the two DNp09 cells, about −352 mV on both DNg100 and
-about −258 mV on both DNg97. They stay silent, so the fly does not start walking by
-itself. An extra 40 mV does nothing; DNp09 needs 100–200 mV, the others 400 mV.
-Main sources: GNG127, AN05B007, CL366 and VES104 firing at 110–250 Hz, which is
-itself suspiciously fast. Measured over three seeds by
-`experiment/walking_command_inhibition.py`
-(`data/walking_command_inhibition.json`). Not fixed yet. The candidate fix is a
-reversal potential for inhibitory synapses, not a larger drive or a timer.
+The published synapses add current, so inhibition can push a cell arbitrarily
+far below rest; the lowest membrane in the resting whole brain is −698 mV. With
+`e_inh` set, inhibition is a conductance that pulls towards that voltage and no
+further. Weak inhibition at rest keeps its published size.
+
+- **Value: −63 mV, ASSUMED for all cells.** GABA reverses 11 mV below rest in the
+  adult flight motor neuron MN5 (−74 against −63 mV,
+  [Ryglewski et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5614441); read
+  from the Figure 4 legend, not the full text). That distance is applied to this
+  model's −52 mV rest. It was fixed before any run.
+- **Where it is on:** the fly's home. The default stays off, so the published LIF
+  checks and older individuals are unchanged.
+- **Excitation** still has no reversal potential.
+
+**It does not make the fly walk.** Over three seeds, DNp09, DNg100 and DNg97 stay
+at 0 Hz under resting senses with the limit at −63 mV, at −74 mV, or off. The drive
+they need barely changes (`data/inhibition_limit.json`). A limited membrane is
+still held: strong inhibition short-circuits excitation. At −63 mV the walking
+cells receive 10–83 mV of excitation against 60–352 mV of inhibition. In the body, two
+newborns with the limit took no step in 3.8 s each, alone, near food, touched or in
+the dark (`data/home_inhibition_limit.json`). DNa02 (turning), which flickered at 0–35 Hz
+without the limit, is silent with it.
+
+### Known faults of the resting brain
+
+- **Too much inhibition reaches the walking cells.** The main sources fire at
+  75–250 Hz (GNG127, AN05B007, CL366, VES104), which is suspiciously fast. The
+  senses alone are enough to cause it: silencing every graded cell leaves it
+  just as strong.
+- **Activity without input.** With no senses at all, about 2,600 spiking cells keep
+  firing. Graded cells release from the first millivolt above rest, so they turn
+  membrane noise into output that then sustains itself. Without the noise, or
+  without graded cells, the brain is silent (`data/what_drives_stop_neurons.json`).
+
+Neither is fixed. The remedy is to calibrate the balance on a measured reflex, not
+on whether the fly walks.
 
 ## Synapse sign (policy, not receptors)
 
@@ -193,8 +218,10 @@ cells labelled in the annotations: R1–R6 photoreceptors by eye, food-odor
 receptor neurons (glomeruli DM1, VA2, DM2, DM4), and taste, touch and stretch
 cells of each leg. Which cells is **MEASURED**; the current per unit of light,
 odor or contact is **ASSUMED**. The annotated R1–R6 are uneven (1,112 left,
-2,265 right) and are used as they are. "Activate its walking neurons" injects
-200 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
+2,265 right) and are used as they are. Any stimulus above zero starts at the
+firing threshold, so weak light, odor or touch makes its cells fire slowly. (Before
+22 December 2026 they stayed silent below half to two-thirds strength.)
+"Activate its walking neurons" injects 200 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
 **ENGINEERED**, and stands in for optogenetics.
 
 ## Neuromodulation

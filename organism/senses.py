@@ -24,6 +24,8 @@ from pathlib import Path
 
 import numpy as np
 
+from flybrain.neurons import V_REST_MV, V_THRESHOLD_MV
+
 ROOT = Path(__file__).resolve().parents[1]
 ANNOTATIONS = ROOT / "body-annotations-male-cns-v1.0-minconf-0.5.feather"
 LEGS = ("lf", "lm", "lh", "rf", "rm", "rh")
@@ -37,9 +39,16 @@ LEG_NERVES = {
 FOOD_GLOMERULI = ("ORN_DM1", "ORN_VA2", "ORN_DM2", "ORN_DM4")
 
 
+THRESHOLD_MV = V_THRESHOLD_MV - V_REST_MV
+
+
 @dataclass(frozen=True)
 class SenseGains:
-    """Currents in mV of steady-state drive (threshold is 7 mV above rest). ENGINEERED."""
+    """Current at full stimulus, in mV of steady-state drive. ENGINEERED.
+
+    Any stimulus above zero starts at the firing threshold (THRESHOLD_MV above rest), so weak
+    light, odour or touch makes its receptors fire slowly rather than not at all.
+    """
 
     sight: float = 14.0
     smell: float = 14.0
@@ -100,14 +109,14 @@ class IdentifiedSenses:
         net.clear_drive()
         k = self.gains
         for i, eye in enumerate("lr"):
-            self._add(net, f"sight.{eye}", k.sight * s.light[i])
-            self._add(net, f"smell.{eye}", k.smell * s.smell[i])
+            self._add(net, f"sight.{eye}", k.sight, s.light[i])
+            self._add(net, f"smell.{eye}", k.smell, s.smell[i])
         for i, leg in enumerate(LEGS):
-            self._add(net, f"taste.{leg}", k.taste * s.taste[i])
-            self._add(net, f"touch.{leg}", k.touch * s.touch[i])
-            self._add(net, f"stretch.{leg}", k.stretch * s.stretch[i])
+            self._add(net, f"taste.{leg}", k.taste, s.taste[i])
+            self._add(net, f"touch.{leg}", k.touch, s.touch[i])
+            self._add(net, f"stretch.{leg}", k.stretch, s.stretch[i])
 
-    def _add(self, net, group: str, current: float) -> None:
+    def _add(self, net, group: str, full: float, level: float) -> None:
         idx = self.groups.get(group)
-        if idx is not None and idx.size and current > 0.0:
-            net.add_drive(idx, float(current), source=f"sense.{group}")
+        if idx is not None and idx.size and level > 0.0:
+            net.add_drive(idx, float(THRESHOLD_MV + (full - THRESHOLD_MV) * level), source=f"sense.{group}")

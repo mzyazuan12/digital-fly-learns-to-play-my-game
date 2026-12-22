@@ -420,6 +420,7 @@ class VirtualFly:
                         "t_ref": self.net.params.t_ref,
                         "delay": self.net.params.delay,
                         "contact_gain": self.net.params.contact_gain,
+                        "e_inh": self.net.params.e_inh,
                     },
                     }
                 ),
@@ -456,6 +457,7 @@ class VirtualFly:
                         "t_ref": self.net.params.t_ref,
                         "delay": self.net.params.delay,
                         "contact_gain": self.net.params.contact_gain,
+                        "e_inh": self.net.params.e_inh,
                     },
                     "assumptions": assumption_dict(),
                     "channels": self.channels.notes,
@@ -648,6 +650,7 @@ class VirtualFly:
             t_ref=float(lif.get("t_ref", 2.2)),
             delay=float(lif.get("delay", 1.8)),
             contact_gain=float(lif.get("contact_gain", 0.275)),
+            e_inh=lif.get("e_inh"),
         )
         channels = SensorimotorChannels.from_jsonable(
             json.loads((path / "channels.json").read_text())

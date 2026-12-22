@@ -43,6 +43,36 @@ if AVAILABLE:
                     g[t] += weight[e] * a
 
     @njit(cache=True, boundscheck=False, nogil=True)
+    def deliver_spikes_split(cells, ptr, post, weight, blocked, silent, g_exc, g_inh):
+        """deliver_spikes with positive weights added to g_exc and negative ones to g_inh."""
+        for c in cells:
+            if silent[c]:
+                continue
+            for e in range(ptr[c], ptr[c + 1]):
+                t = post[e]
+                if not blocked[t]:
+                    if weight[e] < 0:
+                        g_inh[t] += weight[e]
+                    else:
+                        g_exc[t] += weight[e]
+
+    @njit(cache=True, boundscheck=False, nogil=True)
+    def deliver_graded_split(cells, amps, ptr, post, weight, silent, g_exc, g_inh):
+        """deliver_graded with positive weights added to g_exc and negative ones to g_inh."""
+        for k in range(cells.size):
+            c = cells[k]
+            if silent[c]:
+                continue
+            a = amps[k]
+            for e in range(ptr[c], ptr[c + 1]):
+                t = post[e]
+                if not silent[t]:
+                    if weight[e] < 0:
+                        g_inh[t] += weight[e] * a
+                    else:
+                        g_exc[t] += weight[e] * a
+
+    @njit(cache=True, boundscheck=False, nogil=True)
     def _group_edges(post, ptr, order):
         nxt = ptr[:-1].copy()
         for e in range(post.size):

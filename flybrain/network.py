@@ -38,11 +38,18 @@ Graded current is recomputed, never accumulated onto the decaying spike
 kernel. Graded output is analog_output / graded_release, not a firing rate.
 
 Injected current is tagged by source so spontaneous activity is inspectable.
+
+Optional inhibitory reversal (LIFParams.e_inh). By default a synapse adds
+current, so inhibition can pull a membrane arbitrarily far below rest. With
+e_inh set, inhibitory input is a conductance that pulls towards e_inh and no
+further. Its size is set so that weak inhibition at rest has the published
+effect; only strong or off-rest inhibition changes. Excitation is unchanged.
 """
 
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -82,10 +89,12 @@ class MixedDynamicsNetwork:
         p = self.params
         self.n = n
         self.ptr = connectome.pre_ptr
-        self.post = connectome.post.astype(np.int32, copy=False)
+        # Same bytes read as int32 (neuron indices are far below 2^31), not another 100 MB copy.
+        post = connectome.post
+        self.post = post.view(np.int32) if post.dtype == np.uint32 else post.astype(np.int32, copy=False)
         self.anatomical = connectome.anatomical.astype(np.float32)
         # Postsynaptic effect assumption. Not the same as neurotransmitter identity.
-        self.synaptic_effect_sign = connectome.sign.astype(np.float32)
+        self.synaptic_effect_sign = connectome.sign
         self.edge_sign = self.synaptic_effect_sign
         # Physiological efficacy. Not overwritten by learning.
         self.functional_gain = np.ones(connectome.n_edges, dtype=np.float32)
@@ -95,7 +104,7 @@ class MixedDynamicsNetwork:
         self.is_graded = self.models.graded_mask().astype(bool)
         self.silent = np.zeros(n, dtype=bool)
         self.kind_provenance = self.models.provenance
-        self.efficacy = np.ones(connectome.n_edges, dtype=np.float32)
+        self.weight = np.empty(connectome.n_edges, dtype=np.float32)
         self._rebuild_weights()
         # Birth scatter. ASSUMED. ±1.5 mV is well below (v_th − v_rest) = 7 mV,
         # so this desynchronizes the network; it is not a walk initiator.
@@ -109,6 +118,10 @@ class MixedDynamicsNetwork:
         self.g_spike = np.zeros(n, dtype=np.float32)
         self.g_graded = np.zeros(n, dtype=np.float32)
         self.g = np.zeros(n, dtype=np.float32)
+        # Inhibitory part, kept apart only when p.e_inh is set; g_spike and g_graded then hold
+        # the excitatory part. g is always the summed synaptic input.
+        self.g_spike_inh = np.zeros(n, dtype=np.float32)
+        self.g_graded_inh = np.zeros(n, dtype=np.float32)
         self.drive = np.zeros(n, dtype=np.float32)
         self.refractory = np.zeros(n, dtype=np.int16)
         self.delay_slots = p.delay_slots
@@ -158,41 +171,41 @@ class MixedDynamicsNetwork:
     def model_id(self) -> str:
         return getattr(self.params, "model_id", SHIU_LIF_SANITY_MODEL)
 
+    @property
+    def efficacy(self) -> np.ndarray:
+        """functional_gain x plastic_factor, computed when asked for."""
+        return self.functional_gain * self.plastic_factor.astype(np.float32)
+
     def _rebuild_weights(self) -> None:
-        if np.any(self.functional_gain < 0):
-            raise RuntimeError(
-                "functional_gain must be >= 0; it cannot reverse synaptic_effect_sign"
-            )
         gain = np.float32(self.params.contact_gain)
         lo = np.float32(MIN_PLASTIC_FACTOR - 1.0)
         hi = np.float32(MAX_PLASTIC_FACTOR - 1.0)
-        np.clip(self.plastic_component, lo, hi, out=self.plastic_component)
-        plastic_factor = np.clip(
-            1.0 + self.plastic_component,
-            MIN_PLASTIC_FACTOR,
-            MAX_PLASTIC_FACTOR,
-        )
-        if not np.all(plastic_factor > 0):
-            raise RuntimeError("plastic_factor must stay strictly positive")
-        self.efficacy = self.functional_gain * plastic_factor.astype(np.float32)
-        self.weight = (
-            self.anatomical
-            * self.functional_gain
-            * plastic_factor.astype(np.float32)
-            * self.synaptic_effect_sign
-            * gain
-        )
-        nonzero = self.weight != 0
-        if np.any(nonzero) and not np.all(
-            np.sign(self.weight[nonzero]) == np.sign(self.synaptic_effect_sign[nonzero])
-        ):
-            raise RuntimeError("plasticity reversed synaptic_effect_sign")
+        # In blocks: temporaries for all 25.6 million synapses at once would need several 100 MB.
+        for start in range(0, self.weight.size, 1 << 20):
+            part = slice(start, start + (1 << 20))
+            functional, sign = self.functional_gain[part], self.synaptic_effect_sign[part]
+            if np.any(functional < 0):
+                raise RuntimeError(
+                    "functional_gain must be >= 0; it cannot reverse synaptic_effect_sign"
+                )
+            np.clip(self.plastic_component[part], lo, hi, out=self.plastic_component[part])
+            plastic_factor = np.clip(
+                1.0 + self.plastic_component[part], MIN_PLASTIC_FACTOR, MAX_PLASTIC_FACTOR
+            ).astype(np.float32)
+            if not np.all(plastic_factor > 0):
+                raise RuntimeError("plastic_factor must stay strictly positive")
+            weight = self.anatomical[part] * functional * plastic_factor * sign * gain
+            if np.any((weight != 0) & (np.sign(weight) != np.sign(sign))):
+                raise RuntimeError("plasticity reversed synaptic_effect_sign")
+            self.weight[part] = weight
 
     def reset(self, clear_plasticity: bool = False) -> None:
         p = self.params
         self.v.fill(p.v_rest)
         self.g_spike.fill(0)
         self.g_graded.fill(0)
+        self.g_spike_inh.fill(0)
+        self.g_graded_inh.fill(0)
         self.g.fill(0)
         self.drive.fill(0)
         self.refractory.fill(0)
@@ -228,6 +241,8 @@ class MixedDynamicsNetwork:
         self.v[idx] = self.v_rest
         self.g_spike[idx] = 0
         self.g_graded[idx] = 0
+        self.g_spike_inh[idx] = 0
+        self.g_graded_inh[idx] = 0
         self.g[idx] = 0
         self.graded_output[idx] = 0
         self.refractory[idx] = 0
@@ -281,6 +296,9 @@ class MixedDynamicsNetwork:
 
         self.g_spike *= self.alpha_g
         self.g_graded.fill(0)
+        if p.e_inh is not None:
+            self.g_spike_inh *= self.alpha_g
+            self.g_graded_inh.fill(0)
 
         due = self.queue[self.cursor % self.queue_len]
         self.last_n_spike_events = len(due)
@@ -290,6 +308,9 @@ class MixedDynamicsNetwork:
 
         self._deliver_graded(np.flatnonzero(is_graded))
         np.add(self.g_spike, self.g_graded, out=self.g)
+        if p.e_inh is not None:
+            self.g += self.g_spike_inh
+            self.g += self.g_graded_inh
 
         if np.any(silent):
             dead = silent
@@ -306,12 +327,15 @@ class MixedDynamicsNetwork:
         # Current-based LIF expressed entirely in mV/ms.
         # Used for numerical and connectome-integration sanity checks.
         # NOT the Pugliese CPG dynamical model.
-        self.v[integrable] = (
-            self.v_rest
-            + (self.v[integrable] - self.v_rest) * self.alpha_v
-            + drive[integrable] * self.one_minus_av
-            + self.g[integrable] * self.coupling
-        )
+        if p.e_inh is None:
+            self.v[integrable] = (
+                self.v_rest
+                + (self.v[integrable] - self.v_rest) * self.alpha_v
+                + drive[integrable] * self.one_minus_av
+                + self.g[integrable] * self.coupling
+            )
+        else:
+            self._integrate_with_reversal(integrable, drive)
 
         spiked = np.flatnonzero(spiking_integrable & (self.v > self.v_th)).astype(np.int32)
         self.last_spikes.fill(False)
@@ -325,6 +349,8 @@ class MixedDynamicsNetwork:
             self.v[spiked] = self.v_rest
             self.g_spike[spiked] = 0
             self.g_graded[spiked] = 0
+            self.g_spike_inh[spiked] = 0
+            self.g_graded_inh[spiked] = 0
             self.g[spiked] = 0
             self.refractory[spiked] = self.ref_steps
 
@@ -344,6 +370,25 @@ class MixedDynamicsNetwork:
             )
         self.cursor += 1
 
+    def _integrate_with_reversal(self, integrable: np.ndarray, drive: np.ndarray) -> None:
+        """One membrane step with inhibition as a conductance towards e_inh.
+
+        x = conductance / leak = (current-based shift at rest, mV) / (v_rest - e_inh).
+        Exact for input held over the step, so it is stable for any conductance:
+
+            v_inf = (v_rest + drive + excitation + x e_inh) / (1 + x)
+            v    <- v_inf + (v - v_inf) exp(-dt (1 + x) / tau_m)
+        """
+        p = self.params
+        to_mv = self.coupling / self.one_minus_av
+        exc = (self.g_spike + self.g_graded)[integrable] * to_mv
+        inh = (self.g_spike_inh + self.g_graded_inh)[integrable] * to_mv
+        e_inh = np.float32(p.e_inh)
+        x = -inh / (self.v_rest - e_inh)
+        total = np.float32(1.0) + x
+        v_inf = (self.v_rest + drive[integrable] + exc + x * e_inh) / total
+        self.v[integrable] = v_inf + (self.v[integrable] - v_inf) * np.exp(np.float32(-p.dt / p.tau_m) * total)
+
     def _deliver(self, presynaptic: list[int]) -> None:
         g = self.g_spike
         post = self.post
@@ -353,7 +398,11 @@ class MixedDynamicsNetwork:
         silent = self.silent
         if self.use_kernels:
             cells = np.asarray(presynaptic, dtype=np.int64)
-            kernels.deliver_spikes(cells, ptr, post, weight, (refractory != 0) | silent, silent, g)
+            blocked = (refractory != 0) | silent
+            if self.params.e_inh is None:
+                kernels.deliver_spikes(cells, ptr, post, weight, blocked, silent, g)
+            else:
+                kernels.deliver_spikes_split(cells, ptr, post, weight, blocked, silent, g, self.g_spike_inh)
             return
         for i in presynaptic:
             if silent[i]:
@@ -366,7 +415,7 @@ class MixedDynamicsNetwork:
             w = weight[start:end]
             live = (refractory[targets] == 0) & (~silent[targets])
             if np.any(live):
-                np.add.at(g, targets[live], w[live])
+                self._add_inputs(g, self.g_spike_inh, targets[live], w[live])
 
     def _deliver_graded(self, cells: np.ndarray) -> None:
         """Analog synaptic output from nonspiking cells, every tick.
@@ -401,7 +450,10 @@ class MixedDynamicsNetwork:
         ptr = self.ptr
         silent = self.silent
         if self.use_kernels:
-            kernels.deliver_graded(cells.astype(np.int64), analog, ptr, post, weight, silent, g)
+            if self.params.e_inh is None:
+                kernels.deliver_graded(cells.astype(np.int64), analog, ptr, post, weight, silent, g)
+            else:
+                kernels.deliver_graded_split(cells.astype(np.int64), analog, ptr, post, weight, silent, g, self.g_graded_inh)
             return
         for i, amp in zip(cells.tolist(), analog.tolist()):
             if silent[i]:
@@ -413,7 +465,26 @@ class MixedDynamicsNetwork:
             targets = post[start:end]
             alive = ~silent[targets]
             if np.any(alive):
-                np.add.at(g, targets[alive], weight[start:end][alive] * np.float32(amp))
+                self._add_inputs(g, self.g_graded_inh, targets[alive], weight[start:end][alive] * np.float32(amp))
+
+    def _add_inputs(self, g: np.ndarray, g_inh: np.ndarray, targets: np.ndarray, amount: np.ndarray) -> None:
+        if self.params.e_inh is None:
+            np.add.at(g, targets, amount)
+            return
+        neg = amount < 0
+        np.add.at(g, targets[~neg], amount[~neg])
+        np.add.at(g_inh, targets[neg], amount[neg])
+
+    def set_inhibitory_reversal(self, e_inh: float | None) -> None:
+        """Switch inhibition between unlimited (None) and limited at e_inh (mV) in a living network.
+
+        Synaptic input already in flight fades with tau_g (5 ms) under its old form.
+        """
+        old, self.params = self.params, replace(self.params, e_inh=e_inh)
+        if old.e_inh is not None and e_inh is None:
+            self.g_spike += self.g_spike_inh
+            self.g_spike_inh.fill(0)
+            self.g_graded_inh.fill(0)
 
     def save(self, path: Path) -> None:
         path = Path(path)
@@ -424,6 +495,8 @@ class MixedDynamicsNetwork:
             g=self.g,
             g_spike=self.g_spike,
             g_graded=self.g_graded,
+            g_spike_inh=self.g_spike_inh,
+            g_graded_inh=self.g_graded_inh,
             drive=self.drive,
             refractory=self.refractory,
             functional_gain=self.functional_gain,
@@ -455,6 +528,8 @@ class MixedDynamicsNetwork:
             self.g_spike = data["g"].copy()
             self.g_graded = np.zeros_like(data["g"])
         self.g = data["g"]
+        for name in ("g_spike_inh", "g_graded_inh"):
+            setattr(self, name, data[name] if name in data.files else np.zeros_like(self.g_spike))
         self.drive = data["drive"]
         self.refractory = data["refractory"]
         if "functional_gain" in data.files:

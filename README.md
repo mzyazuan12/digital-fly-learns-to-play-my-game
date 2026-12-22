@@ -101,8 +101,9 @@ the light, touch the fly, or activate its DNp09 walking neurons.
   whether to walk, turn or back up; it does not yet move the legs itself.
 - **Off:** learning. Food is not a reward here yet.
 
-Left alone it mostly stands still, because the model over-inhibits its walking
-neurons (see `ASSUMPTIONS.md`). No timer hides that. It runs at about 8–12% of
+Left alone it stands still, because the model over-inhibits its walking neurons.
+Limiting how far inhibition can push a cell did not change that (see
+`ASSUMPTIONS.md`). No timer hides it. It runs at about 8–12% of
 real time on an M1 Pro.
 
 How this compares with other groups: [docs/prior-work.md](docs/prior-work.md).

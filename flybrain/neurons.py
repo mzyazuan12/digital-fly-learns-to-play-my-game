@@ -83,6 +83,11 @@ PUGLIESE_ATOL = 5e-9
 MALECNS_DNG100_R = 10056
 MALECNS_DNG100_L = 10045
 
+# Where inhibition levels off. In the adult flight motor neuron MN5, GABA reverses at -74 mV
+# against a resting potential of -63 mV (Ryglewski et al. 2017, PMC5614441): 11 mV below rest.
+# That distance is applied to this model's -52 mV rest. One cell type, used for all: ASSUMED.
+E_INH_MV = V_REST_MV - 11.0
+
 # Debug guardrail for SHIU_LIF_SANITY_MODEL. Not a measured Drosophila bound.
 PHYSIOLOGICAL_V_LOWER_MV = -100.0
 PHYSIOLOGICAL_V_UPPER_MV = 40.0
@@ -135,6 +140,9 @@ class LIFParams:
     delay: float = DELAY_MS
     contact_gain: float = WSYN_MV
     dt: float = 0.1
+    # Reversal potential of inhibitory synapses (mV). None keeps the published current-based
+    # synapses, whose inhibition has no floor. See MixedDynamicsNetwork._integrate_with_reversal.
+    e_inh: float | None = None
 
     def __post_init__(self) -> None:
         if abs(self.v_rest) < 1.0 or abs(self.v_threshold) < 1.0:
@@ -148,6 +156,8 @@ class LIFParams:
             raise ValueError("Refractory period and delay cannot be negative.")
         if self.contact_gain <= 0:
             raise ValueError("Contact gain must be positive.")
+        if self.e_inh is not None and not -100.0 <= self.e_inh < self.v_rest:
+            raise ValueError("e_inh must lie below v_rest (and above -100 mV).")
 
     @property
     def voltage_unit(self) -> str:

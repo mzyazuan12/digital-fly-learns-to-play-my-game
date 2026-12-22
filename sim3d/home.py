@@ -31,6 +31,7 @@ from urllib.parse import urlparse
 
 import numpy as np
 
+from flybrain.neurons import E_INH_MV
 from organism.body import Pose
 from organism.living_state import load_living_state, save_living_state
 from organism.senses import LEGS, HomeSensation, IdentifiedSenses
@@ -41,9 +42,9 @@ INDIVIDUAL = ROOT.parent / "individuals" / "home_fly"
 WINDOW_TICKS = 40  # 1 ms neural ticks
 CHUNKS = 20  # body states published per window
 AUTOSAVE_S = 15.0
-# Stand-in for optogenetic activation of DNp09. ENGINEERED. It has to be this large because
-# the model's current-based inhibition has no reversal potential and holds DNp09 73-145 mV
-# below rest (ASSUMPTIONS.md); 40 mV, enough for a cell at rest, does nothing.
+# Stand-in for optogenetic activation of DNp09. ENGINEERED. It competes with the inhibition
+# those cells receive: 40 mV does nothing and 100 mV drives only the right cell
+# (data/inhibition_limit.json).
 STIM_CURRENT = 200.0
 STIM_TYPE = "DNp09"
 WALK_TYPES = ("DNp09", "DNg100", "DNg97")
@@ -67,7 +68,7 @@ class _Senses:
 
 
 class HomeRuntime:
-    def __init__(self, directory: Path = INDIVIDUAL, connectome: str = "malecns", log=print):
+    def __init__(self, directory: Path = INDIVIDUAL, connectome: str = "malecns", log=print, e_inh: float | None = E_INH_MV):
         from organism.fly import VirtualFly
 
         self.dir, self.log = Path(directory), log
@@ -81,6 +82,11 @@ class HomeRuntime:
         self.fly = VirtualFly.load(self.dir)
         self.state_file = self.dir / "living_state.npz"
         place = load_living_state(self.fly, self.state_file) if self.state_file.exists() else {}
+        # Inhibition that levels off (ASSUMPTIONS.md). Flies born before it existed gain it here, on record.
+        before = place.get("e_inh_mV", self.fly.net.params.e_inh)
+        self.fly.net.set_inhibitory_reversal(e_inh)
+        if before != e_inh:
+            self.fly.log_life("physiology_changed", {"e_inh_mV": {"from": before, "to": e_inh}, "age_ms": self.fly.net.sim_ms})
         self.world = home()
         self.world.food_xy = tuple(place.get("food_xy", self.world.food_xy))
         self.world.daylight = float(place.get("daylight", 1.0))
@@ -188,7 +194,8 @@ class HomeRuntime:
     def save(self) -> None:
         p = self.fly.body.pose
         save_living_state(self.fly, self.state_file, {
-            "pose": [p.x_mm, p.y_mm, p.heading_rad], "food_xy": list(self.world.food_xy), "daylight": self.world.daylight})
+            "pose": [p.x_mm, p.y_mm, p.heading_rad], "food_xy": list(self.world.food_xy), "daylight": self.world.daylight,
+            "e_inh_mV": self.fly.net.params.e_inh})
         self._t_saved, self._saved_window = time.monotonic(), self.window
         self._save_request.clear()
 
