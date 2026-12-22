@@ -73,6 +73,22 @@ if AVAILABLE:
                         g_exc[t] += weight[e] * a
 
     @njit(cache=True, boundscheck=False, nogil=True)
+    def deliver_spikes_scaled(cells, amps, ptr, post, weight, blocked, silent, g_exc, g_inh):
+        """deliver_spikes_split with each cell's output scaled by amps. Pass one array twice to keep the signs together."""
+        for k in range(cells.size):
+            c = cells[k]
+            if silent[c]:
+                continue
+            a = amps[k]
+            for e in range(ptr[c], ptr[c + 1]):
+                t = post[e]
+                if not blocked[t]:
+                    if weight[e] < 0:
+                        g_inh[t] += weight[e] * a
+                    else:
+                        g_exc[t] += weight[e] * a
+
+    @njit(cache=True, boundscheck=False, nogil=True)
     def _group_edges(post, ptr, order):
         nxt = ptr[:-1].copy()
         for e in range(post.size):

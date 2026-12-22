@@ -76,3 +76,37 @@ Only for the chosen candidate, once, with newborns 11 and 12 in the home:
 - **L2 Walking:** 2.4 s alone, with nothing driven. "Walks by itself" means a path of at least 1 mm.
 
 Both results are reported whatever they are.
+
+# Results, round 1 (22 December 2026)
+
+**No candidate passed, so the home was not changed.** Rates are for seeds 1–3.
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| Cells still firing 300–500 ms after resting senses (S1, < 500) | 5,999 | **317** | 2,198 | 2,203 |
+| S2 no storm, S3 not dead | S3 only | both | both | both |
+| Sugar, MN9 (S4) | 10, 15, 0 Hz | 0, 1.7, 0 Hz | 12, 13, 17 Hz | 7, 8, 7 Hz |
+| No sugar, MN9 (S4, < 1 Hz) | 0, 0, 0 Hz | 1.7, 0, 0 Hz | 0, 0, 1.7 Hz | 1.7, 3.3, 3.3 Hz |
+| Sugar and bitter, MN9 (S5) | 0, 0, 0 Hz | 1.7, 0, 0 Hz | 0, 0, 1.7 Hz | 0, 0, 0 Hz |
+| Looming, DNp01 (S6) | 259 Hz | 36 Hz | 200 Hz | 177 Hz |
+
+- Taking away the false fast excitation (A) is enough for sugar to reach MN9 in a running brain in
+  two seeds of three, but the storm stays.
+- Only the measured tiring (B) ends the storm. What still fires is mostly motor neurons and ascending
+  cells of the nerve cord, driven by graded cells, which do not tire in this model (post hoc).
+- B almost loses the sugar reflex.
+
+# Round 2: refit the strength for synapses that tire
+
+Written after round 1 and before any run below.
+
+The published 0.275 mV per synapse was chosen by its authors for synapses that never tire, so that
+sugar drives MN9 properly. With B a cell firing at 100 Hz keeps only about 4% of its strength. The
+same number cannot be right for both. So B is kept exactly as it is and the strength is refitted.
+
+- **Grid:** 0.39, 0.55, 0.78, 1.10, 1.56 mV per synapse (steps of about √2 above 0.275).
+- **Rule:** in rising order, the first value that passes S1–S6, unchanged from round 1.
+- **Confirmation:** that value must pass S1–S6 again with fresh seeds (S1–S3 with seed 4, S4–S6
+  with seeds 4–6). If it fails, the search stops and the home stays as it is.
+- If it is confirmed it goes into the home, and L1 and L2 are run once as written above.
+- Walking is still not looked at before that.

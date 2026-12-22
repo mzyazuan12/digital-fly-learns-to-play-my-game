@@ -105,6 +105,14 @@ class MixedDynamicsNetwork:
         self.silent = np.zeros(n, dtype=bool)
         self.kind_provenance = self.models.provenance
         self.weight = np.empty(connectome.n_edges, dtype=np.float32)
+        # Off by default, as in the published model. See set_fatigue and set_slow_transmitters.
+        self.no_fast_output = np.empty(0, dtype=np.int64)
+        self.depression: tuple[float, float] | None = None
+        self.adaptation: tuple[float, float] | None = None
+        self.tires = np.ones(n, dtype=bool)
+        self.release_left = np.ones(n, dtype=np.float32)  # synaptic strength a cell has left, 1 = rested
+        self.release_sent = np.ones(n, dtype=np.float32)  # what its spike in flight carries
+        self.adapt = np.zeros(n, dtype=np.float32)  # mV below rest, from its own recent spikes
         self._rebuild_weights()
         # Birth scatter. ASSUMED. ±1.5 mV is well below (v_th − v_rest) = 7 mV,
         # so this desynchronizes the network; it is not a walk initiator.
@@ -198,6 +206,8 @@ class MixedDynamicsNetwork:
             if np.any((weight != 0) & (np.sign(weight) != np.sign(sign))):
                 raise RuntimeError("plasticity reversed synaptic_effect_sign")
             self.weight[part] = weight
+        for c in self.no_fast_output:
+            self.weight[self.ptr[c]:self.ptr[c + 1]] = 0.0
 
     def reset(self, clear_plasticity: bool = False) -> None:
         p = self.params
@@ -218,6 +228,9 @@ class MixedDynamicsNetwork:
         self.pre_trace.fill(0)
         self.post_trace.fill(0)
         self.graded_output.fill(0)
+        self.release_left.fill(1)
+        self.release_sent.fill(1)
+        self.adapt.fill(0)
         self.drive_sources = {}
         self.last_n_spike_events = 0
         self.last_n_graded_deliveries = 0
@@ -323,6 +336,11 @@ class MixedDynamicsNetwork:
             )
             drive = drive + noise
             self.drive_sources["intrinsic.membrane_noise"] = float(self.intrinsic_noise_std)
+        if self.adaptation is not None:
+            self.adapt *= np.float32(math.exp(-p.dt / self.adaptation[1]))
+            drive = drive - self.adapt
+        if self.depression is not None:
+            self.release_left += (np.float32(1.0) - self.release_left) * np.float32(1.0 - math.exp(-p.dt / self.depression[1]))
         # SHIU_LIF_SANITY_MODEL.
         # Current-based LIF expressed entirely in mV/ms.
         # Used for numerical and connectome-integration sanity checks.
@@ -353,6 +371,13 @@ class MixedDynamicsNetwork:
             self.g_graded_inh[spiked] = 0
             self.g[spiked] = 0
             self.refractory[spiked] = self.ref_steps
+            if self.depression is not None:
+                # Read when the spike arrives. A cell cannot fire again before that: delay < refractory time.
+                self.release_sent[spiked] = self.release_left[spiked]
+                tiring = spiked[self.tires[spiked]]
+                self.release_left[tiring] *= np.float32(self.depression[0])
+            if self.adaptation is not None:
+                self.adapt[spiked[self.tires[spiked]]] += np.float32(self.adaptation[0])
 
         decay = np.float32(math.exp(-p.dt / 20.0))
         self.pre_trace *= decay
@@ -399,7 +424,10 @@ class MixedDynamicsNetwork:
         if self.use_kernels:
             cells = np.asarray(presynaptic, dtype=np.int64)
             blocked = (refractory != 0) | silent
-            if self.params.e_inh is None:
+            if self.depression is not None:
+                g_inh = g if self.params.e_inh is None else self.g_spike_inh
+                kernels.deliver_spikes_scaled(cells, self.release_sent[cells], ptr, post, weight, blocked, silent, g, g_inh)
+            elif self.params.e_inh is None:
                 kernels.deliver_spikes(cells, ptr, post, weight, blocked, silent, g)
             else:
                 kernels.deliver_spikes_split(cells, ptr, post, weight, blocked, silent, g, self.g_spike_inh)
@@ -413,6 +441,8 @@ class MixedDynamicsNetwork:
                 continue
             targets = post[start:end]
             w = weight[start:end]
+            if self.depression is not None:
+                w = w * self.release_sent[i]
             live = (refractory[targets] == 0) & (~silent[targets])
             if np.any(live):
                 self._add_inputs(g, self.g_spike_inh, targets[live], w[live])
@@ -490,6 +520,31 @@ class MixedDynamicsNetwork:
         """Change the strength of every synapse in a living network. Learned changes are kept."""
         self.params = replace(self.params, contact_gain=float(mv_per_synapse))
         self._rebuild_weights()
+
+    def set_slow_transmitters(self, cells) -> None:
+        """Cells whose transmitter acts through slow receptors: their synapses pass no fast current."""
+        self.no_fast_output = np.unique(np.asarray(cells, dtype=np.int64))
+        self._rebuild_weights()
+
+    def set_fatigue(self, depression: tuple[float, float] | None = None, adaptation: tuple[float, float] | None = None, rested=()) -> None:
+        """Let synapses and cells tire. Applies to spikes, not to graded release.
+
+        depression (f, tau ms): each spike leaves f of the cell's synaptic strength, which recovers with tau.
+        adaptation (mV, tau ms): each spike holds the cell that much lower, fading with tau.
+        rested: cells that neither depress nor adapt.
+        """
+        if depression is not None and not (0.0 < depression[0] <= 1.0 and depression[1] > 0):
+            raise ValueError("depression is (fraction left in (0, 1], recovery time in ms)")
+        if adaptation is not None and not (adaptation[0] >= 0 and adaptation[1] > 0):
+            raise ValueError("adaptation is (mV per spike >= 0, time constant in ms)")
+        if depression is not None and self.delay_slots > self.ref_steps:
+            raise ValueError("a cell could fire again before its last spike has arrived")
+        self.depression, self.adaptation = depression, adaptation
+        self.tires.fill(True)
+        self.tires[np.asarray(rested, dtype=np.int64)] = False
+        self.release_left.fill(1)
+        self.release_sent.fill(1)
+        self.adapt.fill(0)
 
     def save(self, path: Path) -> None:
         path = Path(path)

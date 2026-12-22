@@ -2,6 +2,10 @@
 
   .venv/bin/python -m experiment.background_firing diagnose   noise and graded cells, on and off
   .venv/bin/python -m experiment.background_firing where      which sense starts it, and which cells keep it going
+  .venv/bin/python -m experiment.background_firing choose     the candidates of the protocol, in order
+  .venv/bin/python -m experiment.background_firing refit      round 2: the strength of synapses that tire
+  .venv/bin/python -m experiment.background_firing left       post hoc: which cells still fire after the senses end
+  .venv/bin/python -m experiment.background_firing body B     the chosen candidate in two newborns
 
 Two parts of this model are not in the published one (Shiu et al. 2024): membrane noise in every
 cell, and nerve-cord cells that release from the first millivolt above rest. `diagnose` runs all four
@@ -102,6 +106,153 @@ def where_one(job) -> tuple[str, dict]:
         "top_excitation": [k for k, v in out_drive.most_common(16) if k not in HIDDEN][:12]}
 
 
+MEASURED, FLYBRAIN = (0.77, 1006.0), (0.75, 50.0)  # strength left after a spike, recovery ms
+CANDIDATES = {"A": {}, "B": {"depression": MEASURED}, "C": {"depression": FLYBRAIN, "sensory_tire": False},
+              "D": {"depression": FLYBRAIN, "adaptation": (2.0, 100.0), "sensory_tire": False}}
+GAINS_MV, FRESH = (0.39, 0.55, 0.78, 1.10, 1.56), (4, 5, 6)
+BITTER, LOOMING, OTHER_VISUAL = ("LB1a", "LB1b", "LB1c", "LB1d"), ("LC4", "LPLC2"), ("LC10a",)
+
+
+def candidate(name: str, gain: float | None = None):
+    from organism.senses import IdentifiedSenses
+
+    b = brain(0.0, True)
+    if gain is not None:
+        b.net.set_contact_gain(gain)
+    apply_candidate(b.net, b.g, name)
+    return b, IdentifiedSenses.from_annotations(b.g.neuron_ids)
+
+
+def apply_candidate(net, g, name: str) -> None:
+    c = CANDIDATES[name]
+    net.intrinsic_noise_std = 0.0
+    net.set_slow_transmitters(slow_cells(g))
+    sensory = np.flatnonzero(np.char.find(g.superclass.astype(str), "sensory") >= 0)
+    net.set_fatigue(c.get("depression"), c.get("adaptation"), rested=() if c.get("sensory_tire", True) else sensory)
+
+
+def slow_cells(g) -> np.ndarray:
+    return np.flatnonzero(np.isin(g.neurotransmitter.astype(str), ("dopamine", "octopamine", "serotonin")) | np.char.startswith(g.cell_type.astype(str), "OA-"))
+
+
+def _start(net, seed: int) -> np.random.Generator:
+    net.reset()
+    net.rng = np.random.default_rng(seed)
+    net.v += np.float32(net.v_init_noise_std) * net.rng.standard_normal(net.n).astype(np.float32)
+    return np.random.default_rng(1000 + seed)
+
+
+def _keep(net) -> dict:
+    return {**{k: v.copy() for k, v in vars(net).items() if isinstance(v, np.ndarray) and v.shape == (net.n,)}, "queue": [list(q) for q in net.queue], "cursor": net.cursor}
+
+
+def _back(net, kept: dict) -> None:
+    for k, v in kept.items():
+        setattr(net, k, v.copy() if isinstance(v, np.ndarray) else [list(q) for q in v] if k == "queue" else v)
+
+
+def settle(name: str, gain: float | None = None, seed: int = 1) -> dict:
+    """S1 to S3."""
+    from experiment.walking_command_inhibition import RESTING
+    from organism.senses import HomeSensation
+
+    b, senses = candidate(name, gain)
+    net, out = b.net, {"slow transmitter cells": int(b.net.no_fast_output.size)}
+    inner = np.char.find(b.g.superclass.astype(str), "sensory") < 0
+    kenyon, dm1 = np.char.startswith(b.types, "KC"), b.types == "DM1_lPN"
+    assert dm1.any()
+    for what, sensation, ms in (("resting senses", RESTING, 800), ("food smell", HomeSensation(smell=(1.0, 1.0)), 300),
+                                ("feet on food", HomeSensation(taste=(1.0,) * 6), 300), ("sugar on mouth", HomeSensation(mouth=(1.0,)), 300)):
+        _start(net, seed)
+        senses.apply(net, sensation)
+        net.step(ms - 200)
+        hz = net.step(200) * 5.0
+        senses.apply(net, HomeSensation())
+        net.step(300)
+        after = net.step(200) * 5.0
+        out[what] = {"cells": int((hz[inner] > 0).sum()), "above_100hz": round(float((hz[inner] > 100).mean()), 4), "kenyon_share": round(float((hz[kenyon] > 0).mean()), 3),
+                     "DM1_projection_hz": round(float(hz[dm1].mean()), 1), "cells_after": int((after[inner] > 0).sum())}
+    stimuli = [v for v in out.values() if isinstance(v, dict)]
+    out["S1"] = all(v["cells_after"] < 500 for v in stimuli)
+    out["S2"] = out["resting senses"]["above_100hz"] < 0.01 and out["resting senses"]["kenyon_share"] < 0.20
+    out["S3"] = out["food smell"]["DM1_projection_hz"] > 5.0
+    return out
+
+
+def reflexes(job) -> dict:
+    """S4 to S6 for one seed, each from the same brain after 800 ms of resting senses."""
+    from dataclasses import replace
+
+    from experiment.walking_command_inhibition import RESTING
+
+    name, seed, *gain = job
+    b, senses = candidate(name, *gain)
+    net, sugar, out = b.net, replace(RESTING, mouth=(1.0,)), {}
+    _start(net, seed)
+    senses.apply(net, RESTING)
+    net.step(800)
+    kept = _keep(net)
+    for what, sensation, driven in (("nothing", RESTING, ()), ("sugar", sugar, ()), ("sugar and bitter", sugar, BITTER), ("looming", RESTING, LOOMING), ("LC10a", RESTING, OTHER_VISUAL)):
+        _back(net, kept)
+        senses.apply(net, sensation)
+        idx, poisson, counts = np.flatnonzero(np.isin(b.types, driven)), np.random.default_rng(1000 + seed), np.zeros(net.n)
+        assert idx.size or not driven
+        for ms in range(400):
+            net.v[idx[poisson.random(idx.size) < 0.1]] = net.v_th + 5.0
+            c = net.step(1)
+            if ms >= 100:
+                counts += c
+        hz = counts / 0.3
+        out[what] = {"MN9": round(b.rate(hz, "MN9"), 1), "DNp01": round(b.rate(hz, "DNp01"), 1), "sugar cells": round(float(hz[senses.groups["mouth"]].mean()), 1), "cells": int((hz > 0).sum())}
+    return out
+
+
+def left_one(name: str) -> tuple[str, dict]:
+    """Post hoc: which cells still fire 300-500 ms after resting senses end."""
+    from collections import Counter
+
+    from experiment.walking_command_inhibition import RESTING
+    from organism.senses import HomeSensation
+
+    b, senses = candidate(name)
+    net = b.net
+    _start(net, 1)
+    senses.apply(net, RESTING)
+    net.step(800)
+    senses.apply(net, HomeSensation())
+    net.step(300)
+    hz = net.step(200) * 5.0
+    on = np.flatnonzero((hz > 0) & (np.char.find(b.g.superclass.astype(str), "sensory") < 0) & ~np.isin(b.types, HIDDEN))
+    later = net.step(1000)
+    total = Counter(b.types.tolist())
+    return name, {"cells": int(on.size), "mean_hz": round(float(hz[on].mean()), 1), "still_firing_1_s_later": int((later[on] > 0).sum()),
+                  "types": [f"{k} {v}/{total[k]}" for k, v in Counter(b.types[on].tolist()).most_common(24)]}
+
+
+def choose(jobs, seeds=SEEDS) -> dict:
+    """jobs: (candidate, gain). In order, until one passes."""
+    result = {}
+    with ProcessPoolExecutor(3) as pool:
+        for base, gain in jobs:
+            name = base if gain is None else f"{base} at {gain} mV"
+            s = pool.submit(settle, base, gain, seeds[0])
+            r = list(pool.map(reflexes, [(base, seed, gain) for seed in seeds]))
+            s, mean = s.result(), lambda what, cell: float(np.mean([x[what][cell] for x in r]))
+            verdict = {"S1": s.pop("S1"), "S2": s.pop("S2"), "S3": s.pop("S3"),
+                       "S4": all(x["sugar"]["MN9"] > 1.0 and x["nothing"]["MN9"] < 1.0 for x in r),
+                       "S5": mean("sugar and bitter", "MN9") < mean("sugar", "MN9"),
+                       "S6": mean("looming", "DNp01") > 1.0 and mean("LC10a", "DNp01") < mean("looming", "DNp01")}
+            result[name] = {"settling": s, "reflexes": dict(zip(map(str, seeds), r)), "verdict": verdict, "pass": all(verdict.values())}
+            print(name, "PASS" if result[name]["pass"] else "fail", verdict)
+            for k, v in s.items():
+                print("   ", k, v)
+            for x in r:
+                print("   ", x, flush=True)
+            if result[name]["pass"]:
+                break
+    return result
+
+
 def main(step: str) -> None:
     data = json.loads(OUT.read_text()) if OUT.exists() else {"protocol": "docs/background_firing_protocol.md"}
     if step == "diagnose":
@@ -122,6 +273,19 @@ def main(step: str) -> None:
             print(k)
             for a, x in v.items():
                 print("   ", a, x)
+    elif step == "left":
+        with ProcessPoolExecutor(3) as pool:
+            data["left_post_hoc"] = dict(pool.map(left_one, ("A", "B", "C")))
+        for k, v in data["left_post_hoc"].items():
+            print(k, v)
+    elif step == "choose":
+        data["choose"] = choose([(c, None) for c in CANDIDATES])
+    elif step == "refit":
+        data["refit"] = choose([("B", w) for w in GAINS_MV])
+        passed = [w for w in GAINS_MV if data["refit"].get(f"B at {w} mV", {}).get("pass")]
+        if passed:
+            print("\nconfirmation, fresh seeds")
+            data["confirm"] = choose([("B", passed[0])], FRESH)
     OUT.write_text(json.dumps(data, indent=1) + "\n")
 
 
