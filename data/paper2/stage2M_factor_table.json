@@ -1,0 +1,874 @@
+{
+ "what": "Stage 2M equal-current afferent -> MN factors (amendment A10); ENGINEERED",
+ "rule": "f_j = n_ref / n_j for front-leg MNs with n_j > 0 synapses from the 31 included afferents; f_j = 1 otherwise; applied after kappa to the afferent columns x MN rows of the post x pre W",
+ "n_ref": 28.0,
+ "n_ref_definition": "median of n_j over contacted MNs",
+ "n_contacted": 44,
+ "n_contacted_by_leg": {
+  "T1L": 30,
+  "T1R": 14
+ },
+ "n_entries": 140,
+ "n_synapses": 2133,
+ "n_amplified": 21,
+ "n_reduced": 21,
+ "n_unity": 2,
+ "f_range": [
+  0.09271523178807947,
+  5.6
+ ],
+ "rows": [
+  {
+   "row": 1544,
+   "bodyId": 800061,
+   "type": "Tergopleural/Pleural promotor MN",
+   "instance": "Tergopleural/Pleural promotor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa swing",
+   "size": 4231349936.0,
+   "s_norm": 4.237267583144494,
+   "tercile": "largest",
+   "n_j": 31,
+   "f_j": 0.9032258064516129,
+   "afferent_contacts": {
+    "3182": 7,
+    "3280": 13,
+    "4178": 11
+   }
+  },
+  {
+   "row": 1759,
+   "bodyId": 801173,
+   "type": "Tergopleural/Pleural promotor MN",
+   "instance": "Tergopleural/Pleural promotor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa swing",
+   "size": 3423082014.0,
+   "s_norm": 3.427869278540135,
+   "tercile": "largest",
+   "n_j": 47,
+   "f_j": 0.5957446808510638,
+   "afferent_contacts": {
+    "3182": 32,
+    "4178": 15
+   }
+  },
+  {
+   "row": 1811,
+   "bodyId": 801469,
+   "type": "Sternal anterior rotator MN",
+   "instance": "Sternal anterior rotator MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa swing",
+   "size": 4660923850.0,
+   "s_norm": 4.667442266847775,
+   "tercile": "largest",
+   "n_j": 28,
+   "f_j": 1.0,
+   "afferent_contacts": {
+    "2885": 17,
+    "4062": 11
+   }
+  },
+  {
+   "row": 1845,
+   "bodyId": 801685,
+   "type": "Sternotrochanter MN",
+   "instance": "Sternotrochanter MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 2744661720.0,
+   "s_norm": 2.7485001970429344,
+   "tercile": "largest",
+   "n_j": 64,
+   "f_j": 0.4375,
+   "afferent_contacts": {
+    "2931": 23,
+    "3483": 28,
+    "3537": 13
+   }
+  },
+  {
+   "row": 1887,
+   "bodyId": 801915,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 2032252614.0,
+   "s_norm": 2.03509476935468,
+   "tercile": "largest",
+   "n_j": 118,
+   "f_j": 0.23728813559322035,
+   "afferent_contacts": {
+    "2293": 32,
+    "3023": 17,
+    "3202": 9,
+    "3677": 14,
+    "3878": 21,
+    "4306": 25
+   }
+  },
+  {
+   "row": 1889,
+   "bodyId": 801918,
+   "type": "Sternal anterior rotator MN",
+   "instance": "Sternal anterior rotator MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa swing",
+   "size": 3770430985.0,
+   "s_norm": 3.775704025634637,
+   "tercile": "largest",
+   "n_j": 20,
+   "f_j": 1.4,
+   "afferent_contacts": {
+    "2683": 5,
+    "2885": 15
+   }
+  },
+  {
+   "row": 1952,
+   "bodyId": 802361,
+   "type": "Sternotrochanter MN",
+   "instance": "Sternotrochanter MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 2940650243.0,
+   "s_norm": 2.9447628148214395,
+   "tercile": "largest",
+   "n_j": 23,
+   "f_j": 1.2173913043478262,
+   "afferent_contacts": {
+    "2931": 6,
+    "3537": 8,
+    "4178": 9
+   }
+  },
+  {
+   "row": 1978,
+   "bodyId": 802509,
+   "type": "Pleural remotor/abductor MN",
+   "instance": "Pleural remotor/abductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 3126159693.0,
+   "s_norm": 3.130531704358153,
+   "tercile": "largest",
+   "n_j": 223,
+   "f_j": 0.12556053811659193,
+   "afferent_contacts": {
+    "2293": 63,
+    "2931": 9,
+    "3023": 38,
+    "3202": 13,
+    "3677": 33,
+    "3878": 27,
+    "4306": 40
+   }
+  },
+  {
+   "row": 1984,
+   "bodyId": 802552,
+   "type": "Tergotr. MN",
+   "instance": "Tergotr. MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 2257329678.0,
+   "s_norm": 2.260486609174505,
+   "tercile": "largest",
+   "n_j": 16,
+   "f_j": 1.75,
+   "afferent_contacts": {
+    "2931": 6,
+    "3537": 10
+   }
+  },
+  {
+   "row": 2076,
+   "bodyId": 803237,
+   "type": "Tergotr. MN",
+   "instance": "Tergotr. MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 2353177645.0,
+   "s_norm": 2.356468621918015,
+   "tercile": "largest",
+   "n_j": 72,
+   "f_j": 0.3888888888888889,
+   "afferent_contacts": {
+    "2931": 8,
+    "3182": 23,
+    "3483": 11,
+    "3537": 22,
+    "4178": 8
+   }
+  },
+  {
+   "row": 2087,
+   "bodyId": 803314,
+   "type": "Pleural remotor/abductor MN",
+   "instance": "Pleural remotor/abductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa stance",
+   "size": 3599267800.0,
+   "s_norm": 3.6043014647030125,
+   "tercile": "largest",
+   "n_j": 80,
+   "f_j": 0.35,
+   "afferent_contacts": {
+    "3172": 15,
+    "3371": 27,
+    "4063": 16,
+    "4308": 13,
+    "4309": 9
+   }
+  },
+  {
+   "row": 2102,
+   "bodyId": 803412,
+   "type": "Tr extensor MN",
+   "instance": "Tr extensor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 3601330953.0,
+   "s_norm": 3.606367503073318,
+   "tercile": "largest",
+   "n_j": 32,
+   "f_j": 0.875,
+   "afferent_contacts": {
+    "3182": 6,
+    "3483": 6,
+    "3537": 12,
+    "4178": 8
+   }
+  },
+  {
+   "row": 2143,
+   "bodyId": 803698,
+   "type": "Sternotrochanter MN",
+   "instance": "Sternotrochanter MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "femur/tr extend",
+   "size": 2911425587.0,
+   "s_norm": 2.915497287419938,
+   "tercile": "largest",
+   "n_j": 78,
+   "f_j": 0.358974358974359,
+   "afferent_contacts": {
+    "2683": 37,
+    "2885": 30,
+    "4062": 11
+   }
+  },
+  {
+   "row": 2159,
+   "bodyId": 803803,
+   "type": "Pleural remotor/abductor MN",
+   "instance": "Pleural remotor/abductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 2876021671.0,
+   "s_norm": 2.8800438581710717,
+   "tercile": "largest",
+   "n_j": 302,
+   "f_j": 0.09271523178807947,
+   "afferent_contacts": {
+    "2293": 53,
+    "2931": 56,
+    "3023": 21,
+    "3202": 8,
+    "3483": 8,
+    "3537": 7,
+    "3677": 37,
+    "3878": 45,
+    "4306": 67
+   }
+  },
+  {
+   "row": 2234,
+   "bodyId": 804465,
+   "type": "Tergotr. MN",
+   "instance": "Tergotr. MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur/tr extend",
+   "size": 1674396496.0,
+   "s_norm": 1.676738180756206,
+   "tercile": "middle",
+   "n_j": 22,
+   "f_j": 1.2727272727272727,
+   "afferent_contacts": {
+    "2931": 7,
+    "3483": 7,
+    "3537": 8
+   }
+  },
+  {
+   "row": 2276,
+   "bodyId": 804851,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 1932368917.0,
+   "s_norm": 1.9350713825433257,
+   "tercile": "largest",
+   "n_j": 194,
+   "f_j": 0.14432989690721648,
+   "afferent_contacts": {
+    "2293": 60,
+    "3023": 19,
+    "3202": 6,
+    "3677": 29,
+    "3878": 35,
+    "4306": 45
+   }
+  },
+  {
+   "row": 2290,
+   "bodyId": 804941,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur reductor",
+   "size": 1758165824.0,
+   "s_norm": 1.760624662225461,
+   "tercile": "middle",
+   "n_j": 33,
+   "f_j": 0.8484848484848485,
+   "afferent_contacts": {
+    "2293": 9,
+    "3483": 6,
+    "3537": 6,
+    "3878": 6,
+    "4306": 6
+   }
+  },
+  {
+   "row": 2331,
+   "bodyId": 805313,
+   "type": "Pleural remotor/abductor MN",
+   "instance": "Pleural remotor/abductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa stance",
+   "size": 2974984996.0,
+   "s_norm": 2.979145585819506,
+   "tercile": "largest",
+   "n_j": 93,
+   "f_j": 0.3010752688172043,
+   "afferent_contacts": {
+    "2683": 9,
+    "2885": 5,
+    "3172": 9,
+    "3371": 29,
+    "3422": 6,
+    "4063": 22,
+    "4308": 13
+   }
+  },
+  {
+   "row": 2349,
+   "bodyId": 805410,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa stance",
+   "size": 2094069719.0,
+   "s_norm": 2.0969983270991746,
+   "tercile": "largest",
+   "n_j": 74,
+   "f_j": 0.3783783783783784,
+   "afferent_contacts": {
+    "2683": 10,
+    "2885": 36,
+    "3172": 7,
+    "3371": 12,
+    "4063": 9
+   }
+  },
+  {
+   "row": 2371,
+   "bodyId": 805598,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur reductor",
+   "size": 1818750467.0,
+   "s_norm": 1.8212940343414814,
+   "tercile": "largest",
+   "n_j": 53,
+   "f_j": 0.5283018867924528,
+   "afferent_contacts": {
+    "2293": 10,
+    "3023": 10,
+    "3483": 5,
+    "3537": 7,
+    "3878": 12,
+    "4306": 9
+   }
+  },
+  {
+   "row": 2381,
+   "bodyId": 805745,
+   "type": "Tergopleural/Pleural promotor MN",
+   "instance": "Tergopleural/Pleural promotor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa swing",
+   "size": 2604990671.0,
+   "s_norm": 2.608633814639462,
+   "tercile": "largest",
+   "n_j": 21,
+   "f_j": 1.3333333333333333,
+   "afferent_contacts": {
+    "2885": 21
+   }
+  },
+  {
+   "row": 2471,
+   "bodyId": 806599,
+   "type": "Acc. ti flexor MN",
+   "instance": "Acc. ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 2033395646.0,
+   "s_norm": 2.0362393999130957,
+   "tercile": "largest",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "3537": 5
+   }
+  },
+  {
+   "row": 2507,
+   "bodyId": 806898,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "femur reductor",
+   "size": 2126872262.0,
+   "s_norm": 2.1298467452638032,
+   "tercile": "largest",
+   "n_j": 28,
+   "f_j": 1.0,
+   "afferent_contacts": {
+    "2885": 5,
+    "3371": 11,
+    "4062": 7,
+    "4063": 5
+   }
+  },
+  {
+   "row": 2546,
+   "bodyId": 807165,
+   "type": "Ti flexor MN",
+   "instance": "Ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 3219549902.0,
+   "s_norm": 3.224052521866542,
+   "tercile": "largest",
+   "n_j": 39,
+   "f_j": 0.717948717948718,
+   "afferent_contacts": {
+    "3182": 21,
+    "3280": 8,
+    "4178": 10
+   }
+  },
+  {
+   "row": 2558,
+   "bodyId": 807281,
+   "type": "Tergopleural/Pleural promotor MN",
+   "instance": "Tergopleural/Pleural promotor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa swing",
+   "size": 1964552660.0,
+   "s_norm": 1.9673001353009074,
+   "tercile": "largest",
+   "n_j": 29,
+   "f_j": 0.9655172413793104,
+   "afferent_contacts": {
+    "3483": 13,
+    "3537": 7,
+    "4178": 9
+   }
+  },
+  {
+   "row": 2618,
+   "bodyId": 808011,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa stance",
+   "size": 1421047367.0,
+   "s_norm": 1.4230347367568645,
+   "tercile": "middle",
+   "n_j": 35,
+   "f_j": 0.8,
+   "afferent_contacts": {
+    "2885": 22,
+    "3371": 13
+   }
+  },
+  {
+   "row": 2676,
+   "bodyId": 808640,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 1746356348.0,
+   "s_norm": 1.7487986703822938,
+   "tercile": "middle",
+   "n_j": 129,
+   "f_j": 0.21705426356589147,
+   "afferent_contacts": {
+    "2293": 11,
+    "2931": 23,
+    "3023": 5,
+    "3483": 24,
+    "3537": 8,
+    "3677": 17,
+    "3878": 23,
+    "4306": 18
+   }
+  },
+  {
+   "row": 2773,
+   "bodyId": 809912,
+   "type": "Ti flexor MN",
+   "instance": "Ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 2070827841.0,
+   "s_norm": 2.0737239447601197,
+   "tercile": "largest",
+   "n_j": 19,
+   "f_j": 1.4736842105263157,
+   "afferent_contacts": {
+    "3280": 6,
+    "4178": 13
+   }
+  },
+  {
+   "row": 2815,
+   "bodyId": 810541,
+   "type": "Ta levator MN",
+   "instance": "Ta levator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tarsus control",
+   "size": 683982835.0,
+   "s_norm": 0.6849394018478477,
+   "tercile": "smallest",
+   "n_j": 8,
+   "f_j": 3.5,
+   "afferent_contacts": {
+    "4070": 8
+   }
+  },
+  {
+   "row": 2922,
+   "bodyId": 811652,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "femur reductor",
+   "size": 2384684170.0,
+   "s_norm": 2.388019209569537,
+   "tercile": "largest",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "2885": 5
+   }
+  },
+  {
+   "row": 2954,
+   "bodyId": 812111,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur reductor",
+   "size": 1133266097.0,
+   "s_norm": 1.1348509975599388,
+   "tercile": "smallest",
+   "n_j": 59,
+   "f_j": 0.4745762711864407,
+   "afferent_contacts": {
+    "2293": 17,
+    "3537": 18,
+    "3878": 9,
+    "4306": 15
+   }
+  },
+  {
+   "row": 3044,
+   "bodyId": 813480,
+   "type": "Sternal adductor MN",
+   "instance": "Sternal adductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa swing",
+   "size": 1322411882.0,
+   "s_norm": 1.324261307600748,
+   "tercile": "middle",
+   "n_j": 34,
+   "f_j": 0.8235294117647058,
+   "afferent_contacts": {
+    "2293": 5,
+    "2931": 14,
+    "3483": 8,
+    "3677": 7
+   }
+  },
+  {
+   "row": 3049,
+   "bodyId": 813566,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "femur reductor",
+   "size": 1265363161.0,
+   "s_norm": 1.2671328025587687,
+   "tercile": "middle",
+   "n_j": 14,
+   "f_j": 2.0,
+   "afferent_contacts": {
+    "2885": 7,
+    "4062": 7
+   }
+  },
+  {
+   "row": 3086,
+   "bodyId": 814163,
+   "type": "Fe reductor MN",
+   "instance": "Fe reductor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "femur reductor",
+   "size": 779665045.0,
+   "s_norm": 0.7807554257761092,
+   "tercile": "smallest",
+   "n_j": 16,
+   "f_j": 1.75,
+   "afferent_contacts": {
+    "2293": 5,
+    "3537": 11
+   }
+  },
+  {
+   "row": 3142,
+   "bodyId": 815246,
+   "type": "Acc. ti flexor MN",
+   "instance": "Acc. ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 1163930731.0,
+   "s_norm": 1.1655585168061537,
+   "tercile": "middle",
+   "n_j": 12,
+   "f_j": 2.3333333333333335,
+   "afferent_contacts": {
+    "3159": 12
+   }
+  },
+  {
+   "row": 3146,
+   "bodyId": 815344,
+   "type": "Ti extensor MN",
+   "instance": "Ti extensor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia extend",
+   "size": 4262102049.0,
+   "s_norm": 4.268062703732245,
+   "tercile": "largest",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "4070": 5
+   }
+  },
+  {
+   "row": 3183,
+   "bodyId": 815854,
+   "type": "Sternal adductor MN",
+   "instance": "Sternal adductor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "coxa swing",
+   "size": 1854103655.0,
+   "s_norm": 1.8566966646459897,
+   "tercile": "middle",
+   "n_j": 10,
+   "f_j": 2.8,
+   "afferent_contacts": {
+    "2885": 5,
+    "4063": 5
+   }
+  },
+  {
+   "row": 3201,
+   "bodyId": 816215,
+   "type": "Acc. ti flexor MN",
+   "instance": "Acc. ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 781991310.0,
+   "s_norm": 0.7830849441150302,
+   "tercile": "smallest",
+   "n_j": 7,
+   "f_j": 4.0,
+   "afferent_contacts": {
+    "3159": 7
+   }
+  },
+  {
+   "row": 3262,
+   "bodyId": 817347,
+   "type": "Tergotr. MN",
+   "instance": "Tergotr. MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "femur/tr extend",
+   "size": 1831800415.0,
+   "s_norm": 1.8343622330153055,
+   "tercile": "middle",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "2683": 5
+   }
+  },
+  {
+   "row": 3588,
+   "bodyId": 903298,
+   "type": "Acc. ti flexor MN",
+   "instance": "Acc. ti flexor MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tibia flex",
+   "size": 1522011585.0,
+   "s_norm": 1.524140155703461,
+   "tercile": "middle",
+   "n_j": 8,
+   "f_j": 3.5,
+   "afferent_contacts": {
+    "4178": 8
+   }
+  },
+  {
+   "row": 4118,
+   "bodyId": 919509,
+   "type": "Sternal anterior rotator MN",
+   "instance": "Sternal anterior rotator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa swing",
+   "size": 3791406559.0,
+   "s_norm": 3.7967089344917064,
+   "tercile": "largest",
+   "n_j": 19,
+   "f_j": 1.4736842105263157,
+   "afferent_contacts": {
+    "3182": 8,
+    "3483": 5,
+    "3537": 6
+   }
+  },
+  {
+   "row": 4243,
+   "bodyId": 1050091581,
+   "type": "Acc. ti flexor MN",
+   "instance": "Acc. ti flexor MN_R",
+   "somaSide": "R",
+   "leg": "T1R",
+   "motor_module": "tibia flex",
+   "size": 1374354496.0,
+   "s_norm": 1.376276564626275,
+   "tercile": "middle",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "3229": 5
+   }
+  },
+  {
+   "row": 4244,
+   "bodyId": 1050111955,
+   "type": "Ta levator MN",
+   "instance": "Ta levator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "tarsus control",
+   "size": 1193120156.0,
+   "s_norm": 1.1947887639362336,
+   "tercile": "middle",
+   "n_j": 5,
+   "f_j": 5.6,
+   "afferent_contacts": {
+    "4070": 5
+   }
+  },
+  {
+   "row": 4257,
+   "bodyId": 1050335829,
+   "type": "Sternal posterior rotator MN",
+   "instance": "Sternal posterior rotator MN_L",
+   "somaSide": "L",
+   "leg": "T1L",
+   "motor_module": "coxa stance",
+   "size": 847806240.0,
+   "s_norm": 0.8489919179162922,
+   "tercile": "smallest",
+   "n_j": 13,
+   "f_j": 2.1538461538461537,
+   "afferent_contacts": {
+    "2931": 8,
+    "3483": 5
+   }
+  }
+ ],
+ "data_sha256": {
+  "W": "255236baca7a24ead7360636a4ee98fd54d5423026c6ec864bbd717b8d58d3b4",
+  "wTable": "593a75c53f1c69600cac747364b8b623655699b1b83e16b41eeef6fe93dd5b2d",
+  "sensory_table": "e779f4f6a31acddaae67b36cd89b79aeb11ded9231066c0ad2e0e8fdc2ddae9f"
+ },
+ "content_sha256": "4b5345e155b458de3de65905a25cee18437d0b0471aa702a4eec63d81c29a840",
+ "generated_utc": "2026-11-19T12:32:21.322694+00:00",
+ "git_commit": "6ed2fe85e69c76938bf24afbe8967e6a35370532"
+}
