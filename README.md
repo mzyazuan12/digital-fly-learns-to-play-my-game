@@ -53,6 +53,13 @@ archived runs parameter-for-parameter and trace-for-trace. See
 [Paper 1](docs/papers/paper1_neural_foundation.md). Open problems before
 the rhythm can drive FlyBody: swing/stance phase and leg-to-leg coupling.
 
+**Paper 2 so far (December 2026):** three pre-registered attempts to get
+coordinated legs from sensory feedback are negative:
+[2B](docs/papers/paper2_stage2B.md), [2B-κ](docs/papers/paper2_stage2Bk.md)
+and [2M](docs/papers/paper2_stage2M.md), which stopped at its calibration
+gate. Feedback in the model recruits the
+wrong motor neurons first, now traced mostly to the interneuron pathway.
+
 First experiment: DNp09 current should initiate walking through the CPG;
 silencing DNp09 should stop it. If spontaneous walking does not emerge
 without a timer, that is a result.

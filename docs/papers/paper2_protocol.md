@@ -171,3 +171,10 @@ Both must hold in ≥ 95% of calibration replicates, in all 4 cells. κ\* is the
 - *Size of the change.* 48 A8 calibration runs (6 κ–cell pairs × replicates 960–967) were repeated with the regenerated stimulus and compared with A9's saved motor-neuron maxima (6,192 values). The largest difference is 0.0009 Hz (at κ = 1, rates up to 220 Hz) and at most 1 × 10⁻⁹ Hz for κ ≤ 0.1. No active/silent label changes. Script: `experiment/paper2_stage2M_stimulus_check.py`; output: `data/paper2/stage2M_stimulus_check.json`.
 - *Decision.* The runner accepts exactly these two hashes, and records which one was used. The stimulus array is now saved with the audit file. Criteria, grid, replicates, network and gate are unchanged.
 - *Implementation note.* The calibration integrates replicates in batches and skips exactly-silent neurons (`flybrain/rate_stepper_batch.py`). This is bit-identical to the single-replicate RK4 stepper named in A8 (`tests/test_rate_stepper_batch.py`).
+
+**A12 (22 December 2026), stage 2M: calibration result. The gate is not ready, so no stage 2M test is run.**
+
+- *Frozen file.* `data/paper2/stage2M_frozen.json`, SHA-256 `84b35b429ddfc9d8436c4b7ad6dd1a191285406e9e43afff10ab52adef3282a9`. All 3,072 runs completed; none failed or gave a non-finite rate. Stimulus `53af2ed3…` (A11).
+- *Result.* κ\*₂M = 0.03, label "feedback ineffective". The order index is negative in all 4 cells (−0.05 to −0.15), so recruitment is not size-ordered.
+- *Consequence under A10.* Both the label and the order condition fail. The confirmatory arm is not run, and the calibration is the stage's reported result. The descriptive scan and the permuted-factor control were not run either.
+- *Record.* [paper2_stage2M.md](paper2_stage2M.md).

@@ -1,0 +1,134 @@
+{
+ "A8, kappa only | all": {
+  "protraction-flexion": {
+   "O": -0.213,
+   "n_recruited": 66,
+   "n_mn": 129
+  },
+  "protraction-extension": {
+   "O": -0.149,
+   "n_recruited": 68,
+   "n_mn": 129
+  },
+  "retraction-flexion": {
+   "O": -0.227,
+   "n_recruited": 72,
+   "n_mn": 129
+  },
+  "retraction-extension": {
+   "O": -0.264,
+   "n_recruited": 72,
+   "n_mn": 129
+  }
+ },
+ "A8, kappa only | direct contact": {
+  "protraction-flexion": {
+   "O": 0.064,
+   "n_recruited": 36,
+   "n_mn": 44
+  },
+  "protraction-extension": {
+   "O": 0.217,
+   "n_recruited": 37,
+   "n_mn": 44
+  },
+  "retraction-flexion": {
+   "O": -0.006,
+   "n_recruited": 38,
+   "n_mn": 44
+  },
+  "retraction-extension": {
+   "O": -0.076,
+   "n_recruited": 39,
+   "n_mn": 44
+  }
+ },
+ "A8, kappa only | interneurons only": {
+  "protraction-flexion": {
+   "O": -0.266,
+   "n_recruited": 30,
+   "n_mn": 85
+  },
+  "protraction-extension": {
+   "O": -0.229,
+   "n_recruited": 31,
+   "n_mn": 85
+  },
+  "retraction-flexion": {
+   "O": -0.197,
+   "n_recruited": 34,
+   "n_mn": 85
+  },
+  "retraction-extension": {
+   "O": -0.155,
+   "n_recruited": 33,
+   "n_mn": 85
+  }
+ },
+ "2M, equal current | all": {
+  "protraction-flexion": {
+   "O": -0.127,
+   "n_recruited": 70,
+   "n_mn": 129
+  },
+  "protraction-extension": {
+   "O": -0.146,
+   "n_recruited": 72,
+   "n_mn": 129
+  },
+  "retraction-flexion": {
+   "O": -0.051,
+   "n_recruited": 75,
+   "n_mn": 129
+  },
+  "retraction-extension": {
+   "O": -0.11,
+   "n_recruited": 75,
+   "n_mn": 129
+  }
+ },
+ "2M, equal current | direct contact": {
+  "protraction-flexion": {
+   "O": 0.147,
+   "n_recruited": 40,
+   "n_mn": 44
+  },
+  "protraction-extension": {
+   "O": 0.091,
+   "n_recruited": 41,
+   "n_mn": 44
+  },
+  "retraction-flexion": {
+   "O": 0.255,
+   "n_recruited": 41,
+   "n_mn": 44
+  },
+  "retraction-extension": {
+   "O": 0.145,
+   "n_recruited": 42,
+   "n_mn": 44
+  }
+ },
+ "2M, equal current | interneurons only": {
+  "protraction-flexion": {
+   "O": -0.266,
+   "n_recruited": 30,
+   "n_mn": 85
+  },
+  "protraction-extension": {
+   "O": -0.229,
+   "n_recruited": 31,
+   "n_mn": 85
+  },
+  "retraction-flexion": {
+   "O": -0.197,
+   "n_recruited": 34,
+   "n_mn": 85
+  },
+  "retraction-extension": {
+   "O": -0.155,
+   "n_recruited": 33,
+   "n_mn": 85
+  }
+ }
+}
