@@ -45,3 +45,55 @@ result is reported here.
 The grid was too low: sugar cells fired at 12, 21, 30, 40, 49 and 59 Hz, so even 30 mV is
 far from 100 Hz. Only the sugar cells' rate had been measured. The grid is extended
 once with 36, 42, 48, 54 and 60 mV; the rule stays the same (closest to 100 Hz).
+
+---
+
+# Results (22 December 2026)
+
+All numbers are in `data/mouth_taste.json`; the script is `experiment/mouth_taste.py`.
+
+## Outcome: the taste works, the reflex does not
+
+- **Strength:** 48 mV makes the sugar cells fire at 99.6 Hz.
+- **Brain only, sugar from the first moment:** MN9 fires at 43, 35 and 23 Hz (seeds 1–3), against
+  0, 5 and 0 Hz without sugar. Food under all feet as well brings it to 0 Hz in every seed.
+- **Living flies: fail.** The drop touched the mouth in all 25 windows and the sugar cells
+  fired at 115 and 118 Hz, but MN9 stayed at 0 Hz in both newborns.
+
+## Why (post hoc, not in the protocol)
+
+1. **Not a particular sense.** With the living flies' own senses but a freshly reset brain, MN9
+   fires at 31 and 38 Hz. With any one sense switched off it still fires, at 19 to 43 Hz.
+2. **It is when the sugar arrives.** MN9, seeds 1–3, sugar cells as 100 Hz Poisson trains and
+   no other sense, exactly as in the tuning:
+
+   | Sugar begins after | MN9 |
+   |---|---|
+   | 0 ms | 13, 35, 15 Hz |
+   | 100, 200, 400 or 800 ms | 0, 0, 0 Hz |
+
+   With the resting senses on, one seed of three still answers up to 400 ms, none at 800 ms.
+3. **The background firing blocks it.** The model's membrane noise (an assumed number) sets off
+   activity that sustains itself. After 800 ms of running, mean of three seeds:
+
+   | Gain, stimulus | With noise | Without noise |
+   |---|---:|---:|
+   | 0.275, sugar, MN9 | 0 Hz | 10.5 Hz |
+   | 0.275, water, MN9 | 0 Hz | 0 Hz |
+   | 0.5194, sugar, MN9 | 0 Hz | 26.1 Hz |
+   | 0.5194, water, MN9 | 0 Hz | 12.8 Hz |
+   | 0.275, looming, DNp01 | 264 Hz | 258 Hz |
+   | 0.5194, looming, DNp01 | 239 Hz | 236 Hz |
+
+   Without noise no cell fires before the stimulus.
+
+## What this means for the tuning
+
+The [tuning](brain_tuning_protocol.md) gave sugar from the first moment, so it measured a
+brain that had not started up yet. In a running brain neither gain passes. By that
+protocol's own rule the tuned value does not belong in the home, so the home is back at
+the published 0.275 mV per synapse. At that gain 36 mV makes the sugar cells fire at 109 Hz,
+the closest grid value to 100, and that is what the home uses.
+
+The living-fly test was repeated with these settings: the sugar cells fired at 125 and
+124 Hz, and MN9 again stayed at 0 Hz in both newborns.

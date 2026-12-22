@@ -411,7 +411,7 @@ export async function createBrainView(host) {
     if (el("brain-count")) {
       const src = activity.coords_source || layout.coords_source || "atlas";
       el("brain-count").textContent =
-        `${src} · ${(activity.n_display || n).toLocaleString()} / ${(activity.n_full || 0).toLocaleString()} cells · ` +
+        `${src}, ${(activity.n_display || n).toLocaleString()} / ${(activity.n_full || 0).toLocaleString()} cells, ` +
         `${(activity.n_edges || nEdges).toLocaleString()} synapses in view`;
     }
     const list = el("firing-cells");

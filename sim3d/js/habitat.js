@@ -7,7 +7,7 @@ const hud = {
 };
 
 const room = await startLivingRoom({ follow: true });
-if (hud.backend) hud.backend.textContent = "Living room · NeuroMechFly on the desk keyboard";
+if (hud.backend) hud.backend.textContent = "Living room, NeuroMechFly on the desk keyboard";
 if (hud.status) hud.status.textContent = "Following the fly. Free camera to look around.";
 const followBtnInit = document.getElementById("btn-follow");
 if (followBtnInit) followBtnInit.textContent = "Free camera";

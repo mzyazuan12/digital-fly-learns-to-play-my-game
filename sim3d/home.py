@@ -31,21 +31,24 @@ from urllib.parse import urlparse
 
 import numpy as np
 
-from flybrain.neurons import E_INH_MV, WSYN_MALECNS_MV
+from flybrain.neurons import E_INH_MV, WSYN_MV
 from organism.body import Pose
 from organism.living_state import load_living_state, save_living_state
 from organism.senses import LEGS, HomeSensation, IdentifiedSenses
-from worlds.home import SPAWN, home
+from worlds.home import DROP_RADIUS, SPAWN, home
 
 ROOT = Path(__file__).resolve().parent
 INDIVIDUAL = ROOT.parent / "individuals" / "home_fly"
 WINDOW_TICKS = 40  # 1 ms neural ticks
+DROP_WINDOWS = 50  # a sugar drop is held for 2 s of the fly's time
+# Front end of the folded proboscis in the frame of the haustellum's body, mm.
+MOUTH_TIP = (0.30, 0.0, -0.15)
 CHUNKS = 20  # body states published per window
 AUTOSAVE_S = 15.0
 # Stand-in for optogenetic activation of DNp09. ENGINEERED. It competes with the inhibition
-# those cells receive: with the tuned synapses 200 mV does nothing, 300 mV drives only the
-# right cell and 400 mV drives both.
-STIM_CURRENT = 400.0
+# those cells receive: 40 mV does nothing and 100 mV drives only the right cell
+# (data/inhibition_limit.json).
+STIM_CURRENT = 200.0
 STIM_TYPE = "DNp09"
 WALK_TYPES = ("DNp09", "DNg100", "DNg97")
 READOUTS = {
@@ -69,7 +72,7 @@ class _Senses:
 
 class HomeRuntime:
     def __init__(self, directory: Path = INDIVIDUAL, connectome: str = "malecns", log=print, e_inh: float | None = E_INH_MV,
-                 contact_gain: float = WSYN_MALECNS_MV):
+                 contact_gain: float = WSYN_MV):
         from organism.fly import VirtualFly
 
         self.dir, self.log = Path(directory), log
@@ -83,8 +86,8 @@ class HomeRuntime:
         self.fly = VirtualFly.load(self.dir)
         self.state_file = self.dir / "living_state.npz"
         place = load_living_state(self.fly, self.state_file) if self.state_file.exists() else {}
-        # Inhibition that levels off, and synapses tuned on the sugar reflex (ASSUMPTIONS.md).
-        # Flies born before these existed gain them here, on record.
+        # Inhibition that levels off, and the strength of the synapses (ASSUMPTIONS.md).
+        # A fly that lived with other values changes here, on record.
         net = self.fly.net
         before = {"e_inh_mV": place.get("e_inh_mV", net.params.e_inh), "contact_gain_mV": place.get("contact_gain_mV", net.params.contact_gain)}
         now = {"e_inh_mV": e_inh, "contact_gain_mV": contact_gain}
@@ -98,7 +101,10 @@ class HomeRuntime:
         self.world.food_xy = tuple(place.get("food_xy", self.world.food_xy))
         self.world.daylight = float(place.get("daylight", 1.0))
         x, y, heading = place.get("pose", (SPAWN[0], SPAWN[1], 0.4))
+        # It wakes standing, so its legs need room: inside the twig they would throw it on its back.
+        x, y = self.world.free_spot(x, y)
         self.fly.inhabit(self.world, physics=True, spawn=Pose(x, y, SPAWN[2], heading), brain_ticks=WINDOW_TICKS)
+        self._standing, self._standing_heading = self.fly.body.sim.mj_data.qpos.copy(), heading
         g = self.fly.connectome
         self.senses = IdentifiedSenses.from_annotations(g.neuron_ids)
         self.fly.loop.senses = _Senses(self.senses)
@@ -117,7 +123,7 @@ class HomeRuntime:
         self._layout = self._brain_layout()
         self.fly.bridge._ensure_incoming()  # once, before the first window rather than during it
         self.paused, self.running = False, True
-        self.stim_windows = self.touch_windows = 0
+        self.stim_windows = self.touch_windows = self.drop_windows = 0
         self.wall_per_window = 0.3
         self.window = 0
         self.command = None
@@ -126,10 +132,55 @@ class HomeRuntime:
         self.latest: dict = {"ok": False}
         self._t_saved = time.monotonic()
         self._save_request = threading.Event()
+        self._drop_request = threading.Event()
+        self._turn_request = threading.Event()
         self._saved_window = 0
         self.thread = threading.Thread(target=self._live, name="fly", daemon=True)
 
     # ------------------------------------------------------------------ body -> receptors
+    def mouth_tip(self) -> np.ndarray:
+        """Where the end of the mouth is now, mm."""
+        t = next(b for b in self.fly.body.inner.body_transforms() if b.segment.endswith("c_haustellum"))
+        w, *v = t.quat_wxyz
+        p, v = np.asarray(MOUTH_TIP), np.asarray(v, dtype=float)
+        return np.asarray(t.pos_mm, dtype=float) + p + 2.0 * np.cross(v, np.cross(v, p) + w * p)
+
+    def on_its_back(self) -> bool:
+        t = next(b for b in self.fly.body.inner.body_transforms() if b.segment.endswith("c_thorax"))
+        _, x, y, _ = t.quat_wxyz
+        return bool(1.0 - 2.0 * (x * x + y * y) < 0.0)  # the thorax's own "up" points down
+
+    def turn_over(self) -> None:
+        """A person sets the fly back on its feet at the nearest free spot, facing into the room.
+
+        The model has no righting reflex, and walking into glass or stone can tip it over.
+        """
+        import mujoco
+
+        sim, p = self.fly.body.sim, self.fly.body.pose
+        free = next(j for j in range(sim.mj_model.njnt) if sim.mj_model.jnt_type[j] == mujoco.mjtJoint.mjJNT_FREE)
+        at = int(sim.mj_model.jnt_qposadr[free])
+        sim.mj_data.qpos[:] = self._standing
+        x, y = self.world.free_spot(p.x_mm, p.y_mm)
+        turn = np.arctan2(self.world.depth_mm / 2 - y, self.world.width_mm / 2 - x) - self._standing_heading
+        quat = np.zeros(4)
+        mujoco.mju_mulQuat(quat, np.array([np.cos(turn / 2), 0.0, 0.0, np.sin(turn / 2)]), self._standing[at + 3:at + 7])
+        sim.mj_data.qpos[at:at + 2], sim.mj_data.qpos[at + 3:at + 7] = (x, y), quat
+        sim.mj_data.qvel[:] = 0.0
+        mujoco.mj_forward(sim.mj_model, sim.mj_data)
+        self.fly.log_life("turned_over_by_hand", {"age_ms": self.fly.net.sim_ms})
+
+    def offer_drop(self) -> None:
+        """Hold a drop just under and in front of the mouth, touching it. It does not follow the fly."""
+        yaw = self.fly.body.pose.heading_rad
+        reach = 0.7 * DROP_RADIUS
+        self.world.hold_drop(self.mouth_tip() + (reach * np.cos(yaw), reach * np.sin(yaw), -reach))
+        self.drop_windows = DROP_WINDOWS
+
+    def withdraw_drop(self) -> None:
+        self.world.hold_drop(None)
+        self.drop_windows = 0
+
     def sense(self):
         body, w = self.fly.body, self.world
         obs = body.sense(w)
@@ -142,6 +193,7 @@ class HomeRuntime:
         poked = self.touch_windows > 0
         obs.home = HomeSensation(
             light=(obs.left_eye * w.daylight, obs.right_eye * w.daylight), smell=smell, taste=tuple(taste),
+            mouth=(float(w.sugar_at(*self.mouth_tip())),),
             touch=tuple(1.0 if poked else 0.4 * c for c in contact),
             stretch=tuple(0.3 + 0.7 * float(np.tanh(v / 10.0)) for v in speed))
         return obs
@@ -155,7 +207,7 @@ class HomeRuntime:
         dt = WINDOW_TICKS * fly.net.params.dt / 1000.0
         rates = {k: round(float(counts[i].mean()) / dt, 1) if i.size else None for k, i in self.readout.items()}
         s = obs.home
-        eating = float(max(s.taste) > 0 and (rates["extend mouth"] or 0.0) > 1.0)
+        eating = float(s.mouth[0] > 0 and (rates["extend mouth"] or 0.0) > 1.0)
         fly.physiology.step(dt, walking=cmd.mode in {"walk", "reverse"}, contact=float(self.touch_windows > 0),
                             odor=float(np.mean(s.smell)), vision=float(np.mean(s.light)), feeding=eating)
         neural = {"rates": rates, "fired": np.flatnonzero(counts[self._shown] > 0).tolist(),
@@ -175,6 +227,15 @@ class HomeRuntime:
                     time.sleep(0.05)
                     continue
                 t0 = time.perf_counter()
+                if self._turn_request.is_set():
+                    self._turn_request.clear()
+                    if self.on_its_back():
+                        self.turn_over()
+                        obs = self.sense()
+                if self._drop_request.is_set():
+                    self._drop_request.clear()
+                    self.withdraw_drop() if self.drop_windows > 0 else self.offer_drop()
+                    obs = self.sense()
                 stimulate = self.stim_windows > 0
                 self.sensation = obs.home
                 thinking = brain.submit(self.think, obs, stimulate)
@@ -190,6 +251,10 @@ class HomeRuntime:
                 self.command, self.neural = thinking.result()
                 self.stim_windows = max(0, self.stim_windows - 1)
                 self.touch_windows = max(0, self.touch_windows - 1)
+                if self.drop_windows > 0:
+                    self.drop_windows -= 1
+                    if self.drop_windows == 0:
+                        self.withdraw_drop()
                 self.window += 1
                 obs = self.sense()
                 self.wall_per_window += 0.1 * (time.perf_counter() - t0 - self.wall_per_window)
@@ -231,7 +296,8 @@ class HomeRuntime:
             "mode": self.command.mode if self.command is not None else "rest",
             "stimulated": self.stim_windows > 0, "touched": self.touch_windows > 0, "senses": self.sensation.as_dict(),
             "neural": self.neural, "hunger": round(st.hunger, 3), "fatigue": round(st.fatigue, 3),
-            "food": list(self.world.food_xy), "daylight": self.world.daylight,
+            "food": list(self.world.food_xy), "daylight": self.world.daylight, "drop": self.world.drop,
+            "on_its_back": self.on_its_back(),
         }
 
     def act(self, body: dict) -> dict:
@@ -245,6 +311,11 @@ class HomeRuntime:
             self._save_request.set()
         elif kind == "touch":
             self.touch_windows = 4
+        elif kind == "sugar":
+            # Handed to the fly's own thread, which owns the physics scene.
+            self._drop_request.set()
+        elif kind == "turn over":
+            self._turn_request.set()
         elif kind == "stimulate":
             self.stim_windows = 50 if self.stim_windows == 0 else 0  # 2 s of the fly's time, or stop
         elif kind == "pause":

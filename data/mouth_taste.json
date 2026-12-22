@@ -1,0 +1,1709 @@
+{
+ "protocol": "docs/mouth_taste_protocol.md",
+ "strength": {
+  "mV": [
+   10.0,
+   14.0,
+   18.0,
+   22.0,
+   26.0,
+   30.0,
+   36.0,
+   42.0,
+   48.0,
+   54.0,
+   60.0
+  ],
+  "sugar_cells_hz": [
+   12.4,
+   20.9,
+   30.0,
+   39.5,
+   48.9,
+   58.5,
+   73.4,
+   86.8,
+   99.6,
+   117.0,
+   127.7
+  ],
+  "by_seed": [
+   [
+    12.3,
+    20.9,
+    30.5,
+    39.0,
+    48.4,
+    58.4,
+    73.6,
+    85.8,
+    98.7,
+    116.8,
+    128.5
+   ],
+   [
+    12.5,
+    20.5,
+    29.9,
+    39.8,
+    48.5,
+    58.7,
+    73.6,
+    87.6,
+    100.0,
+    116.2,
+    127.7
+   ],
+   [
+    12.4,
+    21.4,
+    29.5,
+    39.7,
+    49.8,
+    58.4,
+    73.1,
+    87.0,
+    100.0,
+    118.1,
+    126.8
+   ]
+  ],
+  "chosen_mV": 48.0
+ },
+ "brain": {
+  "1": {
+   "nothing": {
+    "MN9": 0.0,
+    "sugar cells": 0.0,
+    "cells_active": 20815
+   },
+   "sugar on mouth": {
+    "MN9": 43.3,
+    "sugar cells": 98.7,
+    "cells_active": 21096
+   },
+   "food under feet": {
+    "MN9": 0.0,
+    "sugar cells": 0.0,
+    "cells_active": 20593
+   },
+   "both": {
+    "MN9": 0.0,
+    "sugar cells": 107.7,
+    "cells_active": 20720
+   }
+  },
+  "2": {
+   "nothing": {
+    "MN9": 5.0,
+    "sugar cells": 0.0,
+    "cells_active": 20574
+   },
+   "sugar on mouth": {
+    "MN9": 35.0,
+    "sugar cells": 100.0,
+    "cells_active": 20904
+   },
+   "food under feet": {
+    "MN9": 0.0,
+    "sugar cells": 0.0,
+    "cells_active": 20648
+   },
+   "both": {
+    "MN9": 0.0,
+    "sugar cells": 106.5,
+    "cells_active": 20516
+   }
+  },
+  "3": {
+   "nothing": {
+    "MN9": 0.0,
+    "sugar cells": 0.0,
+    "cells_active": 20818
+   },
+   "sugar on mouth": {
+    "MN9": 23.3,
+    "sugar cells": 100.0,
+    "cells_active": 20995
+   },
+   "food under feet": {
+    "MN9": 0.0,
+    "sugar cells": 0.0,
+    "cells_active": 20450
+   },
+   "both": {
+    "MN9": 0.0,
+    "sugar cells": 106.2,
+    "cells_active": 20828
+   }
+  }
+ },
+ "body": [
+  {
+   "seed": 11,
+   "pass": false,
+   "phases": {
+    "alone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop": {
+     "windows": 25,
+     "mouth touching sugar": 25,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 115.4,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop gone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "food under feet": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 15,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "pass": false,
+   "phases": {
+    "alone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.05,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop": {
+     "windows": 25,
+     "mouth touching sugar": 25,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 117.6,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop gone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "food under feet": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 15,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    }
+   }
+  }
+ ],
+ "why_post_hoc": [
+  {
+   "seed": 11,
+   "living_senses": {
+    "light": [
+     0.591,
+     0.559
+    ],
+    "smell": [
+     0.374,
+     0.375
+    ],
+    "taste": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mouth": [
+     1.0
+    ],
+    "touch": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
+    ],
+    "stretch": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "MN9_hz": {
+    "all senses": 31.2,
+    "no light": 40.0,
+    "no smell": 21.2,
+    "no touch": 18.8,
+    "no stretch": 32.5,
+    "mouth only": 20.0,
+    "senses of the brain-only test": 23.8
+   }
+  },
+  {
+   "seed": 12,
+   "living_senses": {
+    "light": [
+     0.591,
+     0.559
+    ],
+    "smell": [
+     0.374,
+     0.375
+    ],
+    "taste": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mouth": [
+     1.0
+    ],
+    "touch": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
+    ],
+    "stretch": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "MN9_hz": {
+    "all senses": 37.5,
+    "no light": 41.2,
+    "no smell": 42.5,
+    "no touch": 21.2,
+    "no stretch": 27.5,
+    "mouth only": 18.8,
+    "senses of the brain-only test": 30.0
+   }
+  }
+ ],
+ "delay_post_hoc": {
+  "1": {
+   "resting senses, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 43.3,
+    "MN9_bins_hz": [
+     30.0,
+     50.0,
+     40.0,
+     40.0
+    ],
+    "cells_active_bins": [
+     19967,
+     19627,
+     19191,
+     19399
+    ]
+   },
+   "resting senses, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     19636,
+     18855,
+     18469,
+     19049,
+     18804
+    ]
+   },
+   "resting senses, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     19636,
+     19562,
+     19005,
+     18986,
+     18862,
+     18918
+    ]
+   },
+   "resting senses, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     19636,
+     19562,
+     18946,
+     18891,
+     19025,
+     18968,
+     19168,
+     19075
+    ]
+   },
+   "resting senses, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     19636,
+     19562,
+     18946,
+     18891,
+     19242,
+     18995,
+     19277,
+     18418,
+     18914,
+     19614,
+     18936,
+     18751
+    ]
+   },
+   "as tuned, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 13.3,
+    "MN9_bins_hz": [
+     40.0,
+     30.0,
+     0.0,
+     10.0
+    ],
+    "cells_active_bins": [
+     14168,
+     14355,
+     14076,
+     13980
+    ]
+   },
+   "as tuned, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     13465,
+     14403,
+     13916,
+     13330,
+     13533
+    ]
+   },
+   "as tuned, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     13465,
+     14079,
+     14050,
+     13586,
+     14258,
+     13792
+    ]
+   },
+   "as tuned, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     13465,
+     14079,
+     14140,
+     13834,
+     14548,
+     13469,
+     13871,
+     14126
+    ]
+   },
+   "as tuned, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     13465,
+     14079,
+     14140,
+     13834,
+     13949,
+     14518,
+     13976,
+     13392,
+     14039,
+     13442,
+     14132,
+     14465
+    ]
+   }
+  },
+  "2": {
+   "resting senses, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 35.0,
+    "MN9_bins_hz": [
+     60.0,
+     50.0,
+     30.0,
+     25.0
+    ],
+    "cells_active_bins": [
+     19794,
+     19366,
+     19222,
+     18850
+    ]
+   },
+   "resting senses, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 36.7,
+    "MN9_bins_hz": [
+     0.0,
+     5.0,
+     15.0,
+     70.0,
+     25.0
+    ],
+    "cells_active_bins": [
+     19271,
+     19168,
+     19222,
+     19376,
+     19437
+    ]
+   },
+   "resting senses, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 30.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     40.0,
+     40.0,
+     20.0,
+     30.0
+    ],
+    "cells_active_bins": [
+     19271,
+     18877,
+     18915,
+     18958,
+     19511,
+     19213
+    ]
+   },
+   "resting senses, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 20.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     10.0,
+     5.0,
+     45.0,
+     10.0,
+     30.0,
+     20.0
+    ],
+    "cells_active_bins": [
+     19271,
+     18877,
+     19033,
+     18767,
+     18940,
+     19176,
+     19099,
+     19133
+    ]
+   },
+   "resting senses, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     10.0,
+     5.0,
+     15.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     19271,
+     18877,
+     19033,
+     18767,
+     19167,
+     19472,
+     18954,
+     18920,
+     19039,
+     18689,
+     18919,
+     18612
+    ]
+   },
+   "as tuned, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 35.0,
+    "MN9_bins_hz": [
+     60.0,
+     45.0,
+     35.0,
+     25.0
+    ],
+    "cells_active_bins": [
+     15384,
+     14137,
+     14625,
+     14690
+    ]
+   },
+   "as tuned, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     5333,
+     14699,
+     14111,
+     14321,
+     14242
+    ]
+   },
+   "as tuned, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     5333,
+     7828,
+     15208,
+     13642,
+     14184,
+     14285
+    ]
+   },
+   "as tuned, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     5333,
+     7828,
+     15067,
+     14108,
+     14312,
+     13705,
+     14242,
+     14334
+    ]
+   },
+   "as tuned, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     5333,
+     7828,
+     15067,
+     14108,
+     14535,
+     14414,
+     14151,
+     14270,
+     13821,
+     14466,
+     14459,
+     14741
+    ]
+   }
+  },
+  "3": {
+   "resting senses, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 23.3,
+    "MN9_bins_hz": [
+     70.0,
+     30.0,
+     30.0,
+     10.0
+    ],
+    "cells_active_bins": [
+     20816,
+     19344,
+     19450,
+     19488
+    ]
+   },
+   "resting senses, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     20764,
+     19103,
+     19253,
+     19170,
+     19093
+    ]
+   },
+   "resting senses, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     20764,
+     19396,
+     19368,
+     19049,
+     19180,
+     18896
+    ]
+   },
+   "resting senses, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     20764,
+     19396,
+     19253,
+     18912,
+     19074,
+     19287,
+     19036,
+     19453
+    ]
+   },
+   "resting senses, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     20764,
+     19396,
+     19253,
+     18912,
+     19042,
+     18532,
+     19176,
+     19188,
+     19093,
+     18712,
+     19058,
+     18892
+    ]
+   },
+   "as tuned, sugar after 0 ms": {
+    "MN9_with_sugar_hz": 15.0,
+    "MN9_bins_hz": [
+     55.0,
+     5.0,
+     25.0,
+     15.0
+    ],
+    "cells_active_bins": [
+     15628,
+     14281,
+     14091,
+     14651
+    ]
+   },
+   "as tuned, sugar after 100 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     15878,
+     14145,
+     13904,
+     13729,
+     13728
+    ]
+   },
+   "as tuned, sugar after 200 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     15878,
+     14260,
+     13924,
+     13918,
+     14049,
+     13747
+    ]
+   },
+   "as tuned, sugar after 400 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     15878,
+     14260,
+     13965,
+     13716,
+     13820,
+     13522,
+     14163,
+     14065
+    ]
+   },
+   "as tuned, sugar after 800 ms": {
+    "MN9_with_sugar_hz": 0.0,
+    "MN9_bins_hz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cells_active_bins": [
+     15878,
+     14260,
+     13965,
+     13716,
+     13970,
+     13555,
+     13635,
+     13792,
+     13903,
+     13747,
+     14236,
+     13329
+    ]
+   }
+  }
+ },
+ "recheck_post_hoc": {
+  "1": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 2630
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 2630
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 271.7,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 2630
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 15909
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 15909
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 253.3,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 15909
+   }
+  },
+  "2": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 10786
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 10786
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 256.7,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 10786
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 16118
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 16118
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 236.7,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 16118
+   }
+  },
+  "3": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 2603
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 2603
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 265.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 2603
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 15278
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 15278
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 228.3,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 15278
+   }
+  }
+ },
+ "quiet_post_hoc": {
+  "1": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 15.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 260.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 33.3,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 20.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 228.3,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   }
+  },
+  "2": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 3.3,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 250.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 26.7,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 11.7,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 255.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   }
+  },
+  "3": {
+   "0.275 mV, sugar": {
+    "MN9_hz": 13.3,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, water": {
+    "MN9_hz": 0.0,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.275 mV, looming": {
+    "DNp01_hz": 265.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, sugar": {
+    "MN9_hz": 18.3,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, water": {
+    "MN9_hz": 6.7,
+    "MN9_before_hz": 0.0,
+    "cells_active_before": 0
+   },
+   "0.5194 mV, looming": {
+    "DNp01_hz": 225.0,
+    "DNp01_before_hz": 0.0,
+    "cells_active_before": 0
+   }
+  }
+ },
+ "strength_published_gain": {
+  "mV": [
+   10.0,
+   14.0,
+   18.0,
+   22.0,
+   26.0,
+   30.0,
+   36.0,
+   42.0,
+   48.0,
+   54.0,
+   60.0
+  ],
+  "sugar_cells_hz": [
+   18.9,
+   33.6,
+   49.1,
+   62.8,
+   75.6,
+   89.8,
+   109.2,
+   130.7,
+   146.6,
+   169.4,
+   179.8
+  ],
+  "by_seed": [
+   [
+    19.1,
+    33.9,
+    50.0,
+    62.6,
+    76.7,
+    90.2,
+    107.6,
+    130.3,
+    147.2,
+    169.4,
+    179.8
+   ],
+   [
+    19.1,
+    33.4,
+    49.7,
+    63.3,
+    75.0,
+    90.3,
+    110.4,
+    130.2,
+    145.7,
+    170.1,
+    180.2
+   ],
+   [
+    18.5,
+    33.5,
+    47.5,
+    62.6,
+    75.2,
+    89.0,
+    109.6,
+    131.7,
+    146.9,
+    168.7,
+    179.4
+   ]
+  ],
+  "chosen_mV": 36.0
+ },
+ "body_published_gain": [
+  {
+   "seed": 11,
+   "pass": false,
+   "phases": {
+    "alone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop": {
+     "windows": 25,
+     "mouth touching sugar": 25,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 124.8,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop gone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "food under feet": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 15,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "pass": false,
+   "phases": {
+    "alone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop": {
+     "windows": 25,
+     "mouth touching sugar": 25,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 124.4,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "drop gone": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 0,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    },
+    "food under feet": {
+     "windows": 15,
+     "mouth touching sugar": 0,
+     "feet on food": 15,
+     "eating": 0,
+     "path_mm": 0.0,
+     "MN9_per_window": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hz": {
+      "extend mouth": 0.0,
+      "sugar cells": 0.0,
+      "walk": 0.0,
+      "back up": 0.0,
+      "escape": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

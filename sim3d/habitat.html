@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Living room — virtual Drosophila</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="./styles.css?v=nmf30" />
     <script type="importmap">
       {
@@ -61,7 +55,7 @@
       </p>
     </aside>
     <aside id="brain-panel">
-      <p class="kicker">CNS · live LIF</p>
+      <p class="kicker">CNS, live LIF</p>
       <h1>Drosophila CNS</h1>
       <p id="brain-count" class="tag">—</p>
       <div id="brain-stage"></div>
@@ -80,9 +74,9 @@
       <input id="slice-depth" type="range" min="-1.2" max="1.2" step="0.02" value="0" />
       <label class="check"><input id="slice-clip" type="checkbox" /> Clip 3D at plane</label>
       <canvas id="brain-slice"></canvas>
-      <p class="slice-cap">Cross-section · white = spiking soma · lines = firing synapses</p>
+      <p class="slice-cap">Cross-section. White cells are spiking, lines are firing synapses.</p>
       <canvas id="brain-raster"></canvas>
-      <p class="raster-cap">Display-subset spike raster · newest →</p>
+      <p class="raster-cap">Display-subset spike raster, newest on the right</p>
       <div class="stats">
         <div><strong id="brain-spikes">0</strong><span>spikes / window</span></div>
         <div><strong id="brain-active">0</strong><span>active neurons</span></div>

@@ -61,6 +61,12 @@ result is reported and the home stays as it is.
 
 # Results (22 December 2026)
 
+> **Correction, 22 December 2026.** These results do not hold in a running brain. Every
+> run below gave the stimulus from the first moment after a reset. If sugar arrives 100 ms
+> later or more, MN9 stays at 0 Hz in all seeds. After 800 ms of running, sugar and water
+> fail at both the tuned and the published gain; looming still works at both. The home has been returned to 0.275. Details:
+> [mouth taste](mouth_taste_protocol.md).
+
 All numbers are in `data/brain_tuning.json`; the script is `experiment/brain_tuning.py`.
 
 ## Tuning: W* = 0.5194 mV per synapse

@@ -85,19 +85,19 @@ function syncFly(s) {
     return;
   }
   const phys = s.physiology || {};
-  hud.dataset.textContent = `${s.dataset} · ${s.coords_note || s.activity?.coords_source || ""}`;
+  hud.dataset.textContent = [s.dataset, s.coords_note || s.activity?.coords_source].filter(Boolean).join(", ");
   hud.neurons.textContent = Number(s.neurons || 0).toLocaleString();
   hud.body.textContent = s.body || "—";
   const d = s.descending || [0, 0];
   hud.drive.textContent = `${s.mode || "rest"}  L ${Number(d[0]).toFixed(2)}  R ${Number(d[1]).toFixed(2)}`;
   hud.walkDrive.textContent = Number(s.walk_hz ?? phys.walking_drive ?? 0).toFixed(2) + " Hz";
   hud.groomDrive.textContent = Number((s.neuromodulation || {}).octopamine ?? phys.grooming_drive ?? 0).toFixed(2);
-  hud.thorax.textContent = `${Number(s.x_mm || 0).toFixed(2)}, ${Number(s.y_mm || 0).toFixed(2)}, ${Number(s.z_mm || 0).toFixed(2)} mm · ${Number(s.speed_mm_s || 0).toFixed(1)} mm/s`;
+  hud.thorax.textContent = `${Number(s.x_mm || 0).toFixed(2)}, ${Number(s.y_mm || 0).toFixed(2)}, ${Number(s.z_mm || 0).toFixed(2)} mm, ${Number(s.speed_mm_s || 0).toFixed(1)} mm/s`;
   hud.spikes.textContent = String(s.spikes ?? 0);
   const pw = s.activity?.pathways || {};
   hud.pathways.textContent = `walk ${fmtHz(pw.walk)}  L ${fmtHz(pw.steer_l)}  R ${fmtHz(pw.steer_r)}`;
   hud.source.textContent = (s.sources || []).join(", ") || "—";
-  if (hud.fidelity) hud.fidelity.textContent = `level ${s.motor_fidelity_level ?? 1} · ${s.policy?.name || "NO_SCAFFOLD"}`;
+  if (hud.fidelity) hud.fidelity.textContent = `level ${s.motor_fidelity_level ?? 1}, ${s.policy?.name || "NO_SCAFFOLD"}`;
   const trace = s.walk_trace_text || s.walk_initiation_trace?.text;
   if (hud.walkTrace && trace) hud.walkTrace.textContent = trace;
   if (hud.walkWhy) {
@@ -113,7 +113,7 @@ function syncFly(s) {
       ? lines.join("\n")
       : "No active incoming MaleCNS edges this window.";
   }
-  hud.backend.textContent = `${s.dataset} · ${Number(s.neurons || 0).toLocaleString()} cells · ${s.body || "body"}`;
+  hud.backend.textContent = `${s.dataset}, ${Number(s.neurons || 0).toLocaleString()} cells, ${s.body || "body"}`;
   if (room?.fly) {
     if (s.bodies?.length) room.fly.applyBodies(s.bodies, { mode: s.mode, wingPhase: s.wing_phase });
     else room.fly.applyRoot(s.x_mm, s.y_mm, (room.plantY || 0.811) * 1000, s.heading_rad || 0);

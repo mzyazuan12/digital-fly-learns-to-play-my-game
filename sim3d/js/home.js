@@ -2,16 +2,16 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createFly } from "./fly.js?v=home1";
+import { createBrain, createFlow, createRecord } from "./home_diagrams.js";
 
 const $ = (id) => document.getElementById(id);
 const host = $("scene");
 const act = (body) =>
   fetch("/api/home/act", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Scene units are millimetres. Physics is x, y, z-up; three.js is y-up, so (x, y, z) -> (x, z, -y).
 const at = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
-const DAY = new THREE.Color(0xcfe0d8);
-const NIGHT = new THREE.Color(0x0f2a25);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -20,30 +20,30 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping;
 host.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = DAY.clone();
+scene.background = new THREE.Color(0x000000);
+scene.fog = new THREE.Fog(0x000000, 40, 120);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(32, 1, 0.2, 600);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.2, 600);
 const controls = new OrbitControls(camera, renderer.domElement);
-Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: 5, maxDistance: 160, maxPolarAngle: 1.5 });
-const sun = new THREE.DirectionalLight(0xfff4de, 2.4);
+Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: 4, maxDistance: 160, maxPolarAngle: 1.5 });
+const sun = new THREE.DirectionalLight(0xffffff, 1.7);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { near: 1, far: 120, left: -14, right: 14, top: 14, bottom: -14 });
 sun.shadow.bias = -0.0008;
-scene.add(sun, sun.target);
+const rim = new THREE.DirectionalLight(0xffffff, 0.9); // keeps the fly readable in the dark
+scene.add(sun, sun.target, rim, rim.target);
 
 function resize() {
   const w = host.clientWidth, h = host.clientHeight;
   renderer.setSize(w, h);
   camera.aspect = w / h;
-  if (w < 560) camera.setViewOffset(w, h, 0, h * 0.22, w, h); // keep the fly above the text and buttons
-  else camera.clearViewOffset();
+  camera.setViewOffset(w, h, w > 700 ? w * -0.12 : 0, h * (w > 700 ? 0.08 : 0.14), w, h); // clear of the words and buttons
   camera.updateProjectionMatrix();
 }
-addEventListener("resize", resize);
-resize();
+new ResizeObserver(resize).observe(host);
 
-let food = null, floor = null, fly = null, daylight = 1, placing = false, firstFrame = true;
+let food = null, drop = null, floor = null, fly = null, daylight = 1, placing = false, firstFrame = true;
 const thorax = new THREE.Vector3();
 
 function buildHome(w) {
@@ -56,99 +56,99 @@ function buildHome(w) {
     scene.add(m);
     return m;
   };
-  floor = add(new THREE.BoxGeometry(w.width, 5, w.depth), mat(0xd9b062, 0.42), at(w.width / 2, w.depth / 2, -2.5), false);
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xbfe0d4, transparent: true, opacity: 0.16, roughness: 0.05, depthWrite: false });
-  const t = 0.8, W = w.width, D = w.depth, H = w.wall;
-  for (const [sx, sz, x, y] of [[t, D + 2 * t, -t / 2, D / 2], [t, D + 2 * t, W + t / 2, D / 2], [W, t, W / 2, -t / 2], [W, t, W / 2, D + t / 2]])
-    add(new THREE.BoxGeometry(sx, H + 5, sz), glass, at(x, y, H / 2 - 2.5), false);
+  floor = add(new THREE.BoxGeometry(w.width, 5, w.depth), mat(0x0c0c0c, 0.95), at(w.width / 2, w.depth / 2, -2.5), false);
+  // One line every 5 mm.
+  const lines = [];
+  for (let x = 0; x <= w.width; x += 5) lines.push(at(x, 0, 0.012), at(x, w.depth, 0.012));
+  for (let y = 0; y <= w.depth; y += 5) lines.push(at(0, y, 0.012), at(w.width, y, 0.012));
+  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })));
+  const W = w.width, D = w.depth, H = w.wall;
+  const glass = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, H, D)), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 }));
+  glass.position.copy(at(W / 2, D / 2, H / 2));
+  scene.add(glass);
   for (const s of w.stones) {
-    const m = add(new THREE.SphereGeometry(1, 40, 24), mat(0x6d736c, 0.9), at(s.xy[0], s.xy[1], 0));
+    const m = add(new THREE.SphereGeometry(1, 48, 28), mat(0x262626, 0.85), at(s.xy[0], s.xy[1], 0));
     m.scale.set(s.r[0], s.r[2], s.r[1]);
   }
   const a = at(...w.twig.a), b = at(...w.twig.b);
-  const twig = add(new THREE.CapsuleGeometry(w.twig.r, a.distanceTo(b), 6, 14), mat(0x6a4a2c, 0.95), a.clone().lerp(b, 0.5));
+  const twig = add(new THREE.CapsuleGeometry(w.twig.r, a.distanceTo(b), 6, 18), mat(0x2a2a2a, 0.8), a.clone().lerp(b, 0.5));
   twig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-  food = add(new THREE.CylinderGeometry(w.food[2], w.food[2], 0.05, 64), mat(0xc4482b, 0.3), at(w.food[0], w.food[1], 0.03), false);
-  add(new THREE.CylinderGeometry(w.water[2], w.water[2], 0.05, 64),
-    new THREE.MeshPhysicalMaterial({ color: 0x9cc7d6, roughness: 0.04, transparent: true, opacity: 0.7 }), at(w.water[0], w.water[1], 0.03), false);
+  food = add(new THREE.CylinderGeometry(w.food[2], w.food[2], 0.05, 96), mat(0x2c2c2c, 0.5), at(w.food[0], w.food[1], 0.03), false);
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(w.food[2], 0.05, 8, 128), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  edge.rotation.x = Math.PI / 2;
+  food.add(edge);
+  add(new THREE.CylinderGeometry(w.water[2], w.water[2], 0.05, 96), mat(0x050505, 0.02, { metalness: 0.6 }), at(w.water[0], w.water[1], 0.03), false);
+  drop = add(new THREE.SphereGeometry(w.drop_radius, 40, 28), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.55 }), at(0, 0, -5));
+  drop.visible = false;
 }
 
-// ---- brain map: every dot is a real cell body position; lit dots fired in the last window
-const brain = $("brain"), ink = brain.getContext("2d");
-let dots = null, heat = null, base = null;
-function buildBrain(b) {
-  const span = (v) => Math.max(...v) - Math.min(...v);
-  const [u, v] = [b.x, b.y, b.z].sort((p, q) => span(q) - span(p)); // two longest axes
-  const dpr = Math.min(2, devicePixelRatio || 1), W = (brain.width = brain.clientWidth * dpr), H = (brain.height = brain.clientHeight * dpr);
-  const pad = 10 * dpr, k = Math.min((H - 2 * pad) / span(u), (W - 2 * pad) / span(v));
-  const u0 = Math.min(...u) + span(u) / 2, v0 = Math.min(...v) + span(v) / 2;
-  dots = u.map((_, i) => [W / 2 + (v[i] - v0) * k, H / 2 + (u[i] - u0) * k]); // brain at the top, nerve cord below
-  heat = new Float32Array(dots.length);
-  base = document.createElement("canvas");
-  base.width = W; base.height = H;
-  const c = base.getContext("2d");
-  c.fillStyle = "#3b7466";
-  for (const [x, y] of dots) c.fillRect(x, y, 1.3 * dpr, 1.3 * dpr);
-  $("count").dataset.n = b.neurons;
-}
-function drawBrain() {
-  if (!dots) return;
-  ink.clearRect(0, 0, brain.width, brain.height);
-  ink.drawImage(base, 0, 0);
-  const r = 1.5 * Math.min(2, devicePixelRatio || 1);
-  for (let i = 0; i < heat.length; i++) {
-    if (heat[i] < 0.05) continue;
-    ink.globalAlpha = heat[i];
-    ink.fillStyle = "#ffd27a";
-    ink.fillRect(dots[i][0] - r / 2, dots[i][1] - r / 2, r * 1.6, r * 1.6);
-    heat[i] *= 0.93;
-  }
-  ink.globalAlpha = 1;
+/** The same body in black and white, by the part names of the model: pale body, black eyes, clear wings. */
+function monochrome(root) {
+  const grey = (l, roughness, extra = {}) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(l, l, l), roughness, ...extra });
+  const eye = grey(0.004, 0.06, { clearcoat: 1, side: THREE.DoubleSide }), hair = grey(0.01, 0.6), limb = grey(0.1, 0.45), pale = grey(0.6, 0.4);
+  const shell = grey(0.42, 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const wing = grey(0.9, 0.12, { transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide });
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const n = o.name.toLowerCase();
+    o.material = n.includes("membrane") ? wing : n.includes("_red") ? eye : /bristle|_black|ocelli/.test(n) ? hair
+      : /brown|tarsus5/.test(n) ? limb : n.includes("_lower") ? pale : shell;
+    o.receiveShadow = !n.includes("membrane");
+  });
 }
 
 // ---- words and numbers
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function sentence(s) {
-  if (s.paused) return "Paused. The fly's time has stopped.";
-  const doing = { walk: "Walking", reverse: "Backing up", groom: "Grooming" }[s.mode] || "Standing still";
-  const taste = Math.max(...s.senses.taste) > 0, smell = Math.max(...s.senses.smell);
-  if (s.touched) return `${doing}. It feels a touch on its legs.`;
-  if (s.neural.eating) return "Eating.";
-  if (taste) return `${doing} in its food, tasting it with its feet.`;
-  if (smell > 0.25) return `${doing}, smelling food${s.daylight < 0.5 ? " in the dark" : " nearby"}.`;
-  return s.daylight < 0.5 ? `${doing} in the dark.` : `${doing} in the light.`;
+  if (s.paused) return "Paused";
+  if (s.on_its_back) return "On its back";
+  const doing = { walk: "Walking", reverse: "Backing up" }[s.mode] || "Standing";
+  if (s.touched) return "Feeling a touch";
+  if (s.senses.mouth[0] > 0) return (s.neural.rates["extend mouth"] ?? 0) > 1 ? "Tasting sugar, mouth neurons firing" : "Tasting sugar";
+  if (Math.max(...s.senses.taste) > 0) return `${doing} in its food`;
+  return s.daylight < 0.5 ? `${doing} in the dark` : doing;
 }
-const hz = (v) => (v === undefined ? "waiting" : v === null ? "not found" : `${Math.round(v)} Hz`);
+const hz = (v) => (v == null ? "No data" : `${Math.round(v)} Hz`);
+const span = (s) => (s < 120 ? `${s.toFixed(1)} s` : s < 7200 ? `${(s / 60).toFixed(1)} min` : `${(s / 3600).toFixed(1)} h`);
 function fill(dl, rows) {
-  dl.replaceChildren(...rows.flatMap(([name, value, on]) => {
-    const dt = document.createElement("dt"), dd = document.createElement("dd");
-    dt.textContent = name; dd.textContent = value; dd.className = on ? "on" : "";
-    return [dt, dd];
-  }));
+  while (dl.children.length < rows.length) {
+    const row = document.createElement("div");
+    row.append(document.createElement("dt"), document.createElement("dd"));
+    dl.append(row);
+  }
+  rows.forEach(([name, value], i) => {
+    const [dt, dd] = dl.children[i].children;
+    if (dt.textContent !== name) dt.textContent = name;
+    if (dd.textContent !== value) dd.textContent = value;
+  });
 }
-const span = (s) => (s < 120 ? `${s.toFixed(1)} seconds` : s < 7200 ? `${(s / 60).toFixed(1)} minutes` : `${(s / 3600).toFixed(1)} hours`);
+const toggle = (id, on, text) => {
+  $(id).setAttribute("aria-pressed", on);
+  if (text && $(id).textContent !== text) $(id).textContent = text;
+};
 function show(s) {
   const text = sentence(s);
   if ($("now").textContent !== text) $("now").textContent = text;
-  const q = s.senses, pair = (a) => [mean(a.slice(0, 3)), mean(a.slice(3))];
-  const vals = [...q.light, ...q.smell, ...pair(q.taste), ...pair(q.touch), ...pair(q.stretch)];
-  document.querySelectorAll("#senses i").forEach((el, i) => el.style.setProperty("--v", vals[i]));
-  const r = s.neural.rates;
-  fill($("commands"), [["Walk", hz(r.walk), r.walk > 1], ["Turn left", hz(r["turn left"]), r["turn left"] > 1], ["Turn right", hz(r["turn right"]), r["turn right"] > 1],
-    ["Back up", hz(r["back up"]), r["back up"] > 1], ["Escape", hz(r.escape), r.escape > 1], ["Extend its mouth", hz(r["extend mouth"]), r["extend mouth"] > 1]]);
-  fill($("state"), [["Age", span(s.age_s)], ["Hunger", `${Math.round(s.hunger * 100)}%`], ["Tiredness", `${Math.round(s.fatigue * 100)}%`],
-    ["Speed of its time", `${Math.round(s.speed * 100)}% of ours`]]);
-  $("count").textContent = `${s.neural.active.toLocaleString()} of ${Number($("count").dataset.n || 0).toLocaleString()} neurons fired in the last 40 ms`;
-  $("stim").setAttribute("aria-pressed", s.stimulated);
-  $("pause").setAttribute("aria-pressed", s.paused);
-  $("pause").textContent = s.paused ? "Resume" : "Pause";
-  $("light").setAttribute("aria-pressed", s.daylight < 0.5);
-  $("light").textContent = s.daylight < 0.5 ? "Turn the light on" : "Turn the light off";
-  document.body.classList.toggle("night", s.daylight < 0.5);
+  fill($("life"), [["Age", span(s.age_s)], ["Hunger", `${Math.round(s.hunger * 100)}%`], ["Tiredness", `${Math.round(s.fatigue * 100)}%`], ["Of real time", `${Math.round(s.speed * 100)}%`]]);
+  const q = s.senses, r = s.neural.rates;
+  const senses = [["Light", mean(q.light)], ["Smell", mean(q.smell)], ["Mouth", q.mouth[0]], ["Feet", mean(q.taste)], ["Touch", mean(q.touch)], ["Joints", mean(q.stretch)]];
+  const commands = [["Walk", r.walk], ["Turn left", r["turn left"]], ["Turn right", r["turn right"]], ["Back up", r["back up"]], ["Escape", r.escape], ["Extend mouth", r["extend mouth"]]];
+  flow.set(senses, commands.map(([n, v]) => [n, (v ?? 0) / 100, hz(v)]));
+  fill($("signals"), [...senses.map(([n, v]) => [`Sense: ${n}`, `${Math.round(v * 100)}%`]), ...commands.map(([n, v]) => [`Command: ${n}`, hz(v)])]);
+  active.target = s.neural.active;
+  toggle("sugar", Boolean(s.drop), s.drop ? "Remove sugar" : "Offer sugar");
+  $("turn").hidden = !s.on_its_back;
+  $("sugar").hidden = s.on_its_back; // one main action at a time
+  toggle("stim", s.stimulated);
+  toggle("pause", s.paused, s.paused ? "Resume" : "Pause");
+  toggle("light", s.daylight < 0.5, s.daylight < 0.5 ? "Light on" : "Light off");
   daylight = s.daylight;
   food?.position.set(s.food[0], 0.03, -s.food[1]);
+  if (drop) { drop.visible = Boolean(s.drop); if (s.drop) drop.position.copy(at(...s.drop)); }
 }
 
+const brain = createBrain($("brain")), flow = createFlow($("flow")), record = createRecord($("record"));
+const active = { target: 0, shown: 0 };
 let last = -1, state = null;
 async function poll() {
   try {
@@ -160,43 +160,62 @@ async function poll() {
       if (c) thorax.copy(at(...c.p));
       if (firstFrame) {
         controls.target.copy(thorax);
-        camera.position.copy(thorax).add(new THREE.Vector3(-7, 6.5, 13));
+        camera.position.copy(thorax).add(new THREE.Vector3(6.4, 3.4, 6.4));
         firstFrame = false;
       }
-      if (s.window !== last) { last = s.window; for (const i of s.neural.fired) heat[i] = 1; }
+      if (s.window !== last) {
+        last = s.window;
+        const wall = 40 / Math.max(s.speed, 0.01), r = s.neural.rates;
+        brain.fire(s.neural.fired, wall);
+        record.push(s.neural.fired, [["Sugar", s.senses.mouth[0], "", 1], ["Extend mouth", r["extend mouth"], "Hz", 60], ["Walk", r.walk, "Hz", 60]], wall);
+      }
       show(s);
-    } else if (s.error) $("now").textContent = `The fly could not wake: ${s.error}`;
+    } else if (s.error) $("now").textContent = `It could not wake: ${s.error}`;
   } catch {
-    $("now").textContent = "The fly's program is not running. Start it again to continue.";
+    $("now").textContent = "The fly's program is not running";
+    flow.quiet(); // no fly, no signals
+    active.target = 0;
   }
   setTimeout(poll, 33);
 }
 
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let before = performance.now();
 function frame() {
-  const step = thorax.clone().sub(controls.target).multiplyScalar(still ? 1 : 0.08);
+  // Motion follows the clock, not the frame rate, so a slow or hidden page catches up.
+  const time = performance.now(), dt = Math.min(1, (time - before) / 1000), ease = still ? 1 : 1 - Math.exp(-5 * dt);
+  before = time;
+  const step = thorax.clone().sub(controls.target).multiplyScalar(ease);
   controls.target.add(step);
   camera.position.add(step);
   controls.update();
+  const dark = daylight < 0.5;
   sun.target.position.copy(thorax);
   sun.position.copy(thorax).add(new THREE.Vector3(14, 34, 12));
-  sun.intensity += ((daylight < 0.5 ? 0.12 : 2.4) - sun.intensity) * 0.08;
-  scene.environmentIntensity += ((daylight < 0.5 ? 0.1 : 0.75) - scene.environmentIntensity) * 0.08;
-  scene.background.lerp(daylight < 0.5 ? NIGHT : DAY, 0.08);
-  drawBrain();
+  sun.intensity += ((dark ? 0 : 1.7) - sun.intensity) * ease;
+  rim.target.position.copy(thorax);
+  rim.position.copy(thorax).add(new THREE.Vector3(-16, 9, -14));
+  scene.environmentIntensity += ((dark ? 0.02 : 0.28) - scene.environmentIntensity) * ease;
   renderer.render(scene, camera);
+  active.shown += (active.target - active.shown) * ease;
+  const count = Math.round(active.shown).toLocaleString("en-US");
+  if ($("count").textContent !== count) $("count").textContent = count;
+  brain.draw(dt);
+  flow.draw(time, ease);
+  record.draw();
   requestAnimationFrame(frame);
 }
 
+$("turn").onclick = () => act({ action: "turn over" });
+$("sugar").onclick = () => act({ action: "sugar" });
 $("light").onclick = () => act({ action: "light", level: daylight < 0.5 ? 1 : 0.02 });
 $("touch").onclick = () => act({ action: "touch" });
 $("stim").onclick = () => act({ action: "stimulate" });
 $("pause").onclick = () => act({ action: "pause", paused: !state?.paused });
+$("about").onclick = () => $("real").showModal();
 function setPlacing(on) {
   placing = on;
   host.classList.toggle("placing", on);
-  $("food").setAttribute("aria-pressed", on);
-  $("food").textContent = on ? "Click the floor to place it" : "Move the food";
+  toggle("food", on, on ? "Click the floor" : "Move food");
 }
 $("food").onclick = () => setPlacing(!placing);
 renderer.domElement.addEventListener("click", (ev) => {
@@ -214,19 +233,21 @@ renderer.domElement.addEventListener("click", (ev) => {
       const r = await fetch("/api/home/layout");
       const e = await r.json();
       if (e.ok) { layout = e; break; }
-      if (e.error) $("now").textContent = `The fly could not wake: ${e.error}`;
+      if (e.error) $("now").textContent = `It could not wake: ${e.error}`;
     } catch { /* server still starting */ }
     await new Promise((r) => setTimeout(r, 500));
   }
   buildHome(layout.world);
-  buildBrain(layout.brain);
+  record.order(brain.build(layout.brain));
+  $("total").textContent = `of ${layout.brain.neurons.toLocaleString("en-US")} neurons firing`;
   fly = await createFly({ faithful: true });
+  monochrome(fly.root);
   const holder = new THREE.Group();
   holder.scale.set(1000, 1000, -1000); // metres to mm, and undo the y/z mirror used by fly.js
   holder.add(fly.root);
   scene.add(holder);
   controls.target.set(45, 0, -32);
-  camera.position.set(38, 6.5, -19);
+  camera.position.set(52, 4, -24);
   frame();
   poll();
 })();

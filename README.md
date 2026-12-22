@@ -89,10 +89,16 @@ python src/run_hydra.py experiment=DNg100_Stim experiment.n_replicates=128 exper
 .venv/bin/python -m sim3d.home --open     # or double-click "Fly Home.command"
 ```
 
+![The fly standing in its home with a sugar drop at its mouth, beside its live nervous system](docs/images/fly-home-sugar.jpg)
+
+![The fly walking while its DNp09 walking neurons are driven](docs/images/fly-home-walking.jpg)
+
 A 90 × 64 mm glass terrarium with food, water, stones and a twig, all part of the
 physics. One individual (`individuals/home_fly`) lives there and is saved every
 15 seconds, so it carries on where it stopped. You can move the food, switch
-the light, touch the fly, or activate its DNp09 walking neurons.
+the light, touch the fly, offer it sugar, or activate its DNp09 walking neurons.
+If it walks into something and tips over, you can turn it over. Every moving line
+and number on the page is a value from the running simulation.
 
 - **From the connectome:** which of the 166,700 neurons connect, and which cells
   sense light, food odor, taste, touch and leg stretch.
@@ -104,8 +110,9 @@ the light, touch the fly, or activate its DNp09 walking neurons.
 Left alone it stands still, because the model over-inhibits its walking neurons.
 Limiting how far inhibition can push a cell did not change that, and neither did
 [tuning the synapses on the sugar reflex](docs/brain_tuning_protocol.md). No timer
-hides it. Some reflexes do work in the brain: sugar and water on the mouth drive its
-motor neuron, bitter blocks it, and looming cells fire the escape neuron. It runs at about 8–12% of
+hides it. You can hold a sugar drop to its mouth: its taste cells fire, but the
+model's background activity [drowns the reflex](docs/mouth_taste_protocol.md) before it
+reaches the mouth's motor neuron. Looming cells do fire the escape neuron. It runs at about 8–12% of
 real time on an M1 Pro.
 
 How this compares with other groups: [docs/prior-work.md](docs/prior-work.md).

@@ -411,7 +411,7 @@ class OrganismRuntime:
                 "url": live_state.get("url") or "https://shiritori.lol/",
                 "message": live_state.get("message")
                 or (
-                    f"shiritori.lol · need “{prefix}”. Buffer {buffer or '_'}"
+                    f"shiritori.lol, need “{prefix}”. Buffer {buffer or '_'}"
                     if phase == "playing"
                     else "Mode select is on the monitor. Walk, tap once, walk off. Taps on the menu click the site."
                 ),

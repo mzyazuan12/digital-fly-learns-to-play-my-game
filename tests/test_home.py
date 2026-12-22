@@ -7,7 +7,7 @@ from organism.body import Pose, flygym_available
 from organism.fly import VirtualFly
 from organism.living_state import load_living_state, save_living_state
 from organism.senses import ANNOTATIONS, LEGS, HomeSensation, IdentifiedSenses
-from worlds.home import FOOD_RADIUS, SPAWN, home
+from worlds.home import CLEARANCE_MM, DROP_RADIUS, FOOD_RADIUS, SPAWN, TWIG, home
 
 
 def _drive(fly, windows):
@@ -66,6 +66,7 @@ def test_senses_use_labelled_disjoint_cells():
     s = IdentifiedSenses.from_annotations(d["bodyId"].to_numpy())
     every = np.concatenate(list(s.groups.values()))
     assert np.unique(every).size == every.size and all(v.size > 20 for v in s.groups.values())
+    assert set(d["type"].iloc[s.groups["mouth"]]) == {"LB3b", "LB3c"} and s.groups["mouth"].size == 34
     assert set(d["class"].iloc[s.groups["taste.lf"]]) == {"gustatory"}
     assert set(d["type"].iloc[s.groups["sight.l"]]) == {"R1-R6"}
 
@@ -82,6 +83,8 @@ def test_senses_use_labelled_disjoint_cells():
     net = Net()
     s.apply(net, HomeSensation(taste=(1, 0, 0, 0, 0, 0)))
     assert set(net.driven) == {f"sense.taste.{LEGS[0]}"}
+    s.apply(net, HomeSensation(mouth=(1.0,)))
+    assert net.driven == {"sense.mouth": s.gains.mouth}
     # A weak smell reaches threshold instead of being lost; full strength is the stated gain.
     s.apply(net, HomeSensation(smell=(0.1, 1.0)))
     assert 7.0 < net.driven["sense.smell.l"] < net.driven["sense.smell.r"] == s.gains.smell
@@ -99,3 +102,40 @@ def test_glass_stops_a_walking_fly():
     for _ in range(9000):
         body.step_physics()
     assert w.width_mm - 6.0 < body.pose.x_mm < w.width_mm
+
+
+def test_the_mouth_tastes_only_what_it_touches():
+    w = home()
+    mouth = (40.0, 30.0, 0.65)
+    assert not w.sugar_at(*mouth)
+    w.move_food(*mouth[:2])
+    assert not w.sugar_at(*mouth) and w.sugar_at(40.0, 30.0, 0.05)  # food on the floor below is out of reach
+    w.hold_drop((40.2, 30.0, 0.45))
+    assert w.sugar_at(*mouth) and not w.sugar_at(40.0 - 3 * DROP_RADIUS, 30.0, 0.65)
+    w.hold_drop(None)
+    assert not w.sugar_at(*mouth)
+
+
+def test_free_spot_keeps_clear_of_everything_and_stays_put_when_it_can():
+    w = home()
+    assert w.free_spot(*SPAWN[:2]) == SPAWN[:2]
+    (ax, ay, _), (bx, by, _), r = TWIG
+    for start in ((40.8, 51.3), (71.0, 13.0), (0.0, 0.0), (90.0, 64.0)):
+        x, y = w.free_spot(*start)
+        k = np.clip(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1)
+        assert np.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)) >= CLEARANCE_MM + r
+        assert CLEARANCE_MM <= x <= w.width_mm - CLEARANCE_MM and CLEARANCE_MM <= y <= w.depth_mm - CLEARANCE_MM
+
+
+@pytest.mark.physics
+@pytest.mark.skipif(not flygym_available(), reason="FlyGym not installed")
+def test_a_fly_saved_beside_the_twig_wakes_standing():
+    from organism.physics import build_flygym_body
+
+    w = home()
+    x, y = w.free_spot(40.805, 51.309)  # legs inside the twig here put it on its back
+    body = build_flygym_body(spawn=Pose(x, y, SPAWN[2], -0.453), world=w)
+    for _ in range(3000):
+        body.step_physics()
+    _, qx, qy, _ = next(t for t in body.inner.body_transforms() if t.segment.endswith("c_thorax")).quat_wxyz
+    assert 1 - 2 * (qx * qx + qy * qy) > 0.95

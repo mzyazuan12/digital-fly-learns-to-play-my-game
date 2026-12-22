@@ -95,7 +95,7 @@ function syncHud(s) {
   if (hud.lives) {
     const you = lastSnap.lives;
     const bot = lastSnap.botLives;
-    hud.lives.textContent = you == null ? "—" : `you ${you} · bot ${bot ?? "—"}`;
+    hud.lives.textContent = you == null ? "—" : `you ${you}, bot ${bot ?? "—"}`;
   }
   if (hud.tries) hud.tries.textContent = lastSnap.tries == null ? "—" : String(lastSnap.tries);
   if (lastSnap.yourTurn) hud.command.textContent = "your turn";

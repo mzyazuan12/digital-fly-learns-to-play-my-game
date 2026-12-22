@@ -39,7 +39,7 @@ labeled **ASSUMED**.
 | `tau_g` | 5 ms | synaptic current |
 | `t_ref` | 2.2 ms | refractory |
 | `delay` | 1.8 ms | axonal delay |
-| `contact_gain` | 0.275 mV / contact (home: 0.5194) | synaptic scale |
+| `contact_gain` | 0.275 mV / contact | synaptic scale |
 | default `dt` | 0.1 ms | milestone-1 kernel |
 | organism `dt` | 1.0 ms | closed-loop speed, same topology |
 
@@ -99,16 +99,17 @@ without the limit, is silent with it.
   membrane noise into output that then sustains itself. Without the noise, or
   without graded cells, the brain is silent (`data/what_drives_stop_neurons.json`).
 
-Neither is fixed. These numbers are for the published gain of 0.275.
+  This activity also blocks the sugar reflex: sugar on the mouth drives the motor
+  neuron MN9 in a brain that has just started or has no noise, and not in a running one
+  ([mouth taste](docs/mouth_taste_protocol.md)).
 
-### Synaptic gain tuned on the sugar reflex
+Neither is fixed.
 
-The home uses 0.5194 mV per synapse. It was fitted under rules written first
-([protocol and results](docs/brain_tuning_protocol.md)): sugar cells at 100 Hz drive the
-mouth motor neuron MN9 to about 80% of its maximum. Water then also drives MN9 and
-bitter blocks it, which was not used in the fit. The value is loosely constrained
-(roughly 0.4 or more). The walking neurons stay silent, and about 15,500 cells now
-keep firing with no input.
+### A tuning that did not hold
+
+A gain of 0.5194 mV per synapse was [fitted on the sugar reflex](docs/brain_tuning_protocol.md)
+and used in the home for a few hours. The fit had measured a brain that was only just
+starting. In a running brain it fails, so the home uses the published 0.275 again.
 
 ## Synapse sign (policy, not receptors)
 
@@ -223,13 +224,17 @@ Extra edges are mostly random. It is **not** a phototaxis controller.
 
 `sim3d.home` does not use the pooled channels above. `organism/senses.py` drives
 cells labelled in the annotations: R1–R6 photoreceptors by eye, food-odor
-receptor neurons (glomeruli DM1, VA2, DM2, DM4), and taste, touch and stretch
-cells of each leg. Which cells is **MEASURED**; the current per unit of light,
+receptor neurons (glomeruli DM1, VA2, DM2, DM4), taste, touch and stretch
+cells of each leg, and sugar cells of the mouth (LB3b, LB3c; that they sense sugar is a
+prediction). The mouth cells are driven only while the mouth touches sugar. In this body
+the mouth cannot move or reach the ground, so a person holds a drop to it. A fly that
+tips over stays on its back until a person turns it over, because the model has no
+righting reflex. Which cells is **MEASURED**; the current per unit of light,
 odor or contact is **ASSUMED**. The annotated R1–R6 are uneven (1,112 left,
 2,265 right) and are used as they are. Any stimulus above zero starts at the
 firing threshold, so weak light, odor or touch makes its cells fire slowly. (Before
 22 December 2026 they stayed silent below half to two-thirds strength.)
-"Activate its walking neurons" injects 400 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
+"Make it walk" injects 200 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
 **ENGINEERED**, and stands in for optogenetics.
 
 ## Neuromodulation

@@ -8,13 +8,15 @@ official annotation labels for it:
   sight          R1-R6 photoreceptors, by eye (rootSide)
   smell          ORNs of glomeruli that respond to food odour, by antenna
   taste          gustatory cells of the leg that is standing in the food
+  mouth          sugar cells of the labellum (LB3b, LB3c) while the mouth touches sugar
   touch          leg-bristle mechanoreceptors of the leg in contact
   joint stretch  chordotonal and hair-plate cells of each leg
 
 MEASURED: which cells exist, their type, side and nerve.
 ENGINEERED: every current amplitude, and brightness -> current.
 ASSUMED: which taste cells respond to sugar. The annotation does not say, so
-food drives all gustatory cells of the touching leg.
+food drives all gustatory cells of the touching leg. That LB3b and LB3c sense sugar
+is a prediction from the taste connectome (docs/mouth_taste_protocol.md).
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ LEG_NERVES = {
 }
 # Food (vinegar / fruit) glomeruli: Semmelhack & Wang 2009 (DM1, VA2); Or22a (DM2) and Or59b (DM4) fruit esters.
 FOOD_GLOMERULI = ("ORN_DM1", "ORN_VA2", "ORN_DM2", "ORN_DM4")
-
+MOUTH_SUGAR = ("LB3b", "LB3c")
 
 THRESHOLD_MV = V_THRESHOLD_MV - V_REST_MV
 
@@ -53,6 +55,7 @@ class SenseGains:
     sight: float = 14.0
     smell: float = 14.0
     taste: float = 14.0
+    mouth: float = 36.0  # makes the sugar cells fire at about 100 Hz (docs/mouth_taste_protocol.md)
     touch: float = 10.0
     stretch: float = 10.0
 
@@ -64,11 +67,12 @@ class HomeSensation:
     light: tuple[float, float] = (0.0, 0.0)
     smell: tuple[float, float] = (0.0, 0.0)
     taste: tuple[float, ...] = (0.0,) * 6  # per leg, order LEGS
+    mouth: tuple[float, ...] = (0.0,)  # sugar on the mouth, which is on the midline
     touch: tuple[float, ...] = (0.0,) * 6
     stretch: tuple[float, ...] = (0.0,) * 6
 
     def as_dict(self) -> dict:
-        return {k: [round(float(v), 3) for v in getattr(self, k)] for k in ("light", "smell", "taste", "touch", "stretch")}
+        return {k: [round(float(v), 3) for v in getattr(self, k)] for k in ("light", "smell", "taste", "mouth", "touch", "stretch")}
 
 
 class IdentifiedSenses:
@@ -94,6 +98,7 @@ class IdentifiedSenses:
         for s in "lr":
             g[f"sight.{s}"] = rows((d["type"] == "R1-R6") & side[s])
             g[f"smell.{s}"] = rows(d["type"].isin(FOOD_GLOMERULI) & side[s])
+        g["mouth"] = rows(d["type"].isin(MOUTH_SUGAR))
         for leg in LEGS:
             here = d["entryNerve"].isin(LEG_NERVES[leg[1]]) & side[leg[0]]
             g[f"taste.{leg}"] = rows((d["class"] == "gustatory") & here)
@@ -111,6 +116,7 @@ class IdentifiedSenses:
         for i, eye in enumerate("lr"):
             self._add(net, f"sight.{eye}", k.sight, s.light[i])
             self._add(net, f"smell.{eye}", k.smell, s.smell[i])
+        self._add(net, "mouth", k.mouth, s.mouth[0])
         for i, leg in enumerate(LEGS):
             self._add(net, f"taste.{leg}", k.taste, s.taste[i])
             self._add(net, f"touch.{leg}", k.touch, s.touch[i])
