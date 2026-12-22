@@ -148,13 +148,13 @@ def flygym_available() -> bool:
         return False
 
 
-def build_body(*, physics: bool, name: str = "virtual_fly", spawn: Pose | None = None) -> Body:
+def build_body(*, physics: bool, name: str = "virtual_fly", spawn: Pose | None = None, world=None) -> Body:
     spawn = spawn or Pose()
     if physics:
         from organism.physics import build_flygym_body
 
         try:
-            return build_flygym_body(name=name, spawn=spawn)
+            return build_flygym_body(name=name, spawn=spawn, world=world)
         except Exception as exc:
             raise RuntimeError(
                 "physics=True requires the official FlyGym 2.1 NeuroMechFly + MuJoCo. "

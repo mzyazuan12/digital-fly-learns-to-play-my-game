@@ -147,6 +147,7 @@ class ArticulatedFly:
         camera_res: tuple[int, int] = (1080, 1920),
         buffer_frames: bool = True,
         ground_half_mm: float = 6000.0,
+        decorate=None,
     ):
         from flygym import Simulation
         from flygym.anatomy import ContactBodiesPreset
@@ -200,6 +201,9 @@ class ArticulatedFly:
             bodysegs_with_ground_contact=ContactBodiesPreset.TIBIA_TARSUS_ONLY,
             add_ground_contact_sensors=True,
         )
+        if decorate is not None:
+            # World objects the eyes see and the body collides with (worlds/home.py).
+            decorate(world, fly, ContactBodiesPreset.LEGS_THORAX_ABDOMEN_HEAD.to_body_segments_list())
         # add_fly reapplies mujoco_globals.yaml (fusestatic: true). Keep c_head.
         world.mjcf_root.compiler.fusestatic = False
         world.mjcf_root.worldbody.add_camera(

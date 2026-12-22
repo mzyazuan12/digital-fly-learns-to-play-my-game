@@ -270,7 +270,7 @@ class VirtualFly:
     ) -> SensorimotorLoop:
         """Place this individual in a world without clearing neural state."""
         spawn = spawn or Pose()
-        self.body = build_body(physics=physics, name="virtual_fly", spawn=spawn)
+        self.body = build_body(physics=physics, name="virtual_fly", spawn=spawn, world=world)
         self.world = world
         if hasattr(self.body, "world"):
             self.body.world = world

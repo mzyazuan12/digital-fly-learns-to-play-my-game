@@ -45,3 +45,10 @@ def test_compiled_delivery_is_bit_identical():
         assert np.array_equal(a, b)
         assert np.array_equal(nets[0].v, nets[1].v) and np.array_equal(nets[0].g, nets[1].g)
     assert nets[0].total_spikes > 0 and nets[0].last_n_graded_deliveries > 0
+
+
+def test_edges_by_target_equals_stable_argsort():
+    post = np.random.default_rng(0).integers(0, 50, 5000).astype(np.uint32)
+    ptr, order = kernels.edges_by_target(post, 60)
+    assert np.array_equal(order, np.argsort(post, kind="stable"))
+    assert all(np.all(post[order[ptr[t]:ptr[t + 1]]] == t) for t in range(60)) and ptr[-1] == post.size

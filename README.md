@@ -2,8 +2,15 @@
 
 One persistent embodied fruit fly. MaleCNS v1.0 is the nervous-system
 topology. FlyBody (Turaga lab, via FlyGym 2.x) is the body. MuJoCo is the
-physics. Shiritori is **one experiment** you can later run on the same
-individual. It is not the fly.
+physics. Games are **experiments** you can later run on the same individual.
+They are not the fly.
+
+**Where this is going:** first a fly whose behavior comes from its neurons,
+living in its [home](#the-flys-home) on your Mac. Then, as the long-term
+experiment, the Roblox game *The Final Word*, learned through its own senses and
+rewards rather than programmed. That replaces the earlier plan to teach it
+Shiritori. A fly-sized brain may learn to approach, avoid and associate; nobody
+has shown one following a word game's rules.
 
 **Primary objective:** measure how much autonomous organism-level behavior
 can emerge from an embodied model grounded in the real Drosophila nervous
@@ -69,6 +76,30 @@ Authors' MANC rate-ODE (conda `vnc-sim`, their Hydra entrypoint, not a reimpleme
 python src/run_hydra.py experiment=DNg100_Stim experiment.n_replicates=128 experiment.batch_size=16 paths=mac
 ```
 
+## The fly's home
+
+```sh
+.venv/bin/python -m sim3d.home --open     # or double-click "Fly Home.command"
+```
+
+A 90 × 64 mm glass terrarium with food, water, stones and a twig, all part of the
+physics. One individual (`individuals/home_fly`) lives there and is saved every
+15 seconds, so it carries on where it stopped. You can move the food, switch
+the light, touch the fly, or activate its DNp09 walking neurons.
+
+- **From the connectome:** which of the 166,700 neurons connect, and which cells
+  sense light, food odor, taste, touch and leg stretch.
+- **Assumed:** how each neuron behaves, and how strong each sense is.
+- **Engineered:** the leg movements (FlyGym's controller). The brain decides
+  whether to walk, turn or back up; it does not yet move the legs itself.
+- **Off:** learning. Food is not a reward here yet.
+
+Left alone it mostly stands still, because the model over-inhibits its walking
+neurons (see `ASSUMPTIONS.md`). No timer hides that. It runs at about 8–12% of
+real time on an M1 Pro.
+
+How this compares with other groups: [docs/prior-work.md](docs/prior-work.md).
+
 ## Body (optional)
 
 The anatomically detailed body is FlyGym 2.x `FlyBody`. There is no
@@ -114,11 +145,11 @@ python -m pytest tests/test_connectome_full.py -m full
 
 ```
 organism/     VirtualFly, birth, neuromodulation, MotorBridge, body
-worlds/       living room, arena, stimulus, Shiritori workstation
+worlds/       home terrarium, living room, arena, stimulus, Shiritori workstation
 flybrain/     MaleCNS loader, mixed LIF/graded dynamics, mushroom body
 shiritori/    game rules used by an experiment / old letter curriculum
 training/     letter-grid curriculum (does not bypass organism persistence)
-sim3d/        organism view at / ; gait lab at /gait
+sim3d/        the fly's home (port 8766); organism view at / and gait lab at /gait (port 8765)
 tests/
 ASSUMPTIONS.md
 ```

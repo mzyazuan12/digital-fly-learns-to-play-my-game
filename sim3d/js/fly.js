@@ -167,7 +167,8 @@ function applyMjPose(node, posMm, quatWxyz, origin, display) {
   node.scale.setScalar(display);
 }
 
-export async function createFly({ length = 0.003, display = 1, plantY = 0.0044 } = {}) {
+/** faithful: draw the physics pose as it is, with no levelling and no planting of the feet. */
+export async function createFly({ length = 0.003, display = 1, plantY = 0.0044, faithful = false } = {}) {
   const root = new THREE.Group();
   root.name = "Fly";
   const body = new THREE.Group();
@@ -310,7 +311,7 @@ export async function createFly({ length = 0.003, display = 1, plantY = 0.0044 }
         if (!seen.has(name)) node.visible = false;
       }
       const thoraxNode = nodes.get("c_thorax");
-      if (extras.mode !== "fly") levelStance(nodes, thoraxNode);
+      if (extras.mode !== "fly" && !faithful) levelStance(nodes, thoraxNode);
       if (typeof extras.wingPhase === "number") wingPhase = extras.wingPhase;
       const beat = flying || extras.mode === "fly" ? 0.55 * Math.sin(wingPhase) : 0;
       if (beat) {
@@ -325,6 +326,7 @@ export async function createFly({ length = 0.003, display = 1, plantY = 0.0044 }
       if (thoraxMj) {
         trackFromThorax(thoraxNode, tpos, thoraxMj.q || thoraxMj.quat_wxyz);
       }
+      if (faithful) return;
       let minY = Infinity;
       const box = new THREE.Box3();
       for (const [name, node] of nodes) {

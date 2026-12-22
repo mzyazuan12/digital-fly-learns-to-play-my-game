@@ -70,6 +70,7 @@ class Physiology:
         contact: float,
         odor: float,
         vision: float,
+        feeding: float | None = None,
     ) -> InternalState:
         s = self.state
         dt_s = float(min(max(dt_s, 1e-4), 0.25))
@@ -80,7 +81,9 @@ class Physiology:
             - 0.04 * s.fatigue * dt_s
             + n(0.04) * np.sqrt(dt_s)
         )
-        s.hunger = _clip01(s.hunger + dt_s * 0.004 - 0.08 * odor * dt_s)
+        # Older worlds have no feeding, so odour stands in for it. With `feeding`
+        # given (worlds/home.py), only eating reduces hunger.
+        s.hunger = _clip01(s.hunger + dt_s * 0.004 - 0.08 * (odor if feeding is None else feeding) * dt_s)
         s.thirst = _clip01(s.thirst + dt_s * 0.002)
         if walking:
             s.fatigue = _clip01(s.fatigue + dt_s * 0.05)

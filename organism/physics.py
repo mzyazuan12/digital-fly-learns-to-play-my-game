@@ -187,12 +187,15 @@ class FlyGymBody:
         }
 
 
-def build_flygym_body(name: str = "virtual_fly", spawn: Pose | None = None) -> FlyGymBody:
+def build_flygym_body(name: str = "virtual_fly", spawn: Pose | None = None, world=None) -> FlyGymBody:
     spawn = spawn or Pose(z_mm=0.6)
     inner = ArticulatedFly(
         name=name,
         spawn_xyz_mm=(spawn.x_mm, spawn.y_mm, spawn.z_mm),
         spawn_yaw_rad=spawn.heading_rad,
         render=False,
+        decorate=getattr(world, "add_to_physics", None),
     )
+    if hasattr(world, "bind"):
+        world.bind(inner.sim)
     return FlyGymBody(inner=inner, _prev_heading=spawn.heading_rad)

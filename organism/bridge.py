@@ -692,13 +692,9 @@ class MotorBridge:
             self._in_ptr = np.zeros(n + 1, dtype=np.int64)
             self._in_order = np.zeros(0, dtype=np.int32)
             return
-        order = np.argsort(post, kind="mergesort")
-        self._in_order = order.astype(np.int32, copy=False)
-        counts = np.bincount(post.astype(np.int64, copy=False), minlength=n)
-        ptr = np.empty(n + 1, dtype=np.int64)
-        ptr[0] = 0
-        np.cumsum(counts, out=ptr[1:])
-        self._in_ptr = ptr
+        from flybrain.kernels import edges_by_target
+
+        self._in_ptr, self._in_order = edges_by_target(post, n)
 
     def _incoming_edges(self, post_idx: int) -> np.ndarray:
         self._ensure_incoming()

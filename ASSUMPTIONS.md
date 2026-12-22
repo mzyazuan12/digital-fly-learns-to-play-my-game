@@ -63,6 +63,20 @@ membrane_model:     ASSUMED/LITERATURE_DERIVED
 motor_interface:    ENGINEERED_NEURAL_MOTOR_INTERFACE
 ```
 
+### Known fault: inhibition has no floor
+
+Synapses add current, so inhibition can push a cell arbitrarily far below
+rest. Real chloride inhibition stops near its reversal potential, roughly
+10–20 mV below rest. Under resting senses the model's summed synaptic current
+amounts to −73 and −145 mV on the two DNp09 cells, about −352 mV on both DNg100 and
+about −258 mV on both DNg97. They stay silent, so the fly does not start walking by
+itself. An extra 40 mV does nothing; DNp09 needs 100–200 mV, the others 400 mV.
+Main sources: GNG127, AN05B007, CL366 and VES104 firing at 110–250 Hz, which is
+itself suspiciously fast. Measured over three seeds by
+`experiment/walking_command_inhibition.py`
+(`data/walking_command_inhibition.json`). Not fixed yet. The candidate fix is a
+reversal potential for inhibitory synapses, not a larger drive or a timer.
+
 ## Synapse sign (policy, not receptors)
 
 - acetylcholine → excitatory
@@ -171,6 +185,17 @@ individual. It is not a claim that those cells are a phototaxis circuit.
 The miniature graph used in CI labels cells with MaleCNS-like types
 (DNp09, DNa02, KC, MBON, MN, …) so bridges resolve the same pathways.
 Extra edges are mostly random. It is **not** a phototaxis controller.
+
+### The home's senses
+
+`sim3d.home` does not use the pooled channels above. `organism/senses.py` drives
+cells labelled in the annotations: R1–R6 photoreceptors by eye, food-odor
+receptor neurons (glomeruli DM1, VA2, DM2, DM4), and taste, touch and stretch
+cells of each leg. Which cells is **MEASURED**; the current per unit of light,
+odor or contact is **ASSUMED**. The annotated R1–R6 are uneven (1,112 left,
+2,265 right) and are used as they are. "Activate its walking neurons" injects
+200 mV into DNp09 for 2 s of fly time. It is an experimenter's stimulus,
+**ENGINEERED**, and stands in for optogenetics.
 
 ## Neuromodulation
 
