@@ -1,0 +1,119 @@
+{
+ "what": "Amendment A11: how much did the macOS 27.3 update change the calibration stimulus?",
+ "macos": "27.3",
+ "stimulus_sha256_now": "53af2ed3b4a96e21cbdc398b02476eba635a398e82a3f838811a5ab7d34838b5",
+ "stimulus_sha256_A9": "c6ede5aa3cc305d4847cd0fd9330fbe772493507237a78d3ac29afc1ac1b6562",
+ "cases": [
+  {
+   "kappa": 1.0,
+   "cell": "protraction-flexion",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 220.41580734748882,
+   "max_abs_difference_hz": 0.0008689917336255348,
+   "active_label_changes": 0
+  },
+  {
+   "kappa": 0.3,
+   "cell": "protraction-extension",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 107.36407758747912,
+   "max_abs_difference_hz": 5.968493866959079e-05,
+   "active_label_changes": 0
+  },
+  {
+   "kappa": 0.1,
+   "cell": "protraction-flexion",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 41.34553506026541,
+   "max_abs_difference_hz": 8.644024385162652e-10,
+   "active_label_changes": 0
+  },
+  {
+   "kappa": 0.1,
+   "cell": "retraction-flexion",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 5.907278964415444,
+   "max_abs_difference_hz": 6.625127113579765e-10,
+   "active_label_changes": 0
+  },
+  {
+   "kappa": 0.05,
+   "cell": "protraction-flexion",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 14.555124095294357,
+   "max_abs_difference_hz": 2.808491217365372e-10,
+   "active_label_changes": 0
+  },
+  {
+   "kappa": 0.02,
+   "cell": "retraction-extension",
+   "replicates": [
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967
+   ],
+   "n_values": 1032,
+   "max_rate_hz": 0.0,
+   "max_abs_difference_hz": 0.0,
+   "active_label_changes": 0
+  }
+ ],
+ "max_abs_difference_hz": 0.0008689917336255348,
+ "active_label_changes": 0,
+ "n_values": 6192
+}

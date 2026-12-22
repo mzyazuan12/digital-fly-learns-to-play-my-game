@@ -2,7 +2,8 @@
 
 Set-up and grid are exactly A8's (experiment.paper2_kappa_calibrate, imported
 and unmodified): calibration replicates 960-1023, DN drive off, no body, the
-walking-clip stimulus (its SHA-256 must equal A9's), r* = 100 Hz, the 4
+walking-clip stimulus (its SHA-256 must equal A9's, or A11's after the macOS
+27.3 update), r* = 100 Hz, the 4
 hair-plate cells and the 12-value kappa grid. The only change is the network:
 experiment.paper2_stage2M_mechanism.stage2M_network with the factor table
 data/paper2/stage2M_factor_table.json (verified against a fresh build).
@@ -51,6 +52,9 @@ AUDIT_DIR = ROOT / "outputs"
 A9_PATH = ROOT / "data" / "paper2" / "stage2Bk_kappa_frozen.json"
 A9_SHA256 = "0e59ac6b5be3f729b7e3560aa13395bb27311d42ac7dc93fac5be8bc92e0160a"  # amendment A9
 A9_STIMULUS_SHA256 = "c6ede5aa3cc305d4847cd0fd9330fbe772493507237a78d3ac29afc1ac1b6562"
+# Regenerated after the macOS 27.3 update of 19 December 2026; same code, data and package versions.
+# Accepted by amendment A11 on the evidence in data/paper2/stage2M_stimulus_check.json.
+A11_STIMULUS_SHA256 = "53af2ed3b4a96e21cbdc398b02476eba635a398e82a3f838811a5ab7d34838b5"
 RECRUIT_FRACTION = 0.5
 BATCH = 16  # replicates integrated together; numerically the same as one at a time
 MIN_RECRUITED = 10
@@ -197,8 +201,9 @@ def calibrate(replicates=kc.CALIBRATION_REPLICATES, kappas=kc.GRID, cells=None, 
         rows, I = kc.afferent_current_sequence(states, c)
         seqs[cell_key(c)] = (rows, I)
         stim_hash.update(I.tobytes())
-    if require_a9_stimulus and stim_hash.hexdigest() != A9_STIMULUS_SHA256:
-        raise RuntimeError(f"stimulus SHA-256 {stim_hash.hexdigest()} != A9's {A9_STIMULUS_SHA256}; refusing")
+    if require_a9_stimulus and stim_hash.hexdigest() not in (A9_STIMULUS_SHA256, A11_STIMULUS_SHA256):
+        raise RuntimeError(f"stimulus SHA-256 {stim_hash.hexdigest()} is neither A9's {A9_STIMULUS_SHA256} "
+                           f"nor A11's {A11_STIMULUS_SHA256}; refusing")
     log(f"stimulus ready in {time.time() - t0:.0f} s (sha256 {stim_hash.hexdigest()[:16]})")
     batches = [tuple(reps[i:i + BATCH]) for i in range(0, len(reps), BATCH)]
     jobs = [(b, k, cell_key(c)) for k in ks for c in cells for b in batches]
@@ -239,6 +244,8 @@ def calibrate(replicates=kc.CALIBRATION_REPLICATES, kappas=kc.GRID, cells=None, 
     if audit_dir is not None:
         audit_dir.mkdir(parents=True, exist_ok=False)
         audit_path = audit_dir / "mn_max_rates_after_250ms.npz"
+        # The array itself, so a later platform change cannot make this stimulus unrecoverable again.
+        np.savez_compressed(audit_dir / "stimulus.npz", **{ck: I for ck, (_, I) in seqs.items()}, rows=seqs[names[0]][0])
         np.savez_compressed(audit_path, keys=np.array(sorted(audit)), mn_rows=mn_rows,
                             values=np.stack([audit[k] for k in sorted(audit)]))
     return {
@@ -306,6 +313,8 @@ def frozen_document(cal: dict, table: dict) -> dict:
             "dn_drive": "off", "body": "not simulated", "r_star_hz": kc.R_STAR_HZ,
             "stimulus": "as A8: walking-clip transduction, both front legs, campaniform force from the A3 replay",
             "stimulus_sha256_A9": A9_STIMULUS_SHA256,
+            "stimulus_sha256_A11": A11_STIMULUS_SHA256,
+            "stimulus_sha256_used": cal["stimulus_sha256"],
             "integrator": "flybrain/rate_stepper_batch.py RK4, h = 0.1 ms, afferent input held per step; "
                           "bit-identical to flybrain/rate_stepper.py (tests/test_rate_stepper_batch.py)",
             "seed": kc.SEED, "parameter_block": kc.PARAM_BLOCK,
