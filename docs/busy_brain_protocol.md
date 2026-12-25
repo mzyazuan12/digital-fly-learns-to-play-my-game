@@ -31,3 +31,15 @@ All stimuli are Poisson spike trains, as in the published work. No injected curr
 
 B1 with B2 means that the reflex depends on a silent brain. If B1 fails, or B2 fails, the paper says so.
 The other backgrounds are descriptive. One seed is repeated at a 0.1 ms step with 0 and 20 Hz as a check.
+
+# Follow-up, added after seeing seeds 1–3
+
+Does the reflex come back when the senses go quiet? 200 ms of silence, 200 ms of background at 20 Hz
+(all senses, or light alone), then 600 ms with no input at all, then sugar or nothing as above.
+Seeds 1–5. The number of cells firing is kept in 50 ms bins. No prediction was fixed, so this is descriptive.
+
+# Two robustness checks, added after the follow-up (descriptive)
+
+- **Sugar off:** from silence, 400 ms of sugar at 100 Hz, then 600 ms with no input. Does MN9 stop? Seeds 1–5.
+- **Strong connections only:** the main test with connections of fewer than 5 synapses removed, for no
+  background and all senses at 1 and 20 Hz. Seeds 1–3.

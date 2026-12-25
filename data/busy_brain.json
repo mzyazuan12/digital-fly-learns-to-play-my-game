@@ -1,0 +1,1787 @@
+{
+ "protocol": "docs/busy_brain_protocol.md",
+ "run": {
+  "1": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 98.33,
+     "DNp01": 0.0,
+     "driven_hz": 101.9,
+     "cells": 17866
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.0,
+     "cells": 18670
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 2.2,
+    "cells_before": 17757,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 18263
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 18405
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.4,
+     "cells": 19541
+    }
+   },
+   "all 5 Hz": {
+    "background_hz": 6.3,
+    "cells_before": 20414,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 21632
+    },
+    "sugar": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 21751
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.5,
+     "cells": 22866
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 21.2,
+    "cells_before": 22818,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 23219
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 23237
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.0,
+     "cells": 24351
+    }
+   },
+   "sight 20 Hz": {
+    "background_hz": 20.0,
+    "cells_before": 3313,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 3365
+    },
+    "sugar": {
+     "MN9": 98.33,
+     "DNp01": 0.0,
+     "driven_hz": 101.9,
+     "cells": 21231
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.0,
+     "cells": 22035
+    }
+   },
+   "smell 20 Hz": {
+    "background_hz": 50.4,
+    "cells_before": 16711,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17002
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 16966
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 295.0,
+     "driven_hz": 112.9,
+     "cells": 18104
+    }
+   },
+   "touch 20 Hz": {
+    "background_hz": 19.9,
+    "cells_before": 18926,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 19306
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 101.9,
+     "cells": 19362
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.1,
+     "cells": 20274
+    }
+   },
+   "stretch 20 Hz": {
+    "background_hz": 20.3,
+    "cells_before": 17080,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17411
+    },
+    "sugar": {
+     "MN9": 5.0,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 17386
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 113.7,
+     "cells": 18748
+    }
+   }
+  },
+  "2": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 106.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 17369
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 116.8,
+     "cells": 18173
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 2.2,
+    "cells_before": 17657,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 18366
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 18376
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 303.33,
+     "driven_hz": 117.1,
+     "cells": 19473
+    }
+   },
+   "all 5 Hz": {
+    "background_hz": 6.1,
+    "cells_before": 20350,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 21462
+    },
+    "sugar": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 21526
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 303.33,
+     "driven_hz": 117.1,
+     "cells": 22677
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 21.1,
+    "cells_before": 22847,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 23278
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 23269
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 295.0,
+     "driven_hz": 116.0,
+     "cells": 24414
+    }
+   },
+   "sight 20 Hz": {
+    "background_hz": 20.1,
+    "cells_before": 3316,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 3370
+    },
+    "sugar": {
+     "MN9": 106.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 20740
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 117.0,
+     "cells": 21694
+    }
+   },
+   "smell 20 Hz": {
+    "background_hz": 51.1,
+    "cells_before": 16671,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17048
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 17029
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 116.4,
+     "cells": 18206
+    }
+   },
+   "touch 20 Hz": {
+    "background_hz": 20.3,
+    "cells_before": 9255,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 19940
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 9741
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 321.67,
+     "driven_hz": 115.5,
+     "cells": 11122
+    }
+   },
+   "stretch 20 Hz": {
+    "background_hz": 19.8,
+    "cells_before": 18944,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17403
+    },
+    "sugar": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": 103.2,
+     "cells": 17358
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 303.33,
+     "driven_hz": 117.2,
+     "cells": 18669
+    }
+   }
+  },
+  "3": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 95.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 17781
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 296.67,
+     "driven_hz": 114.5,
+     "cells": 18138
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 2.2,
+    "cells_before": 17656,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 18170
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 18450
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 300.0,
+     "driven_hz": 113.6,
+     "cells": 19639
+    }
+   },
+   "all 5 Hz": {
+    "background_hz": 6.1,
+    "cells_before": 20323,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 21616
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 21629
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 300.0,
+     "driven_hz": 114.2,
+     "cells": 22878
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 21.2,
+    "cells_before": 23030,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 23330
+    },
+    "sugar": {
+     "MN9": 5.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.6,
+     "cells": 23239
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 300.0,
+     "driven_hz": 113.4,
+     "cells": 24357
+    }
+   },
+   "sight 20 Hz": {
+    "background_hz": 19.7,
+    "cells_before": 3314,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 3372
+    },
+    "sugar": {
+     "MN9": 95.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 21153
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 296.67,
+     "driven_hz": 114.5,
+     "cells": 21510
+    }
+   },
+   "smell 20 Hz": {
+    "background_hz": 50.6,
+    "cells_before": 16481,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17149
+    },
+    "sugar": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 16924
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 305.0,
+     "driven_hz": 114.2,
+     "cells": 18249
+    }
+   },
+   "touch 20 Hz": {
+    "background_hz": 19.7,
+    "cells_before": 18829,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 19064
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 102.6,
+     "cells": 19295
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 296.67,
+     "driven_hz": 113.5,
+     "cells": 20361
+    }
+   },
+   "stretch 20 Hz": {
+    "background_hz": 19.7,
+    "cells_before": 18049,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17394
+    },
+    "sugar": {
+     "MN9": 5.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 17500
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 301.67,
+     "driven_hz": 114.4,
+     "cells": 18755
+    }
+   }
+  },
+  "4": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 60.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.6,
+     "cells": 17203
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 320.0,
+     "driven_hz": 113.4,
+     "cells": 8951
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 1.0,
+    "cells_before": 7979,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 8906
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 19662
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 320.0,
+     "driven_hz": 113.6,
+     "cells": 10654
+    }
+   },
+   "all 5 Hz": {
+    "background_hz": 6.1,
+    "cells_before": 20529,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 21649
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 21826
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 300.0,
+     "driven_hz": 114.9,
+     "cells": 22751
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 21.1,
+    "cells_before": 22938,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 23387
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 23312
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 291.67,
+     "driven_hz": 114.4,
+     "cells": 24386
+    }
+   },
+   "sight 20 Hz": {
+    "background_hz": 20.1,
+    "cells_before": 3305,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 3370
+    },
+    "sugar": {
+     "MN9": 60.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.6,
+     "cells": 20573
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 320.0,
+     "driven_hz": 113.4,
+     "cells": 12321
+    }
+   },
+   "smell 20 Hz": {
+    "background_hz": 50.8,
+    "cells_before": 16711,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 16949
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 17019
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 300.0,
+     "driven_hz": 115.2,
+     "cells": 18233
+    }
+   },
+   "touch 20 Hz": {
+    "background_hz": 20.2,
+    "cells_before": 8316,
+    "nothing": {
+     "MN9": 113.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 8689
+    },
+    "sugar": {
+     "MN9": 120.0,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 8922
+    },
+    "looming": {
+     "MN9": 130.0,
+     "DNp01": 320.0,
+     "driven_hz": 114.3,
+     "cells": 10239
+    }
+   },
+   "stretch 20 Hz": {
+    "background_hz": 19.6,
+    "cells_before": 1163,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 11.67,
+     "driven_hz": null,
+     "cells": 18217
+    },
+    "sugar": {
+     "MN9": 43.33,
+     "DNp01": 0.0,
+     "driven_hz": 96.5,
+     "cells": 17849
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 321.67,
+     "driven_hz": 113.1,
+     "cells": 9639
+    }
+   }
+  },
+  "5": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 70.0,
+     "DNp01": 0.0,
+     "driven_hz": 95.8,
+     "cells": 16988
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 114.3,
+     "cells": 18003
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 2.2,
+    "cells_before": 17659,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 18263
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 95.7,
+     "cells": 18353
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 114.7,
+     "cells": 19531
+    }
+   },
+   "all 5 Hz": {
+    "background_hz": 6.1,
+    "cells_before": 20339,
+    "nothing": {
+     "MN9": 5.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 21428
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 95.7,
+     "cells": 21486
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 296.67,
+     "driven_hz": 114.1,
+     "cells": 22662
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 21.1,
+    "cells_before": 22954,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 23209
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 95.9,
+     "cells": 23390
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 295.0,
+     "driven_hz": 115.0,
+     "cells": 24590
+    }
+   },
+   "sight 20 Hz": {
+    "background_hz": 19.9,
+    "cells_before": 3320,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 3369
+    },
+    "sugar": {
+     "MN9": 70.0,
+     "DNp01": 0.0,
+     "driven_hz": 95.8,
+     "cells": 20355
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 114.1,
+     "cells": 21472
+    }
+   },
+   "smell 20 Hz": {
+    "background_hz": 51.1,
+    "cells_before": 16810,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 17171
+    },
+    "sugar": {
+     "MN9": 5.0,
+     "DNp01": 0.0,
+     "driven_hz": 95.7,
+     "cells": 17053
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 298.33,
+     "driven_hz": 114.4,
+     "cells": 18175
+    }
+   },
+   "touch 20 Hz": {
+    "background_hz": 19.5,
+    "cells_before": 8265,
+    "nothing": {
+     "MN9": 115.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 8603
+    },
+    "sugar": {
+     "MN9": 111.67,
+     "DNp01": 0.0,
+     "driven_hz": 95.9,
+     "cells": 18572
+    },
+    "looming": {
+     "MN9": 131.67,
+     "DNp01": 316.67,
+     "driven_hz": 114.0,
+     "cells": 10908
+    }
+   },
+   "stretch 20 Hz": {
+    "background_hz": 19.6,
+    "cells_before": 1297,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 10.0,
+     "driven_hz": null,
+     "cells": 1313
+    },
+    "sugar": {
+     "MN9": 43.33,
+     "DNp01": 0.0,
+     "driven_hz": 95.8,
+     "cells": 17754
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 296.67,
+     "driven_hz": 113.8,
+     "cells": 18902
+    }
+   }
+  }
+ },
+ "fine": {
+  "1": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 81.67,
+     "DNp01": 0.0,
+     "driven_hz": 97.9,
+     "cells": 16655
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 288.33,
+     "driven_hz": 116.4,
+     "cells": 8513
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 20.9,
+    "cells_before": 21801,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 22535
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 98.0,
+     "cells": 22568
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 266.67,
+     "driven_hz": 116.5,
+     "cells": 23828
+    }
+   }
+  }
+ },
+ "after_post_hoc": {
+  "all senses": {
+   "1": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     13769,
+     14720,
+     14572,
+     15043,
+     14246,
+     14305,
+     14240,
+     14284,
+     14386,
+     14555,
+     14239,
+     14644,
+     14529,
+     14459,
+     14233,
+     14251
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14540,
+      14593,
+      14487,
+      14366,
+      14214,
+      14362,
+      14449,
+      14191
+     ]
+    },
+    "sugar": {
+     "MN9": 6.67,
+     "cells_per_50ms": [
+      14568,
+      14364,
+      14387,
+      14390,
+      14554,
+      14431,
+      14391,
+      14293
+     ]
+    }
+   },
+   "2": {
+    "cells_per_50ms": [
+     1,
+     0,
+     0,
+     0,
+     13676,
+     14687,
+     14584,
+     14770,
+     14279,
+     14380,
+     14156,
+     14020,
+     14136,
+     14306,
+     14125,
+     14227,
+     14248,
+     14274,
+     14131,
+     14192
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14384,
+      14054,
+      14199,
+      14251,
+      14084,
+      14431,
+      14486,
+      14310
+     ]
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14453,
+      14270,
+      14286,
+      14264,
+      14264,
+      14344,
+      14249,
+      14271
+     ]
+    }
+   },
+   "3": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     13525,
+     14478,
+     14763,
+     14568,
+     14375,
+     14237,
+     14323,
+     14150,
+     14227,
+     14486,
+     14487,
+     14383,
+     14390,
+     14372,
+     14530,
+     14528
+    ],
+    "nothing": {
+     "MN9": 5.0,
+     "cells_per_50ms": [
+      14404,
+      14337,
+      14421,
+      14411,
+      14547,
+      14280,
+      14462,
+      14370
+     ]
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14373,
+      14353,
+      14436,
+      14215,
+      14296,
+      14462,
+      14314,
+      14168
+     ]
+    }
+   },
+   "4": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     13880,
+     14619,
+     14622,
+     14584,
+     14319,
+     14091,
+     14523,
+     14553,
+     14316,
+     14375,
+     14425,
+     14544,
+     14231,
+     14532,
+     14218,
+     14360
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14491,
+      14293,
+      14346,
+      14155,
+      14213,
+      14130,
+      14442,
+      14142
+     ]
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "cells_per_50ms": [
+      14415,
+      14502,
+      14394,
+      14166,
+      14483,
+      14262,
+      14046,
+      14231
+     ]
+    }
+   },
+   "5": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     13836,
+     14787,
+     14701,
+     14326,
+     14328,
+     14177,
+     14295,
+     14147,
+     14284,
+     14264,
+     14218,
+     14369,
+     14149,
+     14187,
+     14459,
+     14241
+    ],
+    "nothing": {
+     "MN9": 3.33,
+     "cells_per_50ms": [
+      14440,
+      14236,
+      14001,
+      14189,
+      14200,
+      14216,
+      14012,
+      14370
+     ]
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      14472,
+      14292,
+      14247,
+      14332,
+      14357,
+      14352,
+      14203,
+      14424
+     ]
+    }
+   }
+  },
+  "light alone": {
+   "1": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sugar": {
+     "MN9": 61.67,
+     "cells_per_50ms": [
+      1242,
+      14384,
+      14619,
+      14619,
+      14509,
+      14173,
+      14234,
+      14369
+     ]
+    }
+   },
+   "2": {
+    "cells_per_50ms": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sugar": {
+     "MN9": 66.67,
+     "cells_per_50ms": [
+      951,
+      13822,
+      14359,
+      14460,
+      14498,
+      14104,
+      14423,
+      14260
+     ]
+    }
+   },
+   "3": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sugar": {
+     "MN9": 80.0,
+     "cells_per_50ms": [
+      1215,
+      6975,
+      14363,
+      14478,
+      14157,
+      14312,
+      14730,
+      14362
+     ]
+    }
+   },
+   "4": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sugar": {
+     "MN9": 106.67,
+     "cells_per_50ms": [
+      1278,
+      6097,
+      4688,
+      5254,
+      4782,
+      7657,
+      14474,
+      14487
+     ]
+    }
+   },
+   "5": {
+    "cells_per_50ms": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nothing": {
+     "MN9": 0.0,
+     "cells_per_50ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sugar": {
+     "MN9": 61.67,
+     "cells_per_50ms": [
+      480,
+      4872,
+      13510,
+      14239,
+      14220,
+      14339,
+      14181,
+      14235
+     ]
+    }
+   }
+  }
+ },
+ "sugar_off_check": {
+  "1": {
+   "MN9_per_100ms": [
+    80.0,
+    105.0,
+    65.0,
+    95.0,
+    15.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells_per_100ms": [
+    5744,
+    16447,
+    15949,
+    16053,
+    15978,
+    15843,
+    15833,
+    15937,
+    15958,
+    15822
+   ]
+  },
+  "2": {
+   "MN9_per_100ms": [
+    70.0,
+    120.0,
+    120.0,
+    110.0,
+    40.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells_per_100ms": [
+    5338,
+    14192,
+    15886,
+    15726,
+    16131,
+    15904,
+    16137,
+    15951,
+    15917,
+    15819
+   ]
+  },
+  "3": {
+   "MN9_per_100ms": [
+    90.0,
+    120.0,
+    60.0,
+    15.0,
+    70.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells_per_100ms": [
+    11687,
+    16705,
+    16155,
+    15997,
+    16013,
+    15969,
+    15952,
+    15873,
+    15908,
+    15874
+   ]
+  },
+  "4": {
+   "MN9_per_100ms": [
+    95.0,
+    90.0,
+    40.0,
+    10.0,
+    20.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells_per_100ms": [
+    10292,
+    16256,
+    15939,
+    15962,
+    15958,
+    16106,
+    15820,
+    15834,
+    15936,
+    15986
+   ]
+  },
+  "5": {
+   "MN9_per_100ms": [
+    85.0,
+    85.0,
+    45.0,
+    60.0,
+    25.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells_per_100ms": [
+    15836,
+    16146,
+    15989,
+    16158,
+    15926,
+    15918,
+    16048,
+    16047,
+    15875,
+    15997
+   ]
+  }
+ },
+ "strong_connections_check": {
+  "1": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 78.33,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 14876
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 308.33,
+     "driven_hz": 97.5,
+     "cells": 15766
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 1.1,
+    "cells_before": 14655,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 15486
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 15626
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 310.0,
+     "driven_hz": 97.5,
+     "cells": 16646
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 20.1,
+    "cells_before": 19906,
+    "nothing": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 20292
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 101.8,
+     "cells": 20353
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 305.0,
+     "driven_hz": 97.4,
+     "cells": 21406
+    }
+   }
+  },
+  "2": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 105.0,
+     "DNp01": 0.0,
+     "driven_hz": 103.0,
+     "cells": 14205
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 310.0,
+     "driven_hz": 100.2,
+     "cells": 15483
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 1.1,
+    "cells_before": 14649,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 15364
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 103.0,
+     "cells": 15553
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 313.33,
+     "driven_hz": 100.1,
+     "cells": 16478
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 20.0,
+    "cells_before": 19826,
+    "nothing": {
+     "MN9": 3.33,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 20266
+    },
+    "sugar": {
+     "MN9": 1.67,
+     "DNp01": 0.0,
+     "driven_hz": 103.0,
+     "cells": 20278
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 305.0,
+     "driven_hz": 100.1,
+     "cells": 21380
+    }
+   }
+  },
+  "3": {
+   "none": {
+    "background_hz": 0.0,
+    "cells_before": 0,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 0
+    },
+    "sugar": {
+     "MN9": 111.67,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 12959
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 313.33,
+     "driven_hz": 97.0,
+     "cells": 16161
+    }
+   },
+   "all 1 Hz": {
+    "background_hz": 1.1,
+    "cells_before": 14737,
+    "nothing": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 15549
+    },
+    "sugar": {
+     "MN9": 0.0,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 15455
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 305.0,
+     "driven_hz": 97.1,
+     "cells": 16505
+    }
+   },
+   "all 20 Hz": {
+    "background_hz": 20.0,
+    "cells_before": 19251,
+    "nothing": {
+     "MN9": 6.67,
+     "DNp01": 0.0,
+     "driven_hz": null,
+     "cells": 20445
+    },
+    "sugar": {
+     "MN9": 53.33,
+     "DNp01": 0.0,
+     "driven_hz": 102.5,
+     "cells": 20062
+    },
+    "looming": {
+     "MN9": 0.0,
+     "DNp01": 293.33,
+     "driven_hz": 97.0,
+     "cells": 21420
+    }
+   }
+  }
+ }
+}
