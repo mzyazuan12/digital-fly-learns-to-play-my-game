@@ -4,6 +4,8 @@
   .venv/bin/python -m experiment.background_firing where      which sense starts it, and which cells keep it going
   .venv/bin/python -m experiment.background_firing choose     the candidates of the protocol, in order
   .venv/bin/python -m experiment.background_firing refit      round 2: the strength of synapses that tire
+  .venv/bin/python -m experiment.background_firing round3     two wiring facts: candidates E and F
+  .venv/bin/python -m experiment.background_firing round3parts  after the decision: C, and each fact alone on top of it
   .venv/bin/python -m experiment.background_firing left       post hoc: which cells still fire after the senses end
 
 Two parts of this model are not in the published one (Shiu et al. 2024): membrane noise in every
@@ -108,6 +110,10 @@ def where_one(job) -> tuple[str, dict]:
 MEASURED, FLYBRAIN = (0.77, 1006.0), (0.75, 50.0)  # strength left after a spike, recovery ms
 CANDIDATES = {"A": {}, "B": {"depression": MEASURED}, "C": {"depression": FLYBRAIN, "sensory_tire": False},
               "D": {"depression": FLYBRAIN, "adaptation": (2.0, 100.0), "sensory_tire": False}}
+# Round 3. P: sense cells fire at their far end. Q: no chemical excitation from antennal lobe local neurons onto projection neurons.
+CANDIDATES |= {"E": {"P": True, "Q": True}, "F": {**CANDIDATES["C"], "P": True, "Q": True},
+               "C with P": {**CANDIDATES["C"], "P": True}, "C with Q": {**CANDIDATES["C"], "Q": True}}
+ROUND1, ROUND3, SEEDS3, FRESH3, BASELINE3_MS = ("A", "B", "C", "D"), ("E", "F"), (7, 8, 9), (10, 11, 12), 1000
 GAINS_MV, FRESH = (0.39, 0.55, 0.78, 1.10, 1.56), (4, 5, 6)
 BITTER, LOOMING, OTHER_VISUAL = ("LB1a", "LB1b", "LB1c", "LB1d"), ("LC4", "LPLC2"), ("LC10a",)
 
@@ -128,6 +134,17 @@ def apply_candidate(net, g, name: str) -> None:
     net.set_slow_transmitters(slow_cells(g))
     sensory = np.flatnonzero(np.char.find(g.superclass.astype(str), "sensory") >= 0)
     net.set_fatigue(c.get("depression"), c.get("adaptation"), rested=() if c.get("sensory_tire", True) else sensory)
+    net.set_far_end(sensory if c.get("P") else ())
+    if c.get("Q"):
+        net.cut(chemical_lateral_excitation(g))
+
+
+def chemical_lateral_excitation(g) -> np.ndarray:
+    """Edges from excitatory antennal lobe local neurons (ALLN) onto projection neurons (ALPN)."""
+    kind, post = g.cell_class.astype(str), g.post.astype(np.int64)
+    out = [np.arange(g.pre_ptr[c], g.pre_ptr[c + 1]) for c in np.flatnonzero(kind == "ALLN")]
+    edges = np.concatenate(out)
+    return edges[(g.sign[edges] > 0) & (kind[post[edges]] == "ALPN")]
 
 
 def slow_cells(g) -> np.ndarray:
@@ -184,8 +201,8 @@ def reflexes(job) -> dict:
 
     from experiment.walking_command_inhibition import RESTING
 
-    name, seed, *gain = job
-    b, senses = candidate(name, *gain)
+    name, seed, gain, baseline_ms = job
+    b, senses = candidate(name, gain)
     net, sugar, out = b.net, replace(RESTING, mouth=(1.0,)), {}
     _start(net, seed)
     senses.apply(net, RESTING)
@@ -196,12 +213,13 @@ def reflexes(job) -> dict:
         senses.apply(net, sensation)
         idx, poisson, counts = np.flatnonzero(np.isin(b.types, driven)), np.random.default_rng(1000 + seed), np.zeros(net.n)
         assert idx.size or not driven
-        for ms in range(400):
+        measured = baseline_ms if what == "nothing" else 300
+        for ms in range(100 + measured):
             net.v[idx[poisson.random(idx.size) < 0.1]] = net.v_th + 5.0
             c = net.step(1)
             if ms >= 100:
                 counts += c
-        hz = counts / 0.3
+        hz = counts * 1000.0 / measured
         out[what] = {"MN9": round(b.rate(hz, "MN9"), 1), "DNp01": round(b.rate(hz, "DNp01"), 1), "sugar cells": round(float(hz[senses.groups["mouth"]].mean()), 1), "cells": int((hz > 0).sum())}
     return out
 
@@ -228,14 +246,14 @@ def left_one(name: str) -> tuple[str, dict]:
                   "types": [f"{k} {v}/{total[k]}" for k, v in Counter(b.types[on].tolist()).most_common(24)]}
 
 
-def choose(jobs, seeds=SEEDS) -> dict:
+def choose(jobs, seeds=SEEDS, baseline_ms: int = 300, stop: bool = True) -> dict:
     """jobs: (candidate, gain). In order, until one passes."""
     result = {}
     with ProcessPoolExecutor(3) as pool:
         for base, gain in jobs:
             name = base if gain is None else f"{base} at {gain} mV"
             s = pool.submit(settle, base, gain, seeds[0])
-            r = list(pool.map(reflexes, [(base, seed, gain) for seed in seeds]))
+            r = list(pool.map(reflexes, [(base, seed, gain, baseline_ms) for seed in seeds]))
             s, mean = s.result(), lambda what, cell: float(np.mean([x[what][cell] for x in r]))
             verdict = {"S1": s.pop("S1"), "S2": s.pop("S2"), "S3": s.pop("S3"),
                        "S4": all(x["sugar"]["MN9"] > 1.0 and x["nothing"]["MN9"] < 1.0 for x in r),
@@ -247,7 +265,7 @@ def choose(jobs, seeds=SEEDS) -> dict:
                 print("   ", k, v)
             for x in r:
                 print("   ", x, flush=True)
-            if result[name]["pass"]:
+            if result[name]["pass"] and stop:
                 break
     return result
 
@@ -278,7 +296,17 @@ def main(step: str) -> None:
         for k, v in data["left_post_hoc"].items():
             print(k, v)
     elif step == "choose":
-        data["choose"] = choose([(c, None) for c in CANDIDATES])
+        data["choose"] = choose([(c, None) for c in ROUND1])
+    elif step == "round3":
+        data["round3"] = choose([(c, None) for c in ROUND3], SEEDS3, BASELINE3_MS)
+        passed = [c for c in ROUND3 if data["round3"].get(c, {}).get("pass")]
+        if passed:
+            print("\nconfirmation, fresh seeds")
+            data["round3_confirm"] = choose([(passed[0], None)], FRESH3, BASELINE3_MS)
+    elif step == "round3parts":
+        data["round3_left_post_hoc"] = left_one("F")[1]
+        print("F, still firing", data["round3_left_post_hoc"], flush=True)
+        data["round3_parts_after_the_decision"] = choose([("C", None), ("C with P", None), ("C with Q", None)], SEEDS3, BASELINE3_MS, stop=False)
     elif step == "refit":
         data["refit"] = choose([("B", w) for w in GAINS_MV])
         passed = [w for w in GAINS_MV if data["refit"].get(f"B at {w} mV", {}).get("pass")]

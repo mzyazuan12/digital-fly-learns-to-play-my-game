@@ -2240,5 +2240,740 @@
    },
    "pass": false
   }
+ },
+ "round3": {
+  "E": {
+   "settling": {
+    "slow transmitter cells": 547,
+    "resting senses": {
+     "cells": 2155,
+     "above_100hz": 0.0031,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 2012
+    },
+    "food smell": {
+     "cells": 1963,
+     "above_100hz": 0.0031,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 1963
+    },
+    "feet on food": {
+     "cells": 1996,
+     "above_100hz": 0.002,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 2049
+    },
+    "sugar on mouth": {
+     "cells": 1738,
+     "above_100hz": 0.002,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 1889
+    }
+   },
+   "reflexes": {
+    "7": {
+     "nothing": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8632
+     },
+     "sugar": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8315
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8663
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 263.3,
+      "sugar cells": 0.0,
+      "cells": 9221
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 9000
+     }
+    },
+    "8": {
+     "nothing": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8444
+     },
+     "sugar": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8408
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8593
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 266.7,
+      "sugar cells": 0.0,
+      "cells": 9182
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8816
+     }
+    },
+    "9": {
+     "nothing": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8547
+     },
+     "sugar": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8280
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8624
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 253.3,
+      "sugar cells": 0.0,
+      "cells": 9252
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8932
+     }
+    }
+   },
+   "verdict": {
+    "S1": false,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": false,
+    "S6": true
+   },
+   "pass": false
+  },
+  "F": {
+   "settling": {
+    "slow transmitter cells": 547,
+    "resting senses": {
+     "cells": 891,
+     "above_100hz": 0.0017,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 87.5,
+     "cells_after": 658
+    },
+    "food smell": {
+     "cells": 998,
+     "above_100hz": 0.0019,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 120.0,
+     "cells_after": 732
+    },
+    "feet on food": {
+     "cells": 1533,
+     "above_100hz": 0.0012,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 773
+    },
+    "sugar on mouth": {
+     "cells": 723,
+     "above_100hz": 0.0011,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 563
+    }
+   },
+   "reflexes": {
+    "7": {
+     "nothing": {
+      "MN9": 1.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7267
+     },
+     "sugar": {
+      "MN9": 6.7,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7343
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7447
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 185.0,
+      "sugar cells": 0.0,
+      "cells": 7860
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7762
+     }
+    },
+    "8": {
+     "nothing": {
+      "MN9": 1.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7003
+     },
+     "sugar": {
+      "MN9": 6.7,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7426
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7487
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 198.3,
+      "sugar cells": 0.0,
+      "cells": 7744
+     },
+     "LC10a": {
+      "MN9": 3.3,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7688
+     }
+    },
+    "9": {
+     "nothing": {
+      "MN9": 0.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7197
+     },
+     "sugar": {
+      "MN9": 5.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7443
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 7429
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 206.7,
+      "sugar cells": 0.0,
+      "cells": 7915
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7684
+     }
+    }
+   },
+   "verdict": {
+    "S1": false,
+    "S2": true,
+    "S3": true,
+    "S4": false,
+    "S5": true,
+    "S6": true
+   },
+   "pass": false
+  }
+ },
+ "round3_left_post_hoc": {
+  "cells": 698,
+  "mean_hz": 89.8,
+  "still_firing_1_s_later": 689,
+  "types": [
+   "lLN1_bc 30/30",
+   " 18/2194",
+   "lLN2P_b 12/12",
+   "lLN2X12 11/11",
+   "AN09A005 11/11",
+   "Tr flexor MN 11/35",
+   "CB3417 10/10",
+   "lLN2P_c 9/9",
+   "Sternal anterior rotator MN 9/12",
+   "Ti flexor MN 9/37",
+   "Dm17 8/8",
+   "DLMn c-f 8/8",
+   "MeVPMe2 7/10",
+   "lLN2P_a 7/7",
+   "lLN2R_a 6/6",
+   "AN19A018 6/12",
+   "DVMn 1a-c 6/6",
+   "VES022 5/11",
+   "lLN2T_a 5/5",
+   "Li17 5/22",
+   "v2LN34A 5/7",
+   "lLN2F_a 4/4",
+   "lLN2F_b 4/4",
+   "AN27X013 4/4"
+  ]
+ },
+ "round3_parts_after_the_decision": {
+  "C": {
+   "settling": {
+    "slow transmitter cells": 547,
+    "resting senses": {
+     "cells": 2052,
+     "above_100hz": 0.0033,
+     "kenyon_share": 0.007,
+     "DM1_projection_hz": 332.5,
+     "cells_after": 2088
+    },
+    "food smell": {
+     "cells": 2321,
+     "above_100hz": 0.0029,
+     "kenyon_share": 0.01,
+     "DM1_projection_hz": 330.0,
+     "cells_after": 2041
+    },
+    "feet on food": {
+     "cells": 1652,
+     "above_100hz": 0.0015,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 977
+    },
+    "sugar on mouth": {
+     "cells": 967,
+     "above_100hz": 0.001,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 537
+    }
+   },
+   "reflexes": {
+    "7": {
+     "nothing": {
+      "MN9": 0.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7702
+     },
+     "sugar": {
+      "MN9": 11.7,
+      "DNp01": 0.0,
+      "sugar cells": 148.3,
+      "cells": 7650
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 148.7,
+      "cells": 7723
+     },
+     "looming": {
+      "MN9": 1.7,
+      "DNp01": 198.3,
+      "sugar cells": 0.0,
+      "cells": 8025
+     },
+     "LC10a": {
+      "MN9": 1.7,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8029
+     }
+    },
+    "8": {
+     "nothing": {
+      "MN9": 2.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7900
+     },
+     "sugar": {
+      "MN9": 16.7,
+      "DNp01": 0.0,
+      "sugar cells": 148.6,
+      "cells": 7751
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 149.3,
+      "cells": 7663
+     },
+     "looming": {
+      "MN9": 3.3,
+      "DNp01": 198.3,
+      "sugar cells": 0.0,
+      "cells": 7893
+     },
+     "LC10a": {
+      "MN9": 3.3,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8401
+     }
+    },
+    "9": {
+     "nothing": {
+      "MN9": 0.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7806
+     },
+     "sugar": {
+      "MN9": 13.3,
+      "DNp01": 0.0,
+      "sugar cells": 148.2,
+      "cells": 7699
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 149.3,
+      "cells": 7684
+     },
+     "looming": {
+      "MN9": 1.7,
+      "DNp01": 195.0,
+      "sugar cells": 0.0,
+      "cells": 7955
+     },
+     "LC10a": {
+      "MN9": 1.7,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7952
+     }
+    }
+   },
+   "verdict": {
+    "S1": false,
+    "S2": true,
+    "S3": true,
+    "S4": false,
+    "S5": true,
+    "S6": true
+   },
+   "pass": false
+  },
+  "C with P": {
+   "settling": {
+    "slow transmitter cells": 547,
+    "resting senses": {
+     "cells": 2163,
+     "above_100hz": 0.0026,
+     "kenyon_share": 0.006,
+     "DM1_projection_hz": 195.0,
+     "cells_after": 1979
+    },
+    "food smell": {
+     "cells": 2177,
+     "above_100hz": 0.0026,
+     "kenyon_share": 0.007,
+     "DM1_projection_hz": 235.0,
+     "cells_after": 2027
+    },
+    "feet on food": {
+     "cells": 1533,
+     "above_100hz": 0.0012,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 773
+    },
+    "sugar on mouth": {
+     "cells": 723,
+     "above_100hz": 0.0011,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 563
+    }
+   },
+   "reflexes": {
+    "7": {
+     "nothing": {
+      "MN9": 2.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8494
+     },
+     "sugar": {
+      "MN9": 10.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8370
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8540
+     },
+     "looming": {
+      "MN9": 3.3,
+      "DNp01": 200.0,
+      "sugar cells": 0.0,
+      "cells": 8851
+     },
+     "LC10a": {
+      "MN9": 3.3,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8805
+     }
+    },
+    "8": {
+     "nothing": {
+      "MN9": 2.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8459
+     },
+     "sugar": {
+      "MN9": 8.3,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8450
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8564
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 210.0,
+      "sugar cells": 0.0,
+      "cells": 8903
+     },
+     "LC10a": {
+      "MN9": 5.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8794
+     }
+    },
+    "9": {
+     "nothing": {
+      "MN9": 1.5,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8543
+     },
+     "sugar": {
+      "MN9": 15.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8628
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 143.3,
+      "cells": 8526
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 183.3,
+      "sugar cells": 0.0,
+      "cells": 8826
+     },
+     "LC10a": {
+      "MN9": 1.7,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 8814
+     }
+    }
+   },
+   "verdict": {
+    "S1": false,
+    "S2": true,
+    "S3": true,
+    "S4": false,
+    "S5": true,
+    "S6": true
+   },
+   "pass": false
+  },
+  "C with Q": {
+   "settling": {
+    "slow transmitter cells": 547,
+    "resting senses": {
+     "cells": 1237,
+     "above_100hz": 0.0021,
+     "kenyon_share": 0.002,
+     "DM1_projection_hz": 312.5,
+     "cells_after": 836
+    },
+    "food smell": {
+     "cells": 1236,
+     "above_100hz": 0.0024,
+     "kenyon_share": 0.004,
+     "DM1_projection_hz": 332.5,
+     "cells_after": 904
+    },
+    "feet on food": {
+     "cells": 1652,
+     "above_100hz": 0.0015,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 977
+    },
+    "sugar on mouth": {
+     "cells": 967,
+     "above_100hz": 0.001,
+     "kenyon_share": 0.0,
+     "DM1_projection_hz": 0.0,
+     "cells_after": 635
+    }
+   },
+   "reflexes": {
+    "7": {
+     "nothing": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 6564
+     },
+     "sugar": {
+      "MN9": 6.7,
+      "DNp01": 0.0,
+      "sugar cells": 148.4,
+      "cells": 6725
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 148.8,
+      "cells": 6962
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 188.3,
+      "sugar cells": 0.0,
+      "cells": 6943
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7422
+     }
+    },
+    "8": {
+     "nothing": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 6545
+     },
+     "sugar": {
+      "MN9": 10.0,
+      "DNp01": 0.0,
+      "sugar cells": 148.5,
+      "cells": 6666
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 149.0,
+      "cells": 6712
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 186.7,
+      "sugar cells": 0.0,
+      "cells": 6867
+     },
+     "LC10a": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7006
+     }
+    },
+    "9": {
+     "nothing": {
+      "MN9": 1.0,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 6546
+     },
+     "sugar": {
+      "MN9": 10.0,
+      "DNp01": 0.0,
+      "sugar cells": 149.2,
+      "cells": 6737
+     },
+     "sugar and bitter": {
+      "MN9": 0.0,
+      "DNp01": 0.0,
+      "sugar cells": 148.6,
+      "cells": 6893
+     },
+     "looming": {
+      "MN9": 0.0,
+      "DNp01": 188.3,
+      "sugar cells": 0.0,
+      "cells": 6966
+     },
+     "LC10a": {
+      "MN9": 1.7,
+      "DNp01": 0.0,
+      "sugar cells": 0.0,
+      "cells": 7027
+     }
+    }
+   },
+   "verdict": {
+    "S1": false,
+    "S2": true,
+    "S3": true,
+    "S4": false,
+    "S5": true,
+    "S6": true
+   },
+   "pass": false
+  }
  }
 }
