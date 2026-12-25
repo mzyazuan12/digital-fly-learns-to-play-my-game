@@ -14,8 +14,7 @@ Nothing it does is scripted to look alive, and what does not work yet is written
 [![Tested on macOS with Apple silicon](https://img.shields.io/badge/tested%20on-macOS%20Apple%20silicon-white?style=flat-square)](#good-to-know)
 
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-000000?style=for-the-badge" height="40"></a>
-<a href="docs/papers/paper1_neural_foundation.md"><img alt="Read paper 1" src="https://img.shields.io/badge/Read%20paper%201-444444?style=for-the-badge" height="40"></a>
-<a href="docs/background_firing_protocol.md"><img alt="Latest results" src="https://img.shields.io/badge/Latest%20results-777777?style=for-the-badge" height="40"></a>
+<a href="docs/papers/paper3/paper3.pdf"><img alt="Read the paper" src="https://img.shields.io/badge/Read%20the%20paper-444444?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -78,8 +77,8 @@ Then wake the fly. On a Mac you can double-click `Fly Home.command` instead.
 |---|---|
 | Does the published walking rhythm of the nerve cord hold up here? | **Yes.** 11.5 Hz in 1,024 of 1,024 networks ([paper 1](docs/papers/paper1_neural_foundation.md)) |
 | Do leg senses alone turn that rhythm into coordinated steps? | **No**, in three attempts ([2B](docs/papers/paper2_stage2B.md), [2B-κ](docs/papers/paper2_stage2Bk.md), [2M](docs/papers/paper2_stage2M.md)) |
-| Does sugar on the mouth reach the mouth's motor neuron? | **Only in a quiet brain.** Not in the living fly ([mouth taste](docs/mouth_taste_protocol.md)) |
-| Why not? | With its senses on, about 10,000 cells keep each other firing. No fix has passed yet ([runaway firing](docs/background_firing_protocol.md)) |
+| Does sugar on the mouth reach the mouth's motor neuron? | **Only in a silent brain.** It fails once other senses are on, in the published model too ([paper 3](docs/papers/paper3/paper3.pdf)) |
+| Why not? | With its senses on, 10,000 or more cells keep each other firing. No fix has passed yet ([runaway firing](docs/background_firing_protocol.md)) |
 
 Since December 2026 each test has its rules written and saved here before it runs, and results
 that fail are kept.
