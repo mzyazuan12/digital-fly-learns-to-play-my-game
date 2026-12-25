@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Virtual Drosophila"
+type: software
+authors:
+  - family-names: "Tariq"
+    given-names: "M. Zayan"
+    affiliation: "Texas A&M University"
+repository-code: "https://github.com/mzyazuan12/digital-fly-learns-to-play-my-game"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A simulated fly's sugar reflex fails once the rest of its brain is active"
+  authors:
+    - family-names: "Tariq"
+      given-names: "M. Zayan"
+      affiliation: "Texas A&M University"
+  year: 2026
+  date-published: 2026-12-24
+  doi: "10.5281/zenodo.25620100"
+  publisher:
+    name: "Zenodo"
