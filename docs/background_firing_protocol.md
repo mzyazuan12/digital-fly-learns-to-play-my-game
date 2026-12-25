@@ -176,3 +176,35 @@ rate below 1 Hz except zero could be seen. The limit stays at 1 Hz.
 - If neither passes, the home stays as it is.
 - P and Q are also run alone on top of C, after the decision, to see which one matters. That
   cannot change the decision.
+
+# Results, round 3 (24 December 2026)
+
+**Neither candidate passed, so the fly's home was not changed** and L1 and L2 were not run. F is the
+closest so far. It fails two limits narrowly.
+
+| Seeds 7–9 | E | F | Limit |
+|---|---|---|---|
+| Cells still firing after resting senses (S1) | 2,012 | 658 | < 500 |
+| after food smell, feet on food, sugar (S1) | 1,963, 2,049, 1,889 | 732, 773, 563 | < 500 |
+| Food smell, DM1 projection neurons (S3) | 0 Hz | 120 Hz | > 5 Hz |
+| Sugar, MN9 (S4) | 0, 0, 0 Hz | 6.7, 6.7, 5.0 Hz | > 1 Hz |
+| No sugar, MN9 (S4) | 0, 0, 0 Hz | 1.5, 1.5, 0.5 Hz | < 1 Hz |
+| Sugar and bitter, MN9 (S5) | 0, 0, 0 Hz | 0, 0, 0 Hz | below sugar |
+| Looming, DNp01 (S6) | 261 Hz | 197 Hz | > 1 Hz |
+
+## Which fact mattered (run after the decision)
+
+| Seeds 7–9 | Cells still firing after resting senses | Sugar, MN9 | No sugar, MN9 | Sugar and bitter, MN9 |
+|---|---:|---|---|---|
+| C | 2,088 | 11.7, 16.7, 13.3 Hz | 0.5, 2.5, 0.5 Hz | 0, 0, 0 Hz |
+| C + P | 1,979 | 10.0, 8.3, 15.0 Hz | 2.5, 2.0, 1.5 Hz | 0, 0, 0 Hz |
+| C + Q | 836 | 6.7, 10.0, 10.0 Hz | 0, 0, 1.0 Hz | 0, 0, 0 Hz |
+| F = C + P + Q | 658 | 6.7, 6.7, 5.0 Hz | 1.5, 1.5, 0.5 Hz | 0, 0, 0 Hz |
+
+- Q does most of the work: the chemical excitation of projection neurons, which the recordings speak
+  against, held up most of what C left firing.
+- With C and everything built on it, sugar drives MN9 in a brain that has its senses on, and bitter
+  blocks it, in every seed tried (1–3 and 7–9). The published model does not do this here. C's
+  tiring numbers still have no stated source, so this is a lead and not a result about real flies.
+- What F leaves firing (post hoc): all 30 lLN1_bc cells and other local neurons of the antennal
+  lobe, which excite each other, and motor neurons of the nerve cord.

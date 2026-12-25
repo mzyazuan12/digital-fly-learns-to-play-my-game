@@ -109,11 +109,15 @@ without the limit, is silent with it.
   complex with octopamine cells.
 - **Slow transmitters act as fast ones.** Dopamine, octopamine and serotonin work mainly through slow
   receptors. Here each of their synapses excites within 2 ms.
+- **Sense cells take orders from the brain.** Synapses on their endings act on the whole cell, so the
+  brain can make them fire. In a fly their spikes start in the antenna, mouth, eye or leg.
+- **Lateral excitation in the antennal lobe is chemical here.** Recordings say it is electrical.
 
-None of these is fixed. Four fixes and five synaptic strengths were
-[tested against rules written first](docs/background_firing_protocol.md) and none passed. Synapses
+None of these is fixed in the fly's home. Six fixes and five synaptic strengths were
+[tested against rules written first](docs/background_firing_protocol.md) and none passed. The
+closest corrects the last three points and lets synapses tire. Synapses
 that tire as measured at one fly synapse end the runaway firing but also the sugar reflex.
-`MixedDynamicsNetwork.set_fatigue` and `set_slow_transmitters` stay available, off by default.
+`set_fatigue`, `set_slow_transmitters`, `set_far_end` and `cut` in `MixedDynamicsNetwork` stay available, off by default.
 
 ### A tuning that did not hold
 
