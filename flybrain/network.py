@@ -107,6 +107,8 @@ class MixedDynamicsNetwork:
         self.weight = np.empty(connectome.n_edges, dtype=np.float32)
         # Off by default, as in the published model. See set_fatigue and set_slow_transmitters.
         self.no_fast_output = np.empty(0, dtype=np.int64)
+        self.cut_synapses = np.empty(0, dtype=np.int64)  # edges that pass no current, see cut
+        self.far_end = np.zeros(n, dtype=bool)  # cells whose spikes start away from their synapses, see set_far_end
         self.depression: tuple[float, float] | None = None
         self.adaptation: tuple[float, float] | None = None
         self.tires = np.ones(n, dtype=bool)
@@ -208,6 +210,7 @@ class MixedDynamicsNetwork:
             self.weight[part] = weight
         for c in self.no_fast_output:
             self.weight[self.ptr[c]:self.ptr[c + 1]] = 0.0
+        self.weight[self.cut_synapses] = 0.0
 
     def reset(self, clear_plasticity: bool = False) -> None:
         p = self.params
@@ -364,16 +367,18 @@ class MixedDynamicsNetwork:
             self.queue[(self.cursor + self.delay_slots) % self.queue_len].extend(
                 spiked.tolist()
             )
+            if self._scaled_release:
+                # Read when the spike arrives. A cell cannot fire again before that: delay <= refractory time.
+                self.release_sent[spiked] = self.release_left[spiked] * self._ending_open(spiked)
             self.v[spiked] = self.v_rest
-            self.g_spike[spiked] = 0
-            self.g_graded[spiked] = 0
-            self.g_spike_inh[spiked] = 0
-            self.g_graded_inh[spiked] = 0
             self.g[spiked] = 0
+            near = spiked[~self.far_end[spiked]]  # a spike does not clear what acts on a distant ending
+            self.g_spike[near] = 0
+            self.g_graded[near] = 0
+            self.g_spike_inh[near] = 0
+            self.g_graded_inh[near] = 0
             self.refractory[spiked] = self.ref_steps
             if self.depression is not None:
-                # Read when the spike arrives. A cell cannot fire again before that: delay < refractory time.
-                self.release_sent[spiked] = self.release_left[spiked]
                 tiring = spiked[self.tires[spiked]]
                 self.release_left[tiring] *= np.float32(self.depression[0])
             if self.adaptation is not None:
@@ -408,11 +413,22 @@ class MixedDynamicsNetwork:
         to_mv = self.coupling / self.one_minus_av
         exc = (self.g_spike + self.g_graded)[integrable] * to_mv
         inh = (self.g_spike_inh + self.g_graded_inh)[integrable] * to_mv
+        if self.far_end.any():
+            distant = self.far_end[integrable]
+            exc[distant], inh[distant] = 0.0, 0.0
         e_inh = np.float32(p.e_inh)
         x = -inh / (self.v_rest - e_inh)
         total = np.float32(1.0) + x
         v_inf = (self.v_rest + drive[integrable] + exc + x * e_inh) / total
         self.v[integrable] = v_inf + (self.v[integrable] - v_inf) * np.exp(np.float32(-p.dt / p.tau_m) * total)
+
+    def _ending_open(self, cells: np.ndarray) -> np.ndarray:
+        """Share of release that inhibition on a distant ending leaves: 1 / (1 + conductance over leak). 1 for other cells."""
+        if not self.far_end.any():
+            return np.ones(cells.size, dtype=np.float32)
+        inh = (self.g_spike_inh + self.g_graded_inh)[cells] * (self.coupling / self.one_minus_av)
+        x = -inh / (self.v_rest - np.float32(self.params.e_inh))
+        return np.where(self.far_end[cells], np.float32(1.0) / (np.float32(1.0) + x), np.float32(1.0))
 
     def _deliver(self, presynaptic: list[int]) -> None:
         g = self.g_spike
@@ -423,8 +439,8 @@ class MixedDynamicsNetwork:
         silent = self.silent
         if self.use_kernels:
             cells = np.asarray(presynaptic, dtype=np.int64)
-            blocked = (refractory != 0) | silent
-            if self.depression is not None:
+            blocked = ((refractory != 0) & ~self.far_end) | silent
+            if self._scaled_release:
                 g_inh = g if self.params.e_inh is None else self.g_spike_inh
                 kernels.deliver_spikes_scaled(cells, self.release_sent[cells], ptr, post, weight, blocked, silent, g, g_inh)
             elif self.params.e_inh is None:
@@ -441,9 +457,9 @@ class MixedDynamicsNetwork:
                 continue
             targets = post[start:end]
             w = weight[start:end]
-            if self.depression is not None:
+            if self._scaled_release:
                 w = w * self.release_sent[i]
-            live = (refractory[targets] == 0) & (~silent[targets])
+            live = ((refractory[targets] == 0) | self.far_end[targets]) & (~silent[targets])
             if np.any(live):
                 self._add_inputs(g, self.g_spike_inh, targets[live], w[live])
 
@@ -525,6 +541,27 @@ class MixedDynamicsNetwork:
         """Cells whose transmitter acts through slow receptors: their synapses pass no fast current."""
         self.no_fast_output = np.unique(np.asarray(cells, dtype=np.int64))
         self._rebuild_weights()
+
+    def cut(self, edges) -> None:
+        """Synapses that pass no current, by position in the edge list. Replaces any earlier cut."""
+        self.cut_synapses = np.unique(np.asarray(edges, dtype=np.int64))
+        self._rebuild_weights()
+
+    def set_far_end(self, cells) -> None:
+        """Cells whose spikes start far from their synapses, as in sense cells.
+
+        Synapses onto them do not move their membrane. Inhibition turns down what each spike releases.
+        """
+        if self.params.e_inh is None and np.size(cells):
+            raise ValueError("needs inhibition as a conductance; set e_inh first")
+        if self.delay_slots > self.ref_steps:
+            raise ValueError("a cell could fire again before its last spike has arrived")
+        self.far_end.fill(False)
+        self.far_end[np.asarray(cells, dtype=np.int64)] = True
+
+    @property
+    def _scaled_release(self) -> bool:
+        return self.depression is not None or bool(self.far_end.any())
 
     def set_fatigue(self, depression: tuple[float, float] | None = None, adaptation: tuple[float, float] | None = None, rested=()) -> None:
         """Let synapses and cells tire. Applies to spikes, not to graded release.
