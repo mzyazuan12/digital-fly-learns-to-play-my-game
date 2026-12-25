@@ -136,3 +136,43 @@ With stronger synapses MN9 fires without sugar as much as with it, and the storm
   dopamine, octopamine and serotonin as fast excitation.
 - What stays active under milder tiring (C) is mostly the antennal lobe: all 30 lLN1_bc cells, other
   local neurons and projection neurons (post hoc). That loop is the next thing to look at.
+
+# Round 3: two wiring facts about the smell centre and the senses
+
+Written on 24 December 2026, after rounds 1 and 2 and before any run below.
+
+## The two facts
+
+- **P. Sense cells fire at their far end.** Their spikes start in the antenna, mouth, eye or leg. The
+  synapses they receive in the brain and nerve cord sit on their endings, where inhibition turns down
+  what they release ([Olsen and Wilson 2008](https://doi.org/10.1038/nature06864) for smell). In this
+  model those synapses act on the cell itself, so the brain can make a sense cell fire with nothing to sense.
+  With P, synapses onto sense cells no longer move their membrane. Inhibition scales
+  what each spike releases by 1 / (1 + x), where x is the inhibitory conductance over the leak, exactly
+  as the model already computes it for every other cell. Excitation of the ending does nothing.
+- **Q. Lateral excitation in the antennal lobe is electrical.** "Lateral excitation is mediated by
+  electrical synapses from eLNs onto PNs", and it survives blocking chemical transmission
+  ([Yaksi and Wilson 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2954501), abstract). With Q, the
+  chemical synapses from excitatory local neurons (class ALLN) onto projection neurons (class
+  ALPN) pass no current. The electrical ones are not in the connectome and are not added.
+
+Neither has a free number. The full texts could not be read, only the abstracts and summaries, so no
+measured size of the inhibition is used.
+
+## Candidates, in this order
+
+- **E:** A + P + Q. No tiring.
+- **F:** C + P + Q. C was the closest in round 1: it kept the reflexes, and what stayed active was
+  mostly the antennal lobe. Its tiring values have no stated source.
+
+## Rule
+
+S1–S6 as before, with one change made because of rounds 1 and 2: MN9 without sugar is measured over
+1,000 ms instead of 300 ms. MN9 is two cells, so in 300 ms a single stray spike already reads 1.7 Hz and no
+rate below 1 Hz except zero could be seen. The limit stays at 1 Hz.
+
+- Fresh seeds: S1–S3 with seed 7, S4–S6 with seeds 7–9. The first candidate to pass is repeated
+  with seeds 10–12. Only if it passes both times does it go into the home, and L1 and L2 are run once.
+- If neither passes, the home stays as it is.
+- P and Q are also run alone on top of C, after the decision, to see which one matters. That
+  cannot change the decision.
