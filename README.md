@@ -9,6 +9,7 @@
 Every connection between its 166,700 neurons comes from a map of a real male fruit fly.<br />
 Nothing it does is scripted to look alive, and what does not work yet is written down.
 
+[![DOI 10.5281/zenodo.25620100](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25620100-white?style=flat-square)](https://doi.org/10.5281/zenodo.25620100)
 [![MIT license](https://img.shields.io/badge/license-MIT-white?style=flat-square)](LICENSE)
 [![Python 3.11 or newer](https://img.shields.io/badge/python-3.11%2B-white?style=flat-square)](pyproject.toml)
 [![Tested on macOS with Apple silicon](https://img.shields.io/badge/tested%20on-macOS%20Apple%20silicon-white?style=flat-square)](#good-to-know)
@@ -108,6 +109,13 @@ The fly's home runs only on your computer and sends nothing anywhere. An older e
 
 Two tests in `tests/test_proprio_transduction.py` are known to fail. Commands, file layout and
 background are in the [technical notes](docs/technical-notes.md).
+
+## Cite the paper
+
+> M. Zayan Tariq. *A simulated fly's sugar reflex fails once the rest of its brain is active.*
+> Preprint, Zenodo, 2026. [doi.org/10.5281/zenodo.25620100](https://doi.org/10.5281/zenodo.25620100)
+
+The paper is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It has not been peer reviewed.
 
 ## Licence
 
