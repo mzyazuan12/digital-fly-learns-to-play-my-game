@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Virtual Drosophila logo: a white fruit fly seen from above on a black disc">
+  <circle cx="200" cy="200" r="196" fill="#000" stroke="#8a8a8a" stroke-width="4"/>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M172 150 L132 128 L112 88 M228 150 L268 128 L288 88"/>
+    <path d="M168 172 L112 176 L72 158 M232 172 L288 176 L328 158"/>
+    <path d="M174 194 L128 226 L104 276 M226 194 L272 226 L296 276"/>
+    <path d="M190 88 L180 66 M210 88 L220 66" stroke-width="5"/>
+  </g>
+  <g fill="#fff">
+    <path d="M200 134 C224 134 236 150 236 170 C236 192 220 206 200 206 C180 206 164 192 164 170 C164 150 176 134 200 134 Z"/>
+    <path d="M200 212 C222 212 232 230 230 256 C228 288 212 316 200 322 C188 316 172 288 170 256 C168 230 178 212 200 212 Z"/>
+    <ellipse cx="200" cy="112" rx="25" ry="20"/>
+    <ellipse cx="174" cy="110" rx="13" ry="18"/>
+    <ellipse cx="226" cy="110" rx="13" ry="18"/>
+  </g>
+  <g fill="#fff" fill-opacity=".34" stroke="#fff" stroke-width="4">
+    <path d="M178 186 C150 206 120 270 134 326 C140 346 160 342 168 322 C182 288 190 232 188 192 Z"/>
+    <path d="M222 186 C250 206 280 270 266 326 C260 346 240 342 232 322 C218 288 210 232 212 192 Z"/>
+  </g>
+  <g stroke="#000" stroke-width="5" stroke-linecap="round"><path d="M178 240 H222 M177 262 H223 M181 284 H219"/></g>
+</svg>
