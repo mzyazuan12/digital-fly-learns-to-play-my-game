@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A simulated fly's sugar reflex fails once the rest of its brain is active},pdfauthor={Zayan}}
+\setlength{\parskip}{0.35em}
+\newcommand{\repo}{https://github.com/mzyazuan12/digital-fly-learns-to-play-my-game}
+
+\title{\textbf{A simulated fly's sugar reflex fails\\once the rest of its brain is active}}
+\author{Zayan\\[2pt]\small\url{https://github.com/mzyazuan12}}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Spiking models built from the fly connectome reproduce several reflexes. The best known is feeding, where
+sugar-sensing cells drive MN9, a motor neuron that extends the mouthparts. These tests start from a brain in which no
+other cell fires. We ran the published equations on the male \textit{Drosophila} connectome (166,700 neurons) and asked what
+happens when other senses are active too. In a silent brain, sugar drove MN9 at 60 to 107~Hz in five of five
+runs. With light, smell, touch and joint receptors firing at only 1~Hz, it reached at most 1.7~Hz, no more
+than chance firing without sugar. The background tips the network into a state where about 14,000 cells
+keep each other firing, and the state outlasts the input that caused it. A visual escape pathway kept working throughout.
+Limited inhibition, tiring synapses, corrected wiring and stronger synapses did not give us a model that both calms down and
+keeps the reflex. A reflex shown in a silent network may therefore say little about the same network inside a
+behaving animal, and we suggest testing connectome models with background input on.
+\end{abstract}
+
+\section{Introduction}
+
+A wiring diagram of a whole brain invites an obvious experiment: give every neuron the same simple dynamics, stimulate one
+group of cells and see where the activity goes. \citet{shiu2024} did this for the adult fruit fly. Their leaky
+integrate-and-fire model has one free parameter, the strength of a synapse, and they tested its predictions about feeding and grooming
+in real flies. Sugar receptors drive MN9 in the model, and bitter receptors suppress it.
+
+The authors are open about a simplification. In their words, ``the baseline firing of each neuron in our model is 0~Hz.'' That
+suits a question about a single pathway. It is a poor description of a fly, which sees and smells and feels its legs
+while it tastes.
+
+We ran into the problem while putting such a brain into a simulated body~\cite{wangchen2024}. A drop of sugar on the mouth
+made the taste cells fire, and MN9 stayed silent. Our model had changed several things, so the fault could have been ours.
+This paper goes back to the published equations and asks two questions. Does the sugar reflex survive when other senses are
+active? If it does not, which changes bring it back?
+
+\section{Methods}
+
+\paragraph{Connectome.} We used the male central nervous system connectome, MaleCNS v1.0~\cite{berg2026}, which covers the brain and
+the nerve cord: 166,700 neurons, 25.6 million connections and 124 million synapses. Acetylcholine is excitatory;
+GABA, glutamate and histamine are inhibitory. Cells whose transmitter is unclear count as
+excitatory.
+
+\paragraph{Neuron model.} Every cell follows the equations of \citet{shiu2024},
+\begin{equation}
+\tau_m \frac{dv}{dt} = v_0 - v + g, \qquad \tau_g \frac{dg}{dt} = -g ,
+\end{equation}
+with $v_0=-52$~mV, threshold $-45$~mV, $\tau_m=20$~ms, $\tau_g=5$~ms, a refractory period of 2.2~ms and a delay of 1.8~ms. A
+presynaptic spike changes $g$ by 0.275~mV per synapse. There is no noise. We integrated with a 1~ms step and repeated the key comparison
+at 0.1~ms, the step of the published code. Each run starts with membranes scattered around rest (s.d.\ 1.5~mV). Unlike the
+published code, ours keeps the refractory period of stimulated cells.
+
+\paragraph{Stimuli.} All input is given as Poisson spikes. The background consists of 3,377 photoreceptors (R1--R6), 232 receptors
+for food odours, 1,902 leg bristle cells and 503 leg joint cells. We drove them together at 0, 1, 5 or 20~Hz, and one sense at a time
+at 20~Hz. After 800~ms the run splits into three branches with identical background: no addition, sugar cells at 100~Hz (34 cells of types LB3b
+and LB3c), or looming-sensitive visual cells at 100~Hz (311 cells of types LC4 and LPLC2). We measured firing from 100 to 400~ms after
+the split in MN9 and in DNp01, the giant fibre that triggers escape. Both types have two cells, so one spike in
+the window reads as 1.7~Hz.
+
+\paragraph{Rules fixed in advance.} The protocol for the main test was committed to the project's public repository before the runs, though
+not to a formal registry. It predicted that (1) sugar drives MN9 above 1~Hz in at least four of five silent runs, (2) with all senses at
+20~Hz the rise caused by sugar falls below 10\% of the rise in silence, and (3) looming still drives DNp01. The
+checks in Sections~\ref{sec:state} and~\ref{sec:robust} were added after seeing results and are descriptive.
+
+\section{Results}
+
+\subsection{The reflex works in silence and fails with the senses on}
+
+All three predictions held (Figure~\ref{fig:reflex}). In a silent brain, sugar drove MN9 at 60 to 107~Hz (mean 86~Hz) and MN9 never
+fired without it. With all four senses at 20~Hz, sugar changed MN9 by $-0.7$~Hz on average. A
+background of 1~Hz was enough to remove the response: MN9 fired at 0 to 1.7~Hz with sugar and at 0 to 3.3~Hz without.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{fig1_reflex.pdf}
+\caption{Top: firing of the feeding motor neuron MN9 with sugar (filled) and without (open) for each background. Every circle is one
+run, five per condition. Bottom: mean number of cells firing in the 200~ms before sugar arrives.}
+\label{fig:reflex}
+\end{figure}
+
+Looming cells drove DNp01 at 292 to 322~Hz under every background, so the network does not lose all of its reflexes.
+
+The senses differ. Light alone left the sugar response untouched, but it is a weak test. Photoreceptors are inhibitory, and in this silent
+network no cell beyond them fired. Smell alone removed the response. Touch
+and joint input gave mixed results. With touch, MN9 stayed below 2~Hz in three runs, and in the other two it
+fired at 113 to 115~Hz with no sugar at all. With joint input, sugar raised MN9 to 43~Hz in two runs and to 5~Hz or less in
+three.
+
+\subsection{The brain gets stuck in an active state}
+\label{sec:state}
+
+The backgrounds that remove the reflex share a side effect. They set off activity that sustains itself. After 200~ms of input from all
+senses, about 14,000 non-sensory cells were firing, and just as many were still firing 600~ms after the input had ended
+(Figure~\ref{fig:course}a). Sugar given at that point had no effect: MN9 averaged 1.7~Hz with and without it. After
+light, which never set off this activity, sugar drove MN9 at 62 to 107~Hz.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_course.pdf}
+\caption{(a) Non-sensory cells firing in 50~ms bins, before, during and after 200~ms of input at 20~Hz. (b) Sugar given to
+a silent brain for 400~ms: MN9 (black) and the number of cells firing in 100~ms bins (grey). Five runs each.}
+\label{fig:course}
+\end{figure}
+
+Sugar causes the same state (Figure~\ref{fig:course}b). In a silent brain, MN9 fires strongly at first, weakens in three of five runs while
+the sugar is still on, and all but stops within 200~ms of its removal. Some 16,000 cells go on firing. One taste of sugar thus leaves
+the brain in the kind of state in which, after other input, sugar no longer worked.
+
+To locate the loops we used a variant of the model described in Section~\ref{sec:fixes}. After food odour, the strongest
+excitation came from Kenyon cells and from lLN1\_bc, a type of local neuron in the antennal lobe. After touch, joint or sugar input it came from the
+compass neurons of the central complex and from octopamine cells. \citet{goel} reports, in a manuscript that has not been peer reviewed, that 30 lLN1\_bc cells
+drive runaway activity in a model of the female brain.
+
+\subsection{A finer time step and strong connections only}
+\label{sec:robust}
+
+At a 0.1~ms step (one run), sugar drove MN9 at 82~Hz in silence and at 0~Hz with all senses at 20~Hz. Dropping every connection
+of fewer than five synapses gave 78 to 112~Hz in silence and 0~Hz in all three runs with a 1~Hz background. At 20~Hz, sugar failed in two
+runs and drove MN9 at 53~Hz in the third.
+
+\subsection{Six repairs, none sufficient}
+\label{sec:fixes}
+
+We then tried to repair the model by adding biology it lacks. These tests used a variant in which inhibition saturates 11~mV below
+rest and the 13,161 intrinsic neurons of the nerve cord release transmitter in a graded way. The senses were driven by steady currents
+that stand for a fly at rest.
+
+Every repair removes the fast effect of dopamine, octopamine and serotonin, which act mainly through slower G protein-coupled
+receptors~\cite{brody2000}. Repair~A does nothing else. B adds synaptic depression as measured at the fly's olfactory receptor synapse, where each
+spike leaves 0.77 of the strength and recovery takes about 1~s~\cite{nagel2015}. C uses a milder depression (0.75, 50~ms) from another
+simulation project~\cite{flybrain}, which gives no source for the values. D adds spike-frequency adaptation to C. E and F add two
+corrections to A and C. Synapses onto the endings of sensory cells can only reduce what they release, as shown for
+smell~\cite{olsen2008}, and excitatory local neurons in the antennal lobe no longer excite projection neurons
+chemically, since recordings show those contacts to be electrical~\cite{yaksi2010}.
+
+A repair passed if fewer than 500 cells kept firing after the senses stopped and if sugar drove MN9 above 1~Hz in each of three runs while MN9 stayed
+below 1~Hz without sugar. It also had to pass checks on bitter taste, looming and smell. The limits were set before the runs. For E and
+F we lengthened the no-sugar measurement from 300~ms to 1~s, because a single spike in 300~ms already exceeds the limit.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Six repairs. Cells: number still firing 300 to 500~ms after resting senses stop. MN9: rate in Hz in three runs.}
+\label{tab:fixes}
+\begin{tabular}{llrlll}
+\toprule
+ & Repair & Cells & Sugar & No sugar & Sugar and bitter \\
+\midrule
+A & Slow transmitters & 5,999 & 10.0, 15.0, 0 & 0, 0, 0 & 0, 0, 0 \\
+B & A + measured depression & 317 & 0, 1.7, 0 & 1.7, 0, 0 & 1.7, 0, 0 \\
+C & A + mild depression & 2,198 & 11.7, 13.3, 16.7 & 0, 0, 1.7 & 0, 0, 1.7 \\
+D & C + adaptation & 2,203 & 6.7, 8.3, 6.7 & 1.7, 3.3, 3.3 & 0, 0, 0 \\
+E & A + wiring corrections & 2,012 & 0, 0, 0 & 0, 0, 0 & 0, 0, 0 \\
+F & C + wiring corrections & 658 & 6.7, 6.7, 5.0 & 1.5, 1.5, 0.5 & 0, 0, 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None passed (Table~\ref{tab:fixes}, Figure~\ref{fig:fixes}). Measured depression calmed the brain and took the sugar reflex with
+it. Raising synaptic strength in five steps from 0.39 to 1.56~mV did not bring the reflex back; at higher values MN9 fired
+at least as much without sugar as with it. F came closest. Sugar drove MN9 in all three runs and bitter blocked it, but 658 cells kept
+firing and MN9 fired slightly too often without sugar.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig3_fixes.pdf}
+\caption{Calmness against reflex strength for repairs A to F (filled) and for repair B at higher synaptic strength (open, mV per synapse). A
+working model would sit in the shaded area, clearly above zero.}
+\label{fig:fixes}
+\end{figure}
+
+\section{Discussion}
+
+The published model answers the question it was built for, and we reproduce its feeding result. Our finding concerns the conditions of
+the test. On this connectome sugar works when it arrives in a silent brain, and a trickle of ordinary sensory
+input is enough to end that silence.
+
+This matters most for people who put connectome models into simulated bodies, because a body supplies constant input. A useful habit
+would be to repeat each reflex test with the other senses on, and to check that activity stops when the input does. Both checks are cheap. Our main
+experiment takes a few minutes on a laptop.
+
+The failed repairs narrow down what is missing. Tiring synapses can stop the runaway, so some limit on recurrent excitation is
+probably needed. One synapse's measured depression cannot simply be copied to all the others. The gain from correcting the antennal lobe suggests that part of the
+runaway comes from connections given the wrong physiology, and those can be fixed one cell type at a time.
+
+\paragraph{Limitations.} We used the male connectome, while the original work used the female FlyWire brain. We did not run the
+authors' own code, so our result shows a property of their equations on this wiring. Main conditions had five runs and most of the others three. The background rates are our choice; we do not know the true resting rates of these receptors. That LB3b and LB3c
+sense sugar is a prediction from their wiring. Cells with unclear transmitters are treated as excitatory, which may favour
+runaway activity. The model has no gap junctions. We tested feeding and escape only.
+
+\section*{Data and code}
+
+Code, protocols, raw results and the script that draws the figures are at \url{\repo}. The main test is \path{experiment/busy_brain.py}, its protocol
+is \path{docs/busy_brain_protocol.md} and its results are in \path{data/busy_brain.json}. The repairs are in
+\path{docs/background_firing_protocol.md}. The connectome can be downloaded from \url{https://male-cns.janelia.org/download/}.
+
+\begin{thebibliography}{9}
+\bibitem[Berg et~al.(2026)]{berg2026} S.~Berg, I.~R. Beckett, M.~Costa, et~al. Sexual dimorphism in the complete \textit{Drosophila} male central nervous system connectome. \textit{Cell}, 189(18):5504--5526, 2026. \href{https://doi.org/10.1016/j.cell.2026.08.015}{doi:10.1016/j.cell.2026.08.015}.
+\bibitem[Brody and Cravchik(2000)]{brody2000} T.~Brody and A.~Cravchik. \textit{Drosophila melanogaster} G protein-coupled receptors. \textit{Journal of Cell Biology}, 150(2):F83--F88, 2000. \href{https://doi.org/10.1083/jcb.150.2.f83}{doi:10.1083/jcb.150.2.f83}.
+\bibitem[flybrain(2026)]{flybrain} dnz-c. flybrain. Software, accessed December 2026. \url{https://github.com/dnz-c/flybrain}.
+\bibitem[Goel()]{goel} D.~Goel. Thirty neurons drive runaway activity in a simulated fruit-fly brain. Manuscript, Zenodo. \href{https://doi.org/10.5281/zenodo.25367781}{doi:10.5281/zenodo.25367781}.
+\bibitem[Nagel et~al.(2015)]{nagel2015} K.~I. Nagel, E.~J. Hong, and R.~I. Wilson. Synaptic and circuit mechanisms promoting broadband transmission of olfactory stimulus dynamics. \textit{Nature Neuroscience}, 18(1):56--65, 2015. \href{https://doi.org/10.1038/nn.3895}{doi:10.1038/nn.3895}.
+\bibitem[Olsen and Wilson(2008)]{olsen2008} S.~R. Olsen and R.~I. Wilson. Lateral presynaptic inhibition mediates gain control in an olfactory circuit. \textit{Nature}, 452:956--960, 2008. \href{https://doi.org/10.1038/nature06864}{doi:10.1038/nature06864}.
+\bibitem[Shiu et~al.(2024)]{shiu2024} P.~K. Shiu, G.~R. Sterne, N.~Spiller, et~al. A \textit{Drosophila} computational brain model reveals sensorimotor processing. \textit{Nature}, 634:210--219, 2024. \href{https://doi.org/10.1038/s41586-024-07763-9}{doi:10.1038/s41586-024-07763-9}.
+\bibitem[Wang-Chen et~al.(2024)]{wangchen2024} S.~Wang-Chen, V.~A. Stimpfling, T.~K.~C. Lam, et~al. NeuroMechFly v2: simulating embodied sensorimotor control in adult \textit{Drosophila}. \textit{Nature Methods}, 21:2353--2362, 2024. \href{https://doi.org/10.1038/s41592-024-02497-y}{doi:10.1038/s41592-024-02497-y}.
+\bibitem[Yaksi and Wilson(2010)]{yaksi2010} E.~Yaksi and R.~I. Wilson. Electrical coupling between olfactory glomeruli. \textit{Neuron}, 67(6):1034--1047, 2010. \href{https://doi.org/10.1016/j.neuron.2010.08.041}{doi:10.1016/j.neuron.2010.08.041}.
+\end{thebibliography}
+
+\end{document}
